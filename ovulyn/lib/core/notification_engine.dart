@@ -140,13 +140,12 @@ class NotificationEngine {
     );
 
     await flutterLocalNotificationsPlugin.zonedSchedule(
-      id,
-      title,
-      body,
-      scheduledTZDate,
-      const NotificationDetails(android: androidDetails, iOS: DarwinNotificationDetails()),
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: scheduledTZDate,
+      notificationDetails: const NotificationDetails(android: androidDetails, iOS: DarwinNotificationDetails()),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
     );
   }
 }
