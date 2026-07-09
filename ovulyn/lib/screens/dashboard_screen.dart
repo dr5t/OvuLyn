@@ -106,28 +106,32 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               style: TextStyle(fontSize: 13, height: 1.4),
                             ),
                             const SizedBox(height: 16),
-                            GestureDetector(
-                              onTap: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (_) => const JourneyTimelineScreen()));
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [theme.colorScheme.secondary.withOpacity(0.1), theme.colorScheme.primary.withOpacity(0.1)],
-                                  ),
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(color: theme.colorScheme.secondary.withOpacity(0.3)),
-                                ),
-                                child: Row(
-                                  children: [
-                                    const Icon(Icons.auto_awesome, color: Colors.purpleAccent),
-                                    const SizedBox(width: 12),
-                                    const Expanded(
-                                      child: Text('View My Journey', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                            Semantics(
+                              label: 'View your personalized cycle journey timeline',
+                              button: true,
+                              child: GestureDetector(
+                                onTap: () {
+                                  Navigator.push(context, MaterialPageRoute(builder: (_) => const JourneyTimelineScreen()));
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: [theme.colorScheme.secondary.withOpacity(0.1), theme.colorScheme.primary.withOpacity(0.1)],
                                     ),
-                                    Icon(Icons.arrow_forward_ios, size: 16, color: theme.colorScheme.secondary),
-                                  ],
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(color: theme.colorScheme.secondary.withOpacity(0.3)),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.auto_awesome, color: Colors.purpleAccent),
+                                      const SizedBox(width: 12),
+                                      const Expanded(
+                                        child: Text('View My Journey', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                      ),
+                                      Icon(Icons.arrow_forward_ios, size: 16, color: theme.colorScheme.secondary),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -356,33 +360,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: 32),
               
               // Safety Center Button
-              GestureDetector(
-                onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const SafetyCenterScreen()));
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.error.withOpacity(0.05),
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: theme.colorScheme.error.withOpacity(0.3)),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(Icons.health_and_safety, color: theme.colorScheme.error, size: 32),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Safety Center', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-                            const SizedBox(height: 4),
-                            Text('Emergency info & educational resources.', style: TextStyle(color: Colors.grey.shade700, fontSize: 13)),
-                          ],
+              Semantics(
+                label: 'Open Safety Center for emergency information and educational resources',
+                button: true,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const SafetyCenterScreen()));
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.error.withOpacity(0.05),
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(color: theme.colorScheme.error.withOpacity(0.3)),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.health_and_safety, color: theme.colorScheme.error, size: 32),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('Safety Center', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                              const SizedBox(height: 4),
+                              Text('Emergency info & educational resources.', style: TextStyle(color: Colors.grey.shade700, fontSize: 13)),
+                            ],
+                          ),
                         ),
-                      ),
-                      Icon(Icons.arrow_forward_ios, size: 16, color: theme.colorScheme.error),
-                    ],
+                        Icon(Icons.arrow_forward_ios, size: 16, color: theme.colorScheme.error),
+                      ],
+                    ),
                   ),
                 ),
               ),
