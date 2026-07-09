@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../core/notification_service.dart';
+import 'premium/premium_upsell_screen.dart';
+import 'premium/theme_studio_screen.dart';
 
 class SettingsPrivacyScreen extends StatelessWidget {
   const SettingsPrivacyScreen({super.key});
@@ -82,6 +85,28 @@ class SettingsPrivacyScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(24.0),
         children: [
+          const Text('OvuPro+ Settings', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.grey)),
+          const SizedBox(height: 16),
+          ListTile(
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ThemeStudioScreen()));
+            },
+            leading: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.amber.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.palette, color: Colors.amber),
+            ),
+            title: const Text('Theme Studio', style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: const Text('15+ Custom aesthetics', style: TextStyle(fontSize: 12, color: Colors.grey)),
+            trailing: const Icon(Icons.workspace_premium, color: Colors.amber, size: 20),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            tileColor: theme.cardColor,
+          ),
+          
+          const SizedBox(height: 32),
           const Text('Legal Documents', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.grey)),
           const SizedBox(height: 16),
           _buildSettingsTile(theme, 'Privacy Policy', Icons.policy),
