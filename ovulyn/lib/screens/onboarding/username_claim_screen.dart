@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../theme/ovulyn_theme.dart';
-import 'legacy_reveal_screen.dart';
+import 'commitment_screen.dart';
 
 class UsernameClaimScreen extends StatefulWidget {
-  const UsernameClaimScreen({super.key});
+  final String email;
+  
+  const UsernameClaimScreen({super.key, this.email = ''});
 
   @override
   State<UsernameClaimScreen> createState() => _UsernameClaimScreenState();
@@ -18,12 +20,13 @@ class _UsernameClaimScreenState extends State<UsernameClaimScreen> with SingleTi
   bool _isAvailable = false;
   bool _isClaimed = false;
   String _errorMessage = '';
+  String _successMessage = '';
 
   late AnimationController _animController;
   late Animation<double> _ringAnimation;
 
   final List<String> _reservedUsernames = [
-    'admin', 'support', 'ovulyn', 'founder', 'staff', 'system', 'ai'
+    'admin', 'support', 'ovulyn', 'founder', 'staff', 'system', 'ai', 'help', 'official', 'api', 'security', 'team', 'root'
   ];
 
   @override
@@ -57,24 +60,27 @@ class _UsernameClaimScreenState extends State<UsernameClaimScreen> with SingleTi
       setState(() {
         _isAvailable = false;
         _errorMessage = '';
+        _successMessage = '';
       });
       return;
     }
 
     // Basic format validation
-    final RegExp validChars = RegExp(r'^[a-zA-Z0-9_]+$');
+    final RegExp validChars = RegExp(r'^[a-z0-9_.]+$');
     if (!validChars.hasMatch(value)) {
       setState(() {
         _isAvailable = false;
-        _errorMessage = 'Only letters, numbers, and underscores.';
+        _successMessage = '';
+        _errorMessage = 'Only lowercase letters, numbers, underscores, and dots.';
       });
       return;
     }
 
-    if (value.length < 3) {
+    if (value.length < 3 || value.length > 20) {
       setState(() {
         _isAvailable = false;
-        _errorMessage = 'Must be at least 3 characters.';
+        _successMessage = '';
+        _errorMessage = 'Must be between 3 and 20 characters.';
       });
       return;
     }
@@ -84,7 +90,18 @@ class _UsernameClaimScreenState extends State<UsernameClaimScreen> with SingleTi
     if (_reservedUsernames.contains(lower)) {
       setState(() {
         _isAvailable = false;
-        _errorMessage = 'This username is reserved.';
+        _successMessage = '';
+        _errorMessage = 'This username is reserved. Please choose another username.';
+      });
+      return;
+    }
+
+    // Mock check for existing username
+    if (lower == 'arya') {
+      setState(() {
+        _isAvailable = false;
+        _successMessage = '';
+        _errorMessage = '💫 Someone already claimed that username. Try another one.';
       });
       return;
     }
@@ -93,6 +110,7 @@ class _UsernameClaimScreenState extends State<UsernameClaimScreen> with SingleTi
     setState(() {
       _isAvailable = true;
       _errorMessage = '';
+      _successMessage = '🌙 Great choice! @$value is available.';
     });
   }
 
@@ -121,7 +139,10 @@ class _UsernameClaimScreenState extends State<UsernameClaimScreen> with SingleTi
     if (mounted) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const LegacyRevealScreen(joinNumber: 67)),
+        MaterialPageRoute(builder: (_) => CommitmentScreen(
+          email: widget.email,
+          username: _controller.text,
+        )),
       );
     }
   }
@@ -247,6 +268,16 @@ class _UsernameClaimScreenState extends State<UsernameClaimScreen> with SingleTi
                       child: Text(
                         _errorMessage,
                         style: TextStyle(color: Theme.of(context).colorScheme.error),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+
+                  if (_successMessage.isNotEmpty && !_isClaimed)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12.0),
+                      child: Text(
+                        _successMessage,
+                        style: TextStyle(color: theme.success, fontWeight: FontWeight.bold),
                         textAlign: TextAlign.center,
                       ),
                     ),
