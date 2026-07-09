@@ -313,6 +313,48 @@ class _DashboardScreenState extends State<DashboardScreen> {
               
               const SizedBox(height: 32),
               
+              // Insights History Empty State
+              Text('Recent Insights', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 16),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 24),
+                decoration: BoxDecoration(
+                  color: theme.surfaceElevated,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: theme.border.withValues(alpha: 0.5)),
+                ),
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.nights_stay,
+                      size: 48,
+                      color: theme.primary.withValues(alpha: 0.6),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Your story begins here 🌙',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: theme.textPrimary,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Track your first cycle to unlock insights.',
+                      style: TextStyle(
+                        color: theme.textSecondary,
+                        fontSize: 14,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+              
+              const SizedBox(height: 32),
+              
               // Safety Center Button
               GestureDetector(
                 onTap: () {

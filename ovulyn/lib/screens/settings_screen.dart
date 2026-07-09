@@ -7,6 +7,7 @@ import 'widget_preview_screen.dart';
 import 'package:live_activities/live_activities.dart';
 import 'settings/notification_settings_screen.dart';
 import 'settings/redeem_code_screen.dart';
+import 'profile/passport_screen.dart';
 import '../core/notification_engine.dart';
 import 'founder/founder_dashboard_screen.dart';
 
@@ -137,6 +138,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // Account Section
           Text('Account', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
           const SizedBox(height: 16),
+          ListTile(
+            leading: const Icon(Icons.stars, color: Colors.amber),
+            title: const Text('OvuLyn Passport', style: TextStyle(fontWeight: FontWeight.bold)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const PassportScreen()),
+              );
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.redeem, color: Colors.green),
             title: const Text('Redeem Gift Code', style: TextStyle(fontWeight: FontWeight.bold)),

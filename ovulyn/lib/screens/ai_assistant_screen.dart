@@ -139,7 +139,23 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
                     ),
                   ),
                 ],
+          ),
+          Container(
+            color: theme.scaffoldBackgroundColor,
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).padding.bottom > 0 ? 0 : 16,
+              top: 8,
+              left: 16,
+              right: 16,
+            ),
+            child: Text(
+              'OvuLyn provides educational information and is not a substitute for professional medical advice, diagnosis, or treatment.',
+              style: TextStyle(
+                color: Colors.grey.shade500,
+                fontSize: 10,
+                height: 1.2,
               ),
+              textAlign: TextAlign.center,
             ),
           ),
         ],
