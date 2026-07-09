@@ -151,6 +151,8 @@ class UserGiftingPanel extends StatelessWidget {
       {'name': '1 Year MVP', 'path': 'assets/images/1_year.png'},
       {'name': '2 Years MVP', 'path': 'assets/images/2_years.png'},
       {'name': 'Beta Tester', 'path': 'assets/images/beta_tester.png'},
+      {'name': 'First 1000', 'path': 'assets/images/1000_users.png'},
+      {'name': 'Launch Week', 'path': 'assets/images/week1.png'},
     ];
 
     return GridView.builder(
