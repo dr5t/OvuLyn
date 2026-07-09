@@ -11,6 +11,7 @@ import 'ai_camera_analysis_screen.dart';
 import 'ai_voice_logging_screen.dart';
 import 'ai_journal_screen.dart';
 import 'journey_timeline_screen.dart';
+import 'premium/premium_upsell_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
