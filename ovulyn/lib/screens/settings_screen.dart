@@ -6,6 +6,7 @@ import 'couple_mode_dashboard_screen.dart';
 import 'widget_preview_screen.dart';
 import 'package:live_activities/live_activities.dart';
 import 'settings/notification_settings_screen.dart';
+import 'settings/redeem_code_screen.dart';
 import '../core/notification_engine.dart';
 import 'founder/founder_dashboard_screen.dart';
 
@@ -136,6 +137,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // Account Section
           Text('Account', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
           const SizedBox(height: 16),
+          ListTile(
+            leading: const Icon(Icons.redeem, color: Colors.green),
+            title: const Text('Redeem Gift Code', style: TextStyle(fontWeight: FontWeight.bold)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const RedeemCodeScreen()),
+              );
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.widgets, color: Colors.blueAccent),
             title: const Text('Widget Gallery', style: TextStyle(fontWeight: FontWeight.bold)),

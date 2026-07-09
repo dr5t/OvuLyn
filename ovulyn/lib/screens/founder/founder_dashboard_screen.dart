@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../theme/ovulyn_theme.dart';
 import 'user_gifting_panel.dart';
 import 'gift_history_screen.dart';
+import 'gift_code_generator_screen.dart';
 
 class FounderDashboardScreen extends StatefulWidget {
   const FounderDashboardScreen({super.key});
@@ -57,7 +58,7 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
     final theme = Theme.of(context).extension<OvulynTheme>()!;
 
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         backgroundColor: theme.background,
         appBar: AppBar(
@@ -70,8 +71,9 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
             labelColor: theme.primary,
             unselectedLabelColor: theme.textSecondary,
             tabs: const [
-              Tab(icon: Icon(Icons.card_giftcard), text: 'Gifts & Rewards'),
-              Tab(icon: Icon(Icons.history), text: 'Gift History'),
+              Tab(icon: Icon(Icons.card_giftcard), text: 'Gifts'),
+              Tab(icon: Icon(Icons.history), text: 'History'),
+              Tab(icon: Icon(Icons.qr_code), text: 'Codes'),
             ],
           ),
           actions: [
@@ -96,6 +98,7 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
           children: [
             _buildGiftsAndRewardsTab(theme),
             const GiftHistoryScreen(),
+            const GiftCodeGeneratorScreen(),
           ],
         ),
       ),
