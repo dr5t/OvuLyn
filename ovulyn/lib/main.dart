@@ -9,7 +9,7 @@ import 'core/ai_service.dart';
 
 import 'core/error_boundary.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'core/theme_provider.dart';
 
