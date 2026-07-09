@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../theme/ovulyn_theme.dart';
 import '../wrapped/annual_wrapped_screen.dart';
 import '../../core/native_widget_service.dart';
+import '../legal/trust_center_screen.dart';
 
 class PassportScreen extends StatelessWidget {
   const PassportScreen({super.key});
@@ -201,45 +202,24 @@ class PassportScreen extends StatelessWidget {
                 ),
               ),
             ),
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.purple.withOpacity(0.3),
-                        blurRadius: 15,
-                        spreadRadius: 1,
-                      )
-                    ],
-                  ),
-                  child: const Row(
-                    children: [
-                      Icon(Icons.auto_awesome, color: Colors.amber, size: 28),
-                      SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Your 2026 Wrapped is Here',
-                              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
-                            ),
-                            SizedBox(height: 4),
-                            Text(
-                              'Tap to relive your cosmic journey.',
-                              style: TextStyle(color: Colors.white70, fontSize: 12),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(Icons.arrow_forward_ios, color: Colors.white54, size: 16),
-                    ],
-                  ),
+            const SizedBox(height: 16),
+            // Trust & Legal Center Button
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const TrustCenterScreen()));
+                },
+                icon: const Icon(Icons.shield_outlined),
+                label: const Text('Trust & Legal Center'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.surface,
+                  foregroundColor: theme.textPrimary,
+                  minimumSize: const Size(double.infinity, 50),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: theme.border)),
                 ),
               ),
             ),
-            
             const SizedBox(height: 32),
             
             // Timeline Title

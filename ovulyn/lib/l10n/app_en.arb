@@ -1,0 +1,18 @@
+{
+    "appTitle": "OvuLyn",
+    "@appTitle": {
+      "description": "The name of the application"
+    },
+    "welcomeMessage": "Welcome",
+    "@welcomeMessage": {
+      "description": "Welcome message on the signup screen"
+    },
+    "login": "Log In",
+    "@login": {
+      "description": "Log in button text"
+    },
+    "annualWrapped": "2026 Wrapped",
+    "@annualWrapped": {
+      "description": "The title of the annual recap feature"
+    }
+}

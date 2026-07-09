@@ -229,6 +229,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
           ),
         ),
       ),
+  Widget _buildConsentCheckbox(OvulynTheme theme, String title, bool value, ValueChanged<bool?> onChanged) {
+    return Row(
+      children: [
+        SizedBox(
+          height: 32,
+          width: 32,
+          child: Checkbox(
+            value: value,
+            onChanged: onChanged,
+            activeColor: theme.primary,
+            side: BorderSide(color: theme.border, width: 2),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            title,
+            style: TextStyle(color: theme.textSecondary, fontSize: 13),
+          ),
+        ),
+      ],
     );
   }
 }
