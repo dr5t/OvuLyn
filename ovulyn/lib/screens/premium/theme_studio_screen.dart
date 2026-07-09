@@ -115,6 +115,7 @@ class ThemeStudioScreen extends StatelessWidget {
                   _buildImageAppIconPreview(context, 'Sakura', 'assets/images/blossom-logo.png', false),
                   _buildImageAppIconPreview(context, 'Lavender', 'assets/images/ovulyn-lavender.png', false),
                   _buildImageAppIconPreview(context, 'Galaxy', 'assets/images/galaxy.png', false),
+                  _buildImageAppIconPreview(context, 'Frost', 'assets/images/winter-frost.png', false),
                 ],
               ),
             ),
