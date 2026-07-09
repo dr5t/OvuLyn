@@ -25,7 +25,7 @@ class NotificationEngine {
     );
 
     await flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
+      initializationSettings: initializationSettings,
       onDidReceiveNotificationResponse: _onDidReceiveNotificationResponse,
     );
     log('Notification Engine Initialized');
@@ -66,10 +66,10 @@ class NotificationEngine {
     );
     
     await flutterLocalNotificationsPlugin.show(
-      id,
-      title,
-      body,
-      platformChannelSpecifics,
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: platformChannelSpecifics,
       payload: payload,
     );
   }

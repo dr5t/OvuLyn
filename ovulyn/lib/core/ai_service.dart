@@ -1,4 +1,5 @@
 import 'package:google_generative_ai/google_generative_ai.dart';
+import 'dart:typed_data';
 
 class AIService {
   static final AIService _instance = AIService._internal();
@@ -69,7 +70,7 @@ class AIService {
       final response = await visionModel.generateContent([
         Content.multi([
           TextPart(prompt),
-          DataPart('image/jpeg', imageBytes),
+          DataPart('image/jpeg', Uint8List.fromList(imageBytes)),
         ])
       ]);
       return response.text ?? "Unable to analyze the image.";
