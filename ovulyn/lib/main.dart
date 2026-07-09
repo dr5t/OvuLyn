@@ -19,11 +19,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   ErrorBoundary.initialize(); // Initialize Global Error Boundary First
   
-  await dotenv.load(fileName: ".env");
-  await SupabaseManager.initialize();
-  await NotificationEngine().initialize();
-  await BackgroundTaskManager.initialize();
-  AIService().initialize();
+  try { await dotenv.load(fileName: ".env"); } catch (e) { debugPrint('dotenv: $e'); }
+  try { await SupabaseManager.initialize(); } catch (e) { debugPrint('Supabase: $e'); }
+  try { await NotificationEngine().initialize(); } catch (e) { debugPrint('Notifications: $e'); }
+  try { await BackgroundTaskManager.initialize(); } catch (e) { debugPrint('BackgroundTasks: $e'); }
+  try { AIService().initialize(); } catch (e) { debugPrint('AI: $e'); }
   
   runApp(
     ChangeNotifierProvider(
