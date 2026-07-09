@@ -2,24 +2,60 @@ import 'package:flutter/material.dart';
 import '../../theme/ovulyn_theme.dart';
 
 class UserGiftingPanel extends StatelessWidget {
-  final Map<String, String> userData;
+  final Map<String, String>? userData;
 
-  const UserGiftingPanel({super.key, required this.userData});
+  const UserGiftingPanel({super.key, this.userData});
 
-  void _showSuccessDialog(BuildContext context, String giftName) {
-    Navigator.pop(context); // close bottom sheet
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Successfully gifted $giftName to ${userData['username']}!'),
-        backgroundColor: Colors.green,
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+  void _handleGiftSelection(BuildContext context, String giftName) {
+    if (userData == null) {
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          title: const Text('WARNING', style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 22)),
+          content: Text(
+            'You are about to gift:\n\n$giftName\n\nTo: All Users\n\nThis action creates a global reward and cannot be undone.',
+            style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('CANCEL', style: TextStyle(color: Colors.grey)),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+              onPressed: () {
+                Navigator.pop(ctx); // close dialog
+                Navigator.pop(context); // close bottom sheet
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Globally distributed $giftName to All Users!'),
+                    backgroundColor: Colors.amber.shade800,
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+              },
+              child: const Text('CONFIRM', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            ),
+          ],
+        ),
+      );
+    } else {
+      Navigator.pop(context); // close bottom sheet
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Successfully gifted $giftName to ${userData!['username']}!'),
+          backgroundColor: Colors.green,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).extension<OvulynTheme>()!;
+    final isBulkMode = userData == null;
 
     return Container(
       height: MediaQuery.of(context).size.height * 0.85,
@@ -43,31 +79,54 @@ class UserGiftingPanel extends StatelessWidget {
             ),
           ),
           
-          // User Header
+          // Header
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  radius: 28,
-                  backgroundColor: theme.primary.withValues(alpha: 0.2),
-                  child: Text(
-                    userData['username']![0].toUpperCase(),
-                    style: TextStyle(color: theme.primary, fontWeight: FontWeight.bold, fontSize: 24),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            child: isBulkMode
+                ? Row(
                     children: [
-                      Text(userData['username']!, style: TextStyle(color: theme.textPrimary, fontSize: 20, fontWeight: FontWeight.bold)),
-                      Text('${userData['email']} • ${userData['phone']}', style: TextStyle(color: theme.textSecondary, fontSize: 12)),
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: Colors.amber.withValues(alpha: 0.2),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(Icons.public, color: Colors.amber, size: 32),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Gift To: All Users', style: TextStyle(color: theme.textPrimary, fontSize: 20, fontWeight: FontWeight.bold)),
+                            Text('Global Distribution Mode', style: TextStyle(color: Colors.amber, fontSize: 12, fontWeight: FontWeight.bold)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )
+                : Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 28,
+                        backgroundColor: theme.primary.withValues(alpha: 0.2),
+                        child: Text(
+                          userData!['username']![0].toUpperCase(),
+                          style: TextStyle(color: theme.primary, fontWeight: FontWeight.bold, fontSize: 24),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(userData!['username']!, style: TextStyle(color: theme.textPrimary, fontSize: 20, fontWeight: FontWeight.bold)),
+                            Text('${userData!['email']} • ${userData!['phone']}', style: TextStyle(color: theme.textSecondary, fontSize: 12)),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
-                ),
-              ],
-            ),
           ),
           const SizedBox(height: 24),
           Divider(color: theme.border),
