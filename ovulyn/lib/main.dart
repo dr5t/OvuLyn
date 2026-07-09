@@ -32,8 +32,18 @@ class OvuLynApp extends StatelessWidget {
         return MaterialApp(
           title: 'OvuLyn',
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.getThemeForPhase(themeProvider.currentPhase, Brightness.light),
-          darkTheme: AppTheme.getThemeForPhase(themeProvider.currentPhase, Brightness.dark),
+          theme: AppTheme.getTheme(
+            phase: themeProvider.currentPhase, 
+            mode: themeProvider.themeMode, 
+            premiumTheme: themeProvider.activePremiumTheme, 
+            brightness: Brightness.light
+          ),
+          darkTheme: AppTheme.getTheme(
+            phase: themeProvider.currentPhase, 
+            mode: themeProvider.themeMode, 
+            premiumTheme: themeProvider.activePremiumTheme, 
+            brightness: Brightness.dark
+          ),
           themeMode: ThemeMode.system,
           home: const SplashScreen(),
         );
