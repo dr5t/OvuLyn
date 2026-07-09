@@ -52,7 +52,7 @@ class AppTheme {
       secondary: secondary,
       textPrimary: textP,
       textSecondary: textS,
-      glow: primary.withOpacity(0.5),
+      glow: primary.withValues(alpha: 0.5),
       border: border,
       userBubble: primary,
       aiBubble: surfaceElevated,
@@ -238,9 +238,9 @@ class AppTheme {
         type: BottomNavigationBarType.fixed,
       ),
       cardColor: ovulynTheme.surface,
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: ovulynTheme.surface,
-        elevation: 0,
+        elevation: 0.0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: ovulynTheme.border),
