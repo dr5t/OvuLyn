@@ -1,86 +1,187 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../core/theme_provider.dart';
+import 'ovulyn_theme.dart';
 
 class AppTheme {
   static const Color success = Color(0xFF10B981);
   static const Color warning = Color(0xFFF59E0B);
   static const Color danger = Color(0xFFEF4444);
   
-  static const Color backgroundLight = Color(0xFFFAFAFC);
-  static const Color backgroundDark = Color(0xFF111827);
+  static const Color borderLight = Color(0x14000000); // 8% black
+  static const Color borderDark = Color(0x14FFFFFF); // 8% white
 
-  // 1. Adaptive Cycle Theme Colors
-  static Color _getAdaptivePrimary(CyclePhase phase) {
+  static OvulynTheme _getAdaptiveTheme(CyclePhase phase, Brightness brightness) {
+    final bool isDark = brightness == Brightness.dark;
+    
+    // Adaptive maps to a clean, Discord-like minimal interface
+    final bg = isDark ? const Color(0xFF111827) : const Color(0xFFFAFAFC);
+    final surface = isDark ? const Color(0xFF1F2937) : const Color(0xFFFFFFFF);
+    final surfaceElevated = isDark ? const Color(0xFF374151) : const Color(0xFFF3F4F6);
+    final textP = isDark ? const Color(0xFFF9FAFB) : const Color(0xFF111827);
+    final textS = isDark ? const Color(0xFF9CA3AF) : const Color(0xFF6B7280);
+    final border = isDark ? borderDark : borderLight;
+
+    Color primary;
+    Color secondary;
+    
     switch (phase) {
-      case CyclePhase.menstrual: return const Color(0xFF673AB7); // Deep Plum
-      case CyclePhase.follicular: return const Color(0xFFD1C4E9); // Lavender Glow
-      case CyclePhase.ovulatory: return const Color(0xFFFFC107); // Golden Bloom
-      case CyclePhase.luteal: return const Color(0xFFFF5722); // Sunset Rose
+      case CyclePhase.menstrual: 
+        primary = const Color(0xFF673AB7);
+        secondary = const Color(0xFFD1C4E9);
+        break;
+      case CyclePhase.follicular: 
+        primary = const Color(0xFF8B5CF6);
+        secondary = const Color(0xFFDDD6FE);
+        break;
+      case CyclePhase.ovulatory: 
+        primary = const Color(0xFFF59E0B);
+        secondary = const Color(0xFFFDE68A);
+        break;
+      case CyclePhase.luteal: 
+        primary = const Color(0xFFEC4899);
+        secondary = const Color(0xFFFBCFE8);
+        break;
     }
+
+    return OvulynTheme(
+      background: bg,
+      surface: surface,
+      surfaceElevated: surfaceElevated,
+      primary: primary,
+      secondary: secondary,
+      textPrimary: textP,
+      textSecondary: textS,
+      glow: primary.withOpacity(0.5),
+      border: border,
+      userBubble: primary,
+      aiBubble: surfaceElevated,
+      typingIndicator: secondary,
+    );
   }
 
-  static Color _getAdaptiveSecondary(CyclePhase phase) {
-    switch (phase) {
-      case CyclePhase.menstrual: return const Color(0xFF512DA8);
-      case CyclePhase.follicular: return const Color(0xFFB39DDB);
-      case CyclePhase.ovulatory: return const Color(0xFFFFA000);
-      case CyclePhase.luteal: return const Color(0xFFE64A19);
-    }
-  }
-
-  // 2. Custom Premium Theme Colors
-  static Color _getPremiumPrimary(PremiumTheme theme) {
+  static OvulynTheme _getPremiumTheme(PremiumTheme theme) {
     switch (theme) {
-      case PremiumTheme.lavenderDreams: return const Color(0xFFE1BEE7); // Soft Purple
-      case PremiumTheme.sakuraBloom: return const Color(0xFFF8BBD0); // Pink
-      case PremiumTheme.roseGarden: return const Color(0xFFEC407A); // Rose Pink
-      case PremiumTheme.sunflowerGlow: return const Color(0xFFFFE082); // Yellow
-      case PremiumTheme.lotusSerenity: return const Color(0xFFF5F5F5); // White/Offwhite
-      
-      case PremiumTheme.springBlossom: return const Color(0xFFA5D6A7); // Green
-      case PremiumTheme.summerBreeze: return const Color(0xFF81D4FA); // Sky Blue
-      case PremiumTheme.autumnLeaves: return const Color(0xFFFFB74D); // Orange
-      case PremiumTheme.winterFrost: return const Color(0xFFB2EBF2); // Ice Blue
-
-      case PremiumTheme.neonAurora: return const Color(0xFFD500F9); // Neon Purple
-      case PremiumTheme.cosmicGalaxy: return const Color(0xFF3F51B5); // Indigo
-      case PremiumTheme.sunsetHorizon: return const Color(0xFFFF5722); // Orange
-      case PremiumTheme.oceanMist: return const Color(0xFF00BCD4); // Aqua
-      case PremiumTheme.midnightAurora: return const Color(0xFF311B92); // Deep Purple
-
-      case PremiumTheme.calm: return const Color(0xFFC5CAE9); // Blue Lavender
-      case PremiumTheme.happy: return const Color(0xFFFFF59D); // Yellow Pink
-      case PremiumTheme.romantic: return const Color(0xFFF48FB1); // Rose Gold
-      case PremiumTheme.focus: return const Color(0xFF1A237E); // Deep Indigo
-      case PremiumTheme.relax: return const Color(0xFFAED581); // Mint Green
-    }
-  }
-
-  static Color _getPremiumSecondary(PremiumTheme theme) {
-    switch (theme) {
-      case PremiumTheme.lavenderDreams: return const Color(0xFFCE93D8); 
-      case PremiumTheme.sakuraBloom: return const Color(0xFFF48FB1); 
-      case PremiumTheme.roseGarden: return const Color(0xFF880E4F); // Burgundy
-      case PremiumTheme.sunflowerGlow: return const Color(0xFFFFF59D); // Cream
-      case PremiumTheme.lotusSerenity: return const Color(0xFFE1BEE7); // Purple tint
-      
-      case PremiumTheme.springBlossom: return const Color(0xFFF8BBD0); // Pink
-      case PremiumTheme.summerBreeze: return const Color(0xFF4FC3F7); 
-      case PremiumTheme.autumnLeaves: return const Color(0xFF795548); // Brown
-      case PremiumTheme.winterFrost: return const Color(0xFF80DEEA); 
-
-      case PremiumTheme.neonAurora: return const Color(0xFF00E5FF); // Cyan
-      case PremiumTheme.cosmicGalaxy: return const Color(0xFFE91E63); // Pink
-      case PremiumTheme.sunsetHorizon: return const Color(0xFF9C27B0); // Purple
-      case PremiumTheme.oceanMist: return const Color(0xFF2196F3); // Blue
-      case PremiumTheme.midnightAurora: return const Color(0xFF000000); // Black
-
-      case PremiumTheme.calm: return const Color(0xFF9FA8DA);
-      case PremiumTheme.happy: return const Color(0xFFFFAB40);
-      case PremiumTheme.romantic: return const Color(0xFFF06292); 
-      case PremiumTheme.focus: return const Color(0xFF303F9F); 
-      case PremiumTheme.relax: return const Color(0xFF81C784); 
+      case PremiumTheme.lavenderDreams:
+        return const OvulynTheme(
+          background: Color(0xFF130B24),
+          surface: Color(0xFF2D2157),
+          surfaceElevated: Color(0xFF3A2C6D),
+          primary: Color(0xFFB084FF),
+          secondary: Color(0xFFD8B4FE),
+          textPrimary: Color(0xFFFFFFFF),
+          textSecondary: Color(0xFFC4B5FD),
+          glow: Color(0xFFC084FC),
+          border: Color(0x14FFFFFF),
+          userBubble: Color(0xFFB084FF),
+          aiBubble: Color(0xFF2D2157),
+          typingIndicator: Color(0xFFC084FC),
+        );
+      case PremiumTheme.sakuraBloom:
+        return const OvulynTheme(
+          background: Color(0xFF1A1024),
+          surface: Color(0xFF40204D),
+          surfaceElevated: Color(0xFF4B1F50),
+          primary: Color(0xFFFF9ECF),
+          secondary: Color(0xFFFFD6E8),
+          textPrimary: Color(0xFFFFF7FB),
+          textSecondary: Color(0xFFFBCFE8),
+          glow: Color(0xFFFF7AB8),
+          border: Color(0x14FFFFFF),
+          userBubble: Color(0xFFFF9ECF),
+          aiBubble: Color(0xFF40204D),
+          typingIndicator: Color(0xFFFF7AB8),
+        );
+      case PremiumTheme.roseGarden:
+        return const OvulynTheme(
+          background: Color(0xFF1B0812),
+          surface: Color(0xFF592039),
+          surfaceElevated: Color(0xFF4D1730),
+          primary: Color(0xFFFF6B9A),
+          secondary: Color(0xFFFFB6C9),
+          textPrimary: Color(0xFFFFF5F7),
+          textSecondary: Color(0xFFFECDD3),
+          glow: Color(0xFFFF5C8A),
+          border: Color(0x14FFFFFF),
+          userBubble: Color(0xFFFF6B9A),
+          aiBubble: Color(0xFF592039),
+          typingIndicator: Color(0xFFFF5C8A),
+        );
+      case PremiumTheme.cosmicGalaxy:
+        return const OvulynTheme(
+          background: Color(0xFF050816),
+          surface: Color(0xFF1B2248),
+          surfaceElevated: Color(0xFF141B3A),
+          primary: Color(0xFF7C5CFF),
+          secondary: Color(0xFF4FD1FF),
+          textPrimary: Color(0xFFF8FAFC),
+          textSecondary: Color(0xFFCBD5E1),
+          glow: Color(0xFF9F7AEA),
+          border: Color(0x14FFFFFF),
+          userBubble: Color(0xFF7C5CFF),
+          aiBubble: Color(0xFF1B2248),
+          typingIndicator: Color(0xFF00E5FF),
+        );
+      case PremiumTheme.midnightAurora:
+        return const OvulynTheme(
+          background: Color(0xFF030303),
+          surface: Color(0xFF171A2B),
+          surfaceElevated: Color(0xFF0E1021),
+          primary: Color(0xFF9A6DFF),
+          secondary: Color(0xFF36D7FF),
+          textPrimary: Color(0xFFFFFFFF),
+          textSecondary: Color(0xFF94A3B8),
+          glow: Color(0xFFB56EFF),
+          border: Color(0x14FFFFFF),
+          userBubble: Color(0xFF9A6DFF),
+          aiBubble: Color(0xFF171A2B),
+          typingIndicator: Color(0xFF36D7FF),
+        );
+      case PremiumTheme.winterFrost:
+        return const OvulynTheme(
+          background: Color(0xFF0D1B2A),
+          surface: Color(0xFF315A84),
+          surfaceElevated: Color(0xFF24486A),
+          primary: Color(0xFF9ED8FF),
+          secondary: Color(0xFFD6F1FF),
+          textPrimary: Color(0xFFF8FCFF),
+          textSecondary: Color(0xFFBAE6FD),
+          glow: Color(0xFF7ADFFF),
+          border: Color(0x14FFFFFF),
+          userBubble: Color(0xFF9ED8FF),
+          aiBubble: Color(0xFF315A84),
+          typingIndicator: Color(0xFF7ADFFF),
+        );
+      case PremiumTheme.sunflowerGlow:
+        return const OvulynTheme(
+          background: Color(0xFF2A1204),
+          surface: Color(0xFF804512),
+          surfaceElevated: Color(0xFF66300A),
+          primary: Color(0xFFFFD54A),
+          secondary: Color(0xFFFFF0A8),
+          textPrimary: Color(0xFFFFFDF5),
+          textSecondary: Color(0xFFFEF3C7),
+          glow: Color(0xFFFFB800),
+          border: Color(0x14FFFFFF),
+          userBubble: Color(0xFFFFD54A),
+          aiBubble: Color(0xFF804512),
+          typingIndicator: Color(0xFFFFB800),
+        );
+      case PremiumTheme.oceanMist:
+        return const OvulynTheme(
+          background: Color(0xFF031B22),
+          surface: Color(0xFF0D6780),
+          surfaceElevated: Color(0xFF0A5166),
+          primary: Color(0xFF4FDFFF),
+          secondary: Color(0xFFB5F5FF),
+          textPrimary: Color(0xFFF4FCFF),
+          textSecondary: Color(0xFFCFFAFE),
+          glow: Color(0xFF36C7F4),
+          border: Color(0x14FFFFFF),
+          userBubble: Color(0xFF4FDFFF),
+          aiBubble: Color(0xFF0D6780),
+          typingIndicator: Color(0xFF36C7F4),
+        );
     }
   }
 
@@ -90,54 +191,61 @@ class AppTheme {
     PremiumTheme? premiumTheme,
     required Brightness brightness
   }) {
-    final bool isDark = brightness == Brightness.dark;
-    
-    final Color primary = (mode == AppThemeMode.custom && premiumTheme != null)
-        ? _getPremiumPrimary(premiumTheme)
-        : _getAdaptivePrimary(phase);
-        
-    final Color secondary = (mode == AppThemeMode.custom && premiumTheme != null)
-        ? _getPremiumSecondary(premiumTheme)
-        : _getAdaptiveSecondary(phase);
-        
-    final bg = isDark ? backgroundDark : backgroundLight;
-    final textTheme = isDark ? ThemeData.dark().textTheme : ThemeData.light().textTheme;
+    final OvulynTheme ovulynTheme = (mode == AppThemeMode.custom && premiumTheme != null)
+        ? _getPremiumTheme(premiumTheme)
+        : _getAdaptiveTheme(phase, brightness);
+
+    final textTheme = brightness == Brightness.dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme;
 
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
+      scaffoldBackgroundColor: ovulynTheme.background,
       colorScheme: ColorScheme(
         brightness: brightness,
-        primary: primary,
+        primary: ovulynTheme.primary,
         onPrimary: Colors.white,
-        secondary: secondary,
+        secondary: ovulynTheme.secondary,
         onSecondary: Colors.white,
         error: danger,
         onError: Colors.white,
-        surface: bg,
-        onSurface: isDark ? Colors.white : Colors.black87,
+        surface: ovulynTheme.background,
+        onSurface: ovulynTheme.textPrimary,
       ),
-      scaffoldBackgroundColor: bg,
-      textTheme: GoogleFonts.interTextTheme(textTheme),
+      extensions: <ThemeExtension<dynamic>>[
+        ovulynTheme,
+      ],
+      textTheme: GoogleFonts.interTextTheme(textTheme).apply(
+        bodyColor: ovulynTheme.textPrimary,
+        displayColor: ovulynTheme.textPrimary,
+      ),
       appBarTheme: AppBarTheme(
-        backgroundColor: bg,
+        backgroundColor: ovulynTheme.background,
         elevation: 0,
         centerTitle: true,
-        iconTheme: IconThemeData(color: isDark ? Colors.white : Colors.black87),
+        iconTheme: IconThemeData(color: ovulynTheme.textPrimary),
         titleTextStyle: GoogleFonts.inter(
-          color: isDark ? Colors.white : Colors.black87,
+          color: ovulynTheme.textPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w600,
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
-        selectedItemColor: primary,
-        unselectedItemColor: isDark ? Colors.white38 : Colors.black38,
+        backgroundColor: ovulynTheme.surfaceElevated,
+        selectedItemColor: ovulynTheme.primary,
+        unselectedItemColor: ovulynTheme.textSecondary,
         showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
       ),
-      cardColor: isDark ? const Color(0xFF1F2937) : Colors.white,
+      cardColor: ovulynTheme.surface,
+      cardTheme: CardTheme(
+        color: ovulynTheme.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: ovulynTheme.border),
+        ),
+      ),
     );
   }
 

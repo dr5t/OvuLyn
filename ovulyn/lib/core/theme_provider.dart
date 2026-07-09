@@ -13,32 +13,14 @@ enum AppThemeMode {
 }
 
 enum PremiumTheme {
-  // Flowers
   lavenderDreams,
   sakuraBloom,
   roseGarden,
-  sunflowerGlow,
-  lotusSerenity,
-  
-  // Seasons
-  springBlossom,
-  summerBreeze,
-  autumnLeaves,
-  winterFrost,
-  
-  // Gradients
-  neonAurora,
   cosmicGalaxy,
-  sunsetHorizon,
+  winterFrost,
+  sunflowerGlow,
   oceanMist,
-  midnightAurora,
-  
-  // Moods
-  calm,
-  happy,
-  romantic,
-  focus,
-  relax
+  midnightAurora
 }
 
 class ThemeProvider extends ChangeNotifier {
