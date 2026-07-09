@@ -1,4 +1,5 @@
 import 'package:workmanager/workmanager.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:developer';
 import 'notification_engine.dart';
 
@@ -30,9 +31,10 @@ void callbackDispatcher() {
 
 class BackgroundTaskManager {
   static Future<void> initialize() async {
+    if (kIsWeb) return; // Workmanager uses dart:io, skip on web
     await Workmanager().initialize(
-      callbackDispatcher, // The top level function, aka callbackDispatcher
-      isInDebugMode: true, // If enabled it will post a notification whenever the task is running.
+      callbackDispatcher,
+      isInDebugMode: true,
     );
   }
 
