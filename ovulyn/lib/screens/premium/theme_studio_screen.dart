@@ -68,6 +68,8 @@ class ThemeStudioScreen extends StatelessWidget {
             _buildSyncOption(context, 'Mood Sync', 'Changes based on daily mood logs', Icons.mood, Colors.pink),
             const SizedBox(height: 12),
             _buildSyncOption(context, 'Season Sync', 'Changes automatically every season', Icons.cloud, Colors.blue),
+            const SizedBox(height: 12),
+            _buildSyncOption(context, 'Time Sync', 'Changes throughout the day (Morning, Night, Midnight)', Icons.access_time_filled, Colors.indigo),
             
             const SizedBox(height: 32),
             
