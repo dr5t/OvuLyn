@@ -114,6 +114,34 @@ class PremiumUpsellScreen extends StatelessWidget {
                     'Share real-time cycle insights with your partner.'
                   ),
                   
+                  const SizedBox(height: 32),
+                  
+                  const Center(
+                    child: Text(
+                      'Compare Plans',
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  
+                  Row(
+                    children: [
+                      const Expanded(flex: 3, child: SizedBox()),
+                      const Expanded(flex: 1, child: Center(child: Text('Free', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey)))),
+                      Expanded(flex: 1, child: Center(child: Text('OvuPro+', style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)))),
+                    ],
+                  ),
+                  const Divider(height: 32),
+                  
+                  _buildCompareRow(context, 'Period & Symptom Tracking', true, true),
+                  _buildCompareRow(context, 'Basic Fertility Prediction', true, true),
+                  _buildCompareRow(context, 'Partner Connection', true, true),
+                  _buildCompareRow(context, 'Basic AI Chat (Limited)', true, true),
+                  _buildCompareRow(context, 'AI Health Journal', false, true),
+                  _buildCompareRow(context, 'Symptom Camera (Vision AI)', false, true),
+                  _buildCompareRow(context, 'Ovulyn Journey Timeline', false, true),
+                  _buildCompareRow(context, 'Advanced Analytics & Insights', false, true),
+                  
                   const SizedBox(height: 48),
                   
                   // Pricing Cards
@@ -178,6 +206,40 @@ class PremiumUpsellScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildCompareRow(BuildContext context, String feature, bool inFree, bool inPro) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12.0),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 3,
+            child: Text(feature, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+          ),
+          Expanded(
+            flex: 1,
+            child: Center(
+              child: Icon(
+                inFree ? Icons.check_circle : Icons.remove,
+                color: inFree ? Colors.green : Colors.grey.shade300,
+                size: 20,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 1,
+            child: Center(
+              child: Icon(
+                inPro ? Icons.check_circle : Icons.remove,
+                color: inPro ? Theme.of(context).colorScheme.primary : Colors.grey.shade300,
+                size: 20,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
