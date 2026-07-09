@@ -116,7 +116,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             trailing: const Icon(Icons.chevron_right),
             onTap: () async {
-              import '../core/notification_engine.dart';
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Notification scheduled in 5 seconds. Background the app!')),
               );
