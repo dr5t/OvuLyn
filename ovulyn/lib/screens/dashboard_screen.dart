@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/animated_cycle_ring.dart';
 import 'logging_screen.dart';
+import 'story_viewer_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -41,10 +42,10 @@ class DashboardScreen extends StatelessWidget {
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
-                    _buildStoryItem('Nutrition', Icons.restaurant_menu),
-                    _buildStoryItem('Yoga', Icons.self_improvement),
-                    _buildStoryItem('Science', Icons.science),
-                    _buildStoryItem('Sleep', Icons.bedtime),
+                    _buildStoryItem(context, 'Nutrition', Icons.restaurant_menu),
+                    _buildStoryItem(context, 'Yoga', Icons.self_improvement),
+                    _buildStoryItem(context, 'Science', Icons.science),
+                    _buildStoryItem(context, 'Sleep', Icons.bedtime),
                   ],
                 ),
               ),
@@ -93,26 +94,31 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStoryItem(String title, IconData icon) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 16.0),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(2),
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(colors: [Color(0xFF7C3AED), Color(0xFFEC4899)]),
+  Widget _buildStoryItem(BuildContext context, String title, IconData icon) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(context, MaterialPageRoute(builder: (_) => StoryViewerScreen(title: title)));
+      },
+      child: Padding(
+        padding: const EdgeInsets.only(right: 16.0),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(2),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(colors: [Color(0xFF7C3AED), Color(0xFFEC4899)]),
+              ),
+              child: CircleAvatar(
+                radius: 28,
+                backgroundColor: Colors.white,
+                child: Icon(icon, color: const Color(0xFF7C3AED)),
+              ),
             ),
-            child: CircleAvatar(
-              radius: 28,
-              backgroundColor: Colors.white,
-              child: Icon(icon, color: const Color(0xFF7C3AED)),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(title, style: const TextStyle(fontSize: 12)),
-        ],
+            const SizedBox(height: 4),
+            Text(title, style: const TextStyle(fontSize: 12)),
+          ],
+        ),
       ),
     );
   }

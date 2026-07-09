@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'age_selection_screen.dart';
+import '../auth/signup_screen.dart';
+import '../auth/login_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -47,25 +49,33 @@ class WelcomeScreen extends StatelessWidget {
               const Spacer(),
               ElevatedButton(
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const AgeSelectionScreen()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const SignUpScreen()),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
+                  minimumSize: const Size.infinity,
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-                  elevation: 5,
-                  shadowColor: theme.colorScheme.primary.withOpacity(0.5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                 ),
                 child: const Text('Get Started', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               ),
               const SizedBox(height: 16),
               TextButton(
                 onPressed: () {
-                  // Navigate to Login
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const LoginScreen()),
+                  );
                 },
                 child: Text('Already have an account? Log In', style: TextStyle(color: theme.colorScheme.secondary, fontWeight: FontWeight.bold)),
               ),
+              const SizedBox(height: 48),
             ],
           ),
         ),
