@@ -184,7 +184,7 @@ class UserGiftingPanel extends StatelessWidget {
       runSpacing: 12,
       children: options.map((opt) {
         return InkWell(
-          onTap: () => _showSuccessDialog(context, '${opt['title']} OvuPro+'),
+          onTap: () => _handleGiftSelection(context, '${opt['title']} OvuPro+'),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
@@ -227,7 +227,7 @@ class UserGiftingPanel extends StatelessWidget {
       itemBuilder: (context, index) {
         final icon = icons[index];
         return InkWell(
-          onTap: () => _showSuccessDialog(context, '${icon['name']} App Icon'),
+          onTap: () => _handleGiftSelection(context, '${icon['name']} App Icon'),
           child: Column(
             children: [
               Expanded(
@@ -282,7 +282,7 @@ class UserGiftingPanel extends StatelessWidget {
             title: Text(badge['title'] as String, style: TextStyle(color: theme.textPrimary, fontWeight: FontWeight.bold)),
             subtitle: Text(badge['desc'] as String, style: TextStyle(color: theme.textSecondary, fontSize: 12)),
             trailing: const Icon(Icons.add_circle_outline, color: Colors.green),
-            onTap: () => _showSuccessDialog(context, '${badge['title']} Badge'),
+            onTap: () => _handleGiftSelection(context, '${badge['title']} Badge'),
           ),
         );
       }).toList(),
