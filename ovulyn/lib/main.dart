@@ -7,15 +7,19 @@ import 'core/notification_engine.dart';
 import 'core/background_task_manager.dart';
 import 'core/ai_service.dart';
 
+import 'core/error_boundary.dart';
 import 'package:provider/provider.dart';
 import 'core/theme_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  ErrorBoundary.initialize(); // Initialize Global Error Boundary First
+  
   await SupabaseManager.initialize();
   await NotificationEngine().initialize();
   await BackgroundTaskManager.initialize();
   AIService().initialize();
+  
   runApp(
     ChangeNotifierProvider(
       create: (_) => ThemeProvider(),
