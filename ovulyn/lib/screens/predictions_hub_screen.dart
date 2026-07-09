@@ -25,15 +25,15 @@ class PredictionsHubScreen extends StatelessWidget {
     PredictionData(
       title: 'PMS Severity',
       level: 'Moderate',
-      description: 'You may experience mild irritability and breast tenderness starting tomorrow.',
+      description: 'Based on your recent logs, there is an elevated probability of mild irritability and breast tenderness. Predictions may vary.',
       icon: Icons.mood_bad,
       color: Colors.orange,
       severity: 0.6,
     ),
     PredictionData(
-      title: 'Cramp Probability',
-      level: 'High (85%)',
-      description: 'Based on last cycle, cramps are highly likely. Keep a heating pad nearby.',
+      title: 'Ovulation Window',
+      level: 'High Probability',
+      description: 'Based on your historical cycle data, your predicted ovulation window is July 14–16. This is an estimate.',
       icon: Icons.water_drop,
       color: Colors.redAccent,
       severity: 0.85,
@@ -41,7 +41,7 @@ class PredictionsHubScreen extends StatelessWidget {
     PredictionData(
       title: 'Energy Levels',
       level: 'Low',
-      description: 'Energy is expected to dip significantly in the next 48 hours.',
+      description: 'Historically, your energy levels trend lower during this phase. Consider light activity.',
       icon: Icons.battery_charging_full,
       color: Colors.amber,
       severity: 0.3,
@@ -49,7 +49,7 @@ class PredictionsHubScreen extends StatelessWidget {
     PredictionData(
       title: 'Acne Flare-ups',
       level: 'Low Risk',
-      description: 'Hormonal balance is stable; skin should remain clear.',
+      description: 'Your logged hormonal patterns indicate a lower likelihood of acne flare-ups.',
       icon: Icons.face,
       color: Colors.green,
       severity: 0.2,
@@ -57,7 +57,7 @@ class PredictionsHubScreen extends StatelessWidget {
     PredictionData(
       title: 'Sleep Quality',
       level: 'Disturbed',
-      description: 'Progesterone drops may cause slight insomnia tonight.',
+      description: 'Typical luteal phase data suggests potential sleep disturbances tonight. Practice sleep hygiene.',
       icon: Icons.bedtime,
       color: Colors.indigo,
       severity: 0.7,
@@ -65,7 +65,7 @@ class PredictionsHubScreen extends StatelessWidget {
     PredictionData(
       title: 'Bloating Risk',
       level: 'High',
-      description: 'Water retention is peaking. Drink plenty of water and avoid excess sodium.',
+      description: 'Based on your cycle phase, water retention probability is high. Stay hydrated.',
       icon: Icons.air,
       color: Colors.cyan,
       severity: 0.8,
@@ -82,13 +82,31 @@ class PredictionsHubScreen extends StatelessWidget {
         title: const Text('Smart Predictions Hub', style: TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: Colors.transparent,
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(24.0),
-        itemCount: _predictions.length,
-        itemBuilder: (context, index) {
-          final prediction = _predictions[index];
-          return _buildPredictionCard(context, prediction);
-        },
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.all(24.0),
+              itemCount: _predictions.length,
+              itemBuilder: (context, index) {
+                final prediction = _predictions[index];
+                return _buildPredictionCard(context, prediction);
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(
+              'OvuLyn provides educational information and is not a substitute for professional medical advice, diagnosis, or treatment.',
+              style: TextStyle(
+                color: Colors.grey.shade500,
+                fontSize: 10,
+                height: 1.2,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
       ),
     );
   }

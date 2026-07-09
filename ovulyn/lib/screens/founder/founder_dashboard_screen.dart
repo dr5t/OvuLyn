@@ -3,6 +3,7 @@ import '../../theme/ovulyn_theme.dart';
 import 'user_gifting_panel.dart';
 import 'gift_history_screen.dart';
 import 'gift_code_generator_screen.dart';
+import '../../core/role_manager.dart';
 
 class FounderDashboardScreen extends StatefulWidget {
   const FounderDashboardScreen({super.key});
@@ -45,6 +46,14 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
   }
 
   void _openGiftingPanel(Map<String, String>? user) {
+    // RBAC Check
+    if (!RoleManager().canManageUsers) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Permission Denied: You do not have access to manage user gifts.')),
+      );
+      return;
+    }
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -56,13 +65,39 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).extension<OvulynTheme>()!;
+    final roleManager = RoleManager();
+    final String roleDisplay = roleManager.currentUserRole.toString().split('.').last.toUpperCase();
+
+    // Determine available tabs based on role
+    final List<Widget> tabs = [];
+    final List<Widget> tabViews = [];
+
+    if (roleManager.canManageUsers) {
+      tabs.add(const Tab(icon: Icon(Icons.people), text: 'Users'));
+      tabViews.add(_buildGiftsAndRewardsTab(theme));
+      
+      tabs.add(const Tab(icon: Icon(Icons.history), text: 'Audit Log'));
+      tabViews.add(const GiftHistoryScreen());
+    }
+
+    if (roleManager.canReleaseThemes || roleManager.canManageFeatureFlags) {
+      tabs.add(const Tab(icon: Icon(Icons.qr_code), text: 'Codes / Config'));
+      tabViews.add(const GiftCodeGeneratorScreen());
+    }
+
+    if (tabs.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Access Denied')),
+        body: const Center(child: Text('You do not have any admin permissions.')),
+      );
+    }
 
     return DefaultTabController(
-      length: 3,
+      length: tabs.length,
       child: Scaffold(
         backgroundColor: theme.background,
         appBar: AppBar(
-          title: const Text('Founder Dashboard', style: TextStyle(fontWeight: FontWeight.bold)),
+          title: const Text('Staff Dashboard', style: TextStyle(fontWeight: FontWeight.bold)),
           backgroundColor: Colors.transparent,
           elevation: 0,
           foregroundColor: theme.textPrimary,
@@ -70,11 +105,8 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
             indicatorColor: theme.primary,
             labelColor: theme.primary,
             unselectedLabelColor: theme.textSecondary,
-            tabs: const [
-              Tab(icon: Icon(Icons.card_giftcard), text: 'Gifts'),
-              Tab(icon: Icon(Icons.history), text: 'History'),
-              Tab(icon: Icon(Icons.qr_code), text: 'Codes'),
-            ],
+            isScrollable: tabs.length > 3,
+            tabs: tabs,
           ),
           actions: [
             Container(
@@ -84,22 +116,18 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
                 color: Colors.amber.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.admin_panel_settings, color: Colors.amber, size: 16),
-                  SizedBox(width: 6),
-                  Text('ADMIN', style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 12)),
+                  const Icon(Icons.admin_panel_settings, color: Colors.amber, size: 16),
+                  const SizedBox(width: 6),
+                  Text(roleDisplay, style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 10)),
                 ],
               ),
             )
           ],
         ),
         body: TabBarView(
-          children: [
-            _buildGiftsAndRewardsTab(theme),
-            const GiftHistoryScreen(),
-            const GiftCodeGeneratorScreen(),
-          ],
+          children: tabViews,
         ),
       ),
     );
