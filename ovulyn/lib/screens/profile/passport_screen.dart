@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/ovulyn_theme.dart';
 import '../wrapped/annual_wrapped_screen.dart';
+import '../../core/native_widget_service.dart';
 
 class PassportScreen extends StatelessWidget {
   const PassportScreen({super.key});
@@ -148,6 +149,58 @@ class PassportScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Color(0xFF2D2A4A), Color(0xFF6B4C7A)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            '2026 Wrapped',
+                            style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Your cosmic journey this year.',
+                            style: TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 12),
+                          ),
+                        ],
+                      ),
+                      const Icon(Icons.play_circle_fill, color: Colors.white, size: 36),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            // Sync Native Widget Button
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: ElevatedButton.icon(
+                onPressed: () async {
+                  // Mock syncing data to the native widget
+                  await NativeWidgetService.syncCycleData('Day 14', 'Ovulation Window');
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Synced to Native Home Screen Widget!'), backgroundColor: Colors.green),
+                    );
+                  }
+                },
+                icon: const Icon(Icons.widgets),
+                label: const Text('Sync Home Widget (Test)'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.surface,
+                  foregroundColor: theme.primary,
+                  minimumSize: const Size(double.infinity, 50),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: theme.border)),
+                ),
+              ),
+            ),
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
