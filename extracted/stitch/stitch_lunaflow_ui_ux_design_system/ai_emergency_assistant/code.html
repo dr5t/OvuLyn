@@ -1,0 +1,312 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Emergency Support - LunaFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#f2dfff",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#8d36db",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "secondary-fixed": "#ffd9e4",
+                    "surface-container": "#f3ebfa",
+                    "on-surface": "#1d1a24",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#ede5f4",
+                    "on-tertiary-fixed": "#2c0051",
+                    "background": "#fef7ff",
+                    "inverse-surface": "#332f39",
+                    "surface-variant": "#e8dfee",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "surface-tint": "#732ee4",
+                    "primary-fixed-dim": "#d2bbff",
+                    "on-secondary-fixed": "#3e0022",
+                    "on-primary-container": "#ede0ff",
+                    "on-surface-variant": "#4a4455",
+                    "tertiary-fixed": "#f0dbff",
+                    "tertiary": "#730bc1",
+                    "surface-container-low": "#f9f1ff",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#d2bbff",
+                    "inverse-on-surface": "#f6eefc",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#ccc3d8",
+                    "primary": "#630ed4",
+                    "primary-container": "#7c3aed",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e8dfee",
+                    "on-background": "#1d1a24",
+                    "primary-fixed": "#eaddff",
+                    "surface-dim": "#dfd7e6",
+                    "secondary": "#b4136d",
+                    "surface-bright": "#fef7ff",
+                    "on-primary-fixed": "#25005a",
+                    "secondary-container": "#fd56a7",
+                    "outline": "#7b7487",
+                    "error": "#ba1a1a",
+                    "surface": "#fef7ff",
+                    "on-secondary-container": "#600037"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "xxl": "48px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "title-lg": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08);
+        }
+        .chat-container {
+            height: calc(100vh - 120px);
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        .gradient-button {
+            background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+        }
+        .message-bubble-ai {
+            border-bottom-left-radius: 4px;
+        }
+        .message-bubble-user {
+            border-bottom-right-radius: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #7C3AED;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 backdrop-blur-xl bg-surface/80 border-b border-outline-variant/30 shadow-sm h-14 flex items-center justify-between px-gutter">
+<div class="flex items-center gap-3">
+<button class="active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<span class="font-bold text-headline-md font-headline-md text-primary leading-tight">OvuLyn AI Assistant</span>
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Emergency Support</span>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/10 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">support_agent</span>
+</button>
+</header>
+<main class="pt-14 pb-24 h-screen flex flex-col relative">
+<!-- Chat Background Elements -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-20">
+<div class="absolute top-1/4 -left-20 w-64 h-64 bg-primary-container rounded-full blur-[100px]"></div>
+<div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-secondary-container rounded-full blur-[120px]"></div>
+</div>
+<section class="chat-container flex-1 px-gutter py-6 z-10 space-y-6">
+<!-- AI Message -->
+<div class="flex flex-col items-start max-w-[85%] animate-fade-in transition-all duration-700 opacity-100 translate-y-0">
+<div class="glass-card p-4 rounded-[20px] message-bubble-ai text-on-surface">
+<p class="font-body-md text-body-md leading-relaxed">
+                        I understand you're experiencing severe cramps. Based on your cycle history (Day 28), this matches a pattern, but I've prioritized some immediate relief steps for you.
+                    </p>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2 ml-1">Luna AI • 2:14 PM</span>
+</div>
+<!-- Relief Checklist Bento -->
+<div class="glass-card p-6 rounded-[24px] space-y-4 animate-fade-in shadow-xl transition-all duration-700 opacity-100 translate-y-0">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<h3 class="font-title-lg text-title-lg text-primary">Priority Care Steps</h3>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div class="flex items-center p-3 rounded-xl bg-primary-container/10 border border-primary-container/20 hover:bg-primary-container/20 transition-colors cursor-pointer group">
+<span class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-primary font-bold mr-3 shadow-sm">1</span>
+<div class="flex-1">
+<p class="font-body-md font-semibold text-primary">Apply Heat Pack</p>
+<p class="text-label-md text-on-surface-variant">Relaxes uterine muscles</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">check_circle</span>
+</div>
+<div class="flex items-center p-3 rounded-xl bg-primary-container/10 border border-primary-container/20 hover:bg-primary-container/20 transition-colors cursor-pointer group">
+<span class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-primary font-bold mr-3 shadow-sm">2</span>
+<div class="flex-1">
+<p class="font-body-md font-semibold text-primary">Hydration</p>
+<p class="text-label-md text-on-surface-variant">Drink 500ml of warm water</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">check_circle</span>
+</div>
+<div class="flex items-center p-3 rounded-xl bg-primary-container/10 border border-primary-container/20 hover:bg-primary-container/20 transition-colors cursor-pointer group">
+<span class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-primary font-bold mr-3 shadow-sm">3</span>
+<div class="flex-1">
+<p class="font-body-md font-semibold text-primary">Child's Pose Rest</p>
+<p class="text-label-md text-on-surface-variant">Relieves lower back pressure</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Intensity Slider Card -->
+<div class="glass-card p-6 rounded-[24px] space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-title-lg text-title-lg">Track Intensity</h3>
+<span class="text-headline-md font-headline-md text-secondary" id="intensity-val">7/10</span>
+</div>
+<div class="relative py-4">
+<input class="w-full h-2 bg-outline-variant/30 rounded-full appearance-none cursor-pointer accent-primary" id="intensity-slider" max="10" min="1" type="range" value="7">
+<div class="flex justify-between mt-2 text-label-sm text-on-surface-variant font-label-sm uppercase tracking-widest">
+<span class="">Mild</span>
+<span class="">Moderate</span>
+<span class="">Severe</span>
+</div>
+</div>
+</div>
+<!-- Notify Partner Quick Action -->
+<button class="w-full glass-card p-4 rounded-[20px] flex items-center justify-between hover:bg-secondary-container/10 active:scale-[0.98] transition-all border-dashed border-2 border-secondary/30">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container border-2 border-secondary/20">
+<img class="w-full h-full object-cover" data-alt="A warm, intimate profile photograph of a caring partner, soft natural lighting, high-end lifestyle photography, gentle purple color grading to match the app theme, serene and supportive mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAlnF7K5ZqrBH4uYzlX0t2Ttu0LCHfY1J2KFQC6e779xVm7oTbP0obETnxjzs7RdKz_yDtuG3E__4-jAnMUurgvb4rWXMvFY1iRBdkTLXMEa35wHUidmDnqX8Hu_cX7UCGiWASVYdGKPspATt7LlNUszn1CLjpA0wM5_3i42N2izO3s72rq14Z2ug57iymqqMVCNzg8vsd_5XUMjy6ZlUi6McWilyAZwn1XYpz1f9M39jh5NhVtku7IesvlhP46v0YMcJ5Y2Qvq2Y">
+</div>
+<div class="text-left">
+<p class="font-title-lg text-body-lg font-bold">Notify James</p>
+<p class="text-label-md text-on-surface-variant">Send emergency alert &amp; location</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[32px]">send_time_extension</span>
+</button>
+</section>
+<!-- Fixed Bottom Interaction Area -->
+<footer class="fixed bottom-0 left-0 w-full z-40 bg-white/80 backdrop-blur-2xl border-t border-outline-variant/20 px-4 py-4 pb-safe-area-inset-bottom">
+<div class="flex flex-col gap-3">
+<!-- Consult Shortcut -->
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-high h-12 rounded-full flex items-center justify-center gap-2 text-primary font-bold font-label-md hover:bg-primary-container/20 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">medical_services</span>
+                        Consult a Doctor
+                    </button>
+<button class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center text-primary active:scale-95">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Input Row -->
+<div class="flex items-center gap-2">
+<div class="flex-1 relative">
+<input class="w-full h-14 bg-surface-container-low border-none rounded-full px-6 pr-12 focus:ring-2 focus:ring-primary/20 text-body-md placeholder:text-on-surface-variant" placeholder="Tell me more about the pain..." type="text">
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+<button class="w-14 h-14 rounded-full gradient-button text-white flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</footer>
+</main>
+<!-- Navigation Shell Placeholder (Not rendered for transactional/emergency screens as per logic) -->
+<script>
+        // Interactive Intensity Slider
+        const slider = document.getElementById('intensity-slider');
+        const valDisplay = document.getElementById('intensity-val');
+        
+        slider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            valDisplay.textContent = `${val}/10`;
+            
+            // Adjust color based on intensity
+            if (val > 7) {
+                valDisplay.className = 'text-headline-md font-headline-md text-error transition-colors';
+            } else if (val > 4) {
+                valDisplay.className = 'text-headline-md font-headline-md text-secondary transition-colors';
+            } else {
+                valDisplay.className = 'text-headline-md font-headline-md text-primary transition-colors';
+            }
+        });
+
+        // Simple Fade-In logic for chat items
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fade-in').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(el);
+        });
+    </script>
+
+
+</body></html>

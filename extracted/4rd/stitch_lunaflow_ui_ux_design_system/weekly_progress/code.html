@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ovulyn - Week 12 Progress</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#eaddff",
+                    "outline": "#7b7487",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dfd7e6",
+                    "surface": "#fef7ff",
+                    "secondary": "#b4136d",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "inverse-surface": "#332f39",
+                    "surface-variant": "#e8dfee",
+                    "surface-container": "#f3ebfa",
+                    "on-tertiary-container": "#f2dfff",
+                    "on-surface-variant": "#4a4455",
+                    "on-tertiary-fixed": "#2c0051",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#d2bbff",
+                    "primary-container": "#7c3aed",
+                    "on-surface": "#1d1a24",
+                    "secondary-container": "#fd56a7",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#d2bbff",
+                    "tertiary": "#730bc1",
+                    "surface-container-high": "#ede5f4",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f6eefc",
+                    "on-primary-fixed": "#25005a",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-secondary-container": "#600037",
+                    "tertiary-fixed": "#f0dbff",
+                    "surface-tint": "#732ee4",
+                    "tertiary-container": "#8d36db",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "secondary-fixed": "#ffd9e4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#3e0022",
+                    "primary": "#630ed4",
+                    "outline-variant": "#ccc3d8",
+                    "surface-bright": "#fef7ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#ede0ff",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "surface-container-low": "#f9f1ff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-background": "#1d1a24",
+                    "surface-container-highest": "#e8dfee",
+                    "background": "#fef7ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "xxl": "48px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "container-margin": "20px",
+                    "md": "16px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "title-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fef7ff;
+            color: #1d1a24;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.06);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-gradient {
+            background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-24">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/10 flex justify-between items-center px-container-margin py-base h-16">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/10 transition-colors active:opacity-70">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Week 12 Progress</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">share</span>
+</button>
+</header>
+<main class="pt-20 px-container-margin max-w-2xl mx-auto space-y-lg">
+<!-- Hero Section: Fetal Development Illustration -->
+<section class="relative overflow-hidden rounded-[20px] aspect-[4/3] w-full glass-card group">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A high-quality 3D medical illustration of a 12-week-old fetus in the womb. The lighting is soft and ethereal with a pearlescent glow, dominated by soothing lavender and translucent purple tones. The background features subtle, organic fluid movements. The style is clean, clinical yet empathetic, conveying a sense of wonder and health in a premium medical app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAngUVDe6FtOpe_Kd9E6sGkNE2XvlEqHekQPA7teuR5-zsHXjJsOuObHKqTfIHY5tNGF-0mPTvRjmcbJBJPLdK6FJBXVqh101rAu0Uoakj5fAX_R0rwZO3ov1IHWjXhhDSPulVY3Mnx9kAR3oYc0WAKiz1EbGsq8a7pDlsS8Mzp9Oil1eq1gxHAlNVM_2ZmgtRsqqQj0QkxG6wQs8r0if_lWnli-aoN7ul4q2xFeY7eKsVNBZXfJLVMWqgDs5sOc9FXtRkd8a2IiPw"/>
+</div>
+<!-- Overlay Info -->
+<div class="absolute bottom-0 left-0 right-0 p-lg bg-gradient-to-t from-black/40 to-transparent flex justify-between items-end">
+<div class="text-white">
+<p class="font-label-md text-label-md uppercase tracking-wider opacity-90">Size Comparison</p>
+<p class="font-headline-md text-headline-md">Your baby is the size of a Lime</p>
+</div>
+<div class="bg-white/20 backdrop-blur-md rounded-full px-md py-xs border border-white/30">
+<span class="text-white font-label-md text-label-md">~5.4 cm</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Body & Baby Stats -->
+<div class="grid grid-cols-2 gap-md">
+<!-- Baby's Growth Card -->
+<div class="glass-card rounded-[20px] p-lg space-y-base flex flex-col">
+<div class="flex items-center gap-base text-primary">
+<span class="material-symbols-outlined">child_care</span>
+<h2 class="font-title-lg text-title-lg">Baby's Growth</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Fingerprints are forming and reflexes are developing. Your baby can now open and close their tiny fists!
+                </p>
+<div class="mt-auto pt-sm flex flex-wrap gap-xs">
+<span class="px-sm py-xs bg-surface-container rounded-full text-primary font-label-sm text-label-sm">Reflexes</span>
+<span class="px-sm py-xs bg-surface-container rounded-full text-primary font-label-sm text-label-sm">Fingerprints</span>
+</div>
+</div>
+<!-- Body Changes Card -->
+<div class="glass-card rounded-[20px] p-lg space-y-base flex flex-col">
+<div class="flex items-center gap-base text-secondary">
+<span class="material-symbols-outlined">favorite</span>
+<h2 class="font-title-lg text-title-lg">Body Changes</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Morning sickness may be fading, replaced by a "pregnancy glow" as blood volume increases. You might feel more energetic.
+                </p>
+<div class="mt-auto pt-sm">
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-secondary rounded-full"></div>
+</div>
+<p class="font-label-sm text-label-sm mt-xs text-on-surface-variant">T2 Transition: 75%</p>
+</div>
+</div>
+</div>
+<!-- Detailed Checklist Section -->
+<section class="glass-card rounded-[20px] p-lg space-y-md">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-base text-primary">
+<span class="material-symbols-outlined">task_alt</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Weekly Checklist</h2>
+</div>
+<span class="text-primary font-label-md text-label-md">2 of 4 done</span>
+</div>
+<div class="space-y-sm">
+<!-- Checklist Item 1 (Done) -->
+<div class="flex items-center gap-md p-sm rounded-xl bg-surface-container-low border border-outline-variant/30 transition-all">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-white" style="font-variation-settings: 'wght' 600">check</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-surface line-through opacity-60">Schedule first trimester screening</p>
+<p class="font-label-sm text-label-sm text-primary">Completed Monday</p>
+</div>
+</div>
+<!-- Checklist Item 2 (Done) -->
+<div class="flex items-center gap-md p-sm rounded-xl bg-surface-container-low border border-outline-variant/30">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-white" style="font-variation-settings: 'wght' 600">check</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-surface line-through opacity-60">Start daily pregnancy yoga</p>
+</div>
+</div>
+<!-- Checklist Item 3 (Pending) -->
+<div class="flex items-center gap-md p-sm rounded-xl bg-white border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant group-hover:border-primary transition-colors"></div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-surface">Book 12-week nuchal translucency scan</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Recommended by Week 13</p>
+</div>
+</div>
+<!-- Checklist Item 4 (Pending) -->
+<div class="flex items-center gap-md p-sm rounded-xl bg-white border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant group-hover:border-primary transition-colors"></div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-surface">Increase calcium and iron intake</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Insights / Tip of the Week -->
+<section class="rounded-[20px] p-lg step-gradient text-white flex gap-lg relative overflow-hidden">
+<!-- Background Decorative Element -->
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">lightbulb</span>
+</div>
+<div class="relative z-10 space-y-xs">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1">lightbulb</span>
+<p class="font-label-sm text-label-sm uppercase tracking-widest font-bold">Expert Insight</p>
+</div>
+<h3 class="font-title-lg text-title-lg">Listen to your body</h3>
+<p class="font-body-md text-body-md opacity-90 leading-relaxed">
+                    You're entering the 'Golden Quarter'. If you're feeling a sudden burst of energy, use it to plan ahead, but remember to prioritize rest as your organs shift to accommodate baby.
+                </p>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-surface/80 backdrop-blur-md border-t border-white/10 shadow-md z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-secondary/80 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary p-2 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">calendar_today</span>
+<span class="font-label-md text-label-md">Timeline</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-secondary/80 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-secondary/80 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<!-- Micro-interactions Script -->
+<script>
+        document.querySelectorAll('.cursor-pointer').forEach(item => {
+            item.addEventListener('click', function() {
+                const checkCircle = this.querySelector('.border-2');
+                const text = this.querySelector('.font-body-md');
+                
+                if (checkCircle.classList.contains('bg-primary')) {
+                    checkCircle.classList.remove('bg-primary', 'border-primary');
+                    checkCircle.innerHTML = '';
+                    text.classList.remove('line-through', 'opacity-60');
+                } else {
+                    checkCircle.classList.add('bg-primary', 'border-primary');
+                    checkCircle.innerHTML = '<span class="material-symbols-outlined text-[16px] text-white" style="font-variation-settings: \'wght\' 600">check</span>';
+                    checkCircle.classList.add('flex', 'items-center', 'justify-center');
+                    text.classList.add('line-through', 'opacity-60');
+                }
+            });
+        });
+    </script>
+</body></html>

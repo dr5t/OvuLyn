@@ -1,0 +1,254 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>OvuLyn | Secure Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#1d1a24",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f9f1ff",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#fef7ff",
+                    "on-primary-fixed": "#25005a",
+                    "on-tertiary-container": "#f2dfff",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-secondary-fixed": "#3e0022",
+                    "on-tertiary-fixed": "#2c0051",
+                    "on-background": "#1d1a24",
+                    "surface-tint": "#732ee4",
+                    "secondary": "#b4136d",
+                    "surface-dim": "#dfd7e6",
+                    "tertiary-container": "#8d36db",
+                    "on-surface-variant": "#4a4455",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "outline": "#7b7487",
+                    "on-primary-container": "#ede0ff",
+                    "surface-variant": "#e8dfee",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "surface": "#fef7ff",
+                    "secondary-container": "#fd56a7",
+                    "primary": "#630ed4",
+                    "background": "#fef7ff",
+                    "tertiary": "#730bc1",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e8dfee",
+                    "inverse-on-surface": "#f6eefc",
+                    "surface-container-high": "#ede5f4",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#d2bbff",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "inverse-surface": "#332f39",
+                    "inverse-primary": "#d2bbff",
+                    "primary-fixed": "#eaddff",
+                    "on-secondary-container": "#600037",
+                    "surface-container": "#f3ebfa",
+                    "secondary-fixed": "#ffd9e4",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#ccc3d8",
+                    "primary-container": "#7c3aed"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xxl": "48px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "container-margin": "20px",
+                    "md": "16px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "title-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus-within {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+            border-color: #732ee4;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col items-center justify-center p-container-margin overflow-hidden relative">
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary/10 rounded-full blur-[100px]"></div>
+</div>
+<!-- Login Container -->
+<main class="w-full max-w-md z-10 space-y-xl">
+<!-- Header Section -->
+<header class="text-center space-y-base">
+<div class="inline-flex items-center justify-center p-md bg-surface-container-highest rounded-2xl mb-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">OvuLyn</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface tracking-tight">Welcome back</h1>
+<p class="text-on-surface-variant font-body-md max-w-[280px] mx-auto">Access your health sanctuary with secure biometric authentication.</p>
+</header>
+<!-- Login Form -->
+<section class="space-y-lg">
+<form class="space-y-md" onsubmit="event.preventDefault()">
+<!-- Email Field -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant ml-xs">Email Address</label>
+<div class="glass-input flex items-center px-md py-sm rounded-xl">
+<span class="material-symbols-outlined text-on-surface-variant mr-md" style="font-size: 20px;">mail</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md text-on-surface placeholder:text-on-surface-variant/40" placeholder="name@example.com" type="email">
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<div class="flex justify-between items-center px-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Password</label>
+<a class="font-label-md text-label-md text-primary hover:text-tertiary transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="glass-input flex items-center px-md py-sm rounded-xl">
+<span class="material-symbols-outlined text-on-surface-variant mr-md" style="font-size: 20px;">lock</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md text-on-surface placeholder:text-on-surface-variant/40" placeholder="••••••••" type="password">
+<button class="material-symbols-outlined text-on-surface-variant/60 hover:text-primary transition-colors" type="button">visibility</button>
+</div>
+</div>
+<!-- Primary Login Button -->
+<button class="w-full btn-gradient text-on-primary py-md px-lg rounded-xl font-title-lg text-title-lg shadow-lg shadow-primary/20 active:scale-95 transition-transform duration-200 mt-md flex items-center justify-center group">
+<span class="mr-base">Log In</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-md py-base">
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Or login with</span>
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+</div>
+<!-- Biometric Section -->
+<div class="flex flex-col items-center space-y-md">
+<button class="relative group flex flex-col items-center justify-center p-xl rounded-[2.5rem] glass-input hover:border-primary/50 transition-all duration-500 overflow-hidden" id="biometric-btn">
+<div class="shimmer absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="bg-surface-container-high p-lg rounded-full mb-base relative z-10">
+<span class="material-symbols-outlined text-primary" style="font-size: 48px;">fingerprint</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant relative z-10">FaceID / Fingerprint</span>
+</button>
+<p class="font-body-md text-on-surface-variant text-center px-xl">
+                    By logging in, you agree to our <a class="text-primary underline decoration-primary/30" href="#">Privacy Policy</a> and <a class="text-primary underline decoration-primary/30" href="#">Terms</a>.
+                </p>
+</div>
+</section>
+<!-- New User Section -->
+<footer class="text-center">
+<p class="font-body-md text-on-surface-variant">New to OvuLyn? <a class="font-title-lg text-primary hover:text-tertiary transition-colors ml-xs" href="#">Create account</a></p>
+</footer>
+</main>
+<!-- Medical Precision Decorative Cards (Desktop Only) -->
+<div class="hidden lg:block fixed left-xxl top-[50%] translate-y-[-50%] space-y-lg w-64 pointer-events-none">
+<div class="bg-white/40 backdrop-blur-xl p-lg rounded-[20px] border border-white/50 shadow-xl space-y-base transform -rotate-2">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-md text-on-surface">End-to-End Encryption</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full w-full overflow-hidden">
+<div class="h-full bg-secondary w-full animate-pulse"></div>
+</div>
+</div>
+<div class="bg-white/40 backdrop-blur-xl p-lg rounded-[20px] border border-white/50 shadow-xl space-y-base translate-x-12 rotate-2">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-on-surface">Data Sovereignty</span>
+</div>
+<p class="text-[10px] text-on-surface-variant leading-relaxed">Your medical data is stored on private, HIPAA-compliant servers with multi-layer verification.</p>
+</div>
+</div>
+<!-- UI Micro-interactions -->
+<script>
+        const bioBtn = document.getElementById('biometric-btn');
+        bioBtn.addEventListener('mousedown', () => {
+            bioBtn.style.transform = 'scale(0.96)';
+        });
+        bioBtn.addEventListener('mouseup', () => {
+            bioBtn.style.transform = 'scale(1)';
+        });
+        bioBtn.addEventListener('mouseleave', () => {
+            bioBtn.style.transform = 'scale(1)';
+        });
+
+        // Toggle password visibility
+        const togglePass = document.querySelector('button.material-symbols-outlined');
+        const passInput = document.querySelector('input[type="password"]');
+        togglePass.addEventListener('click', () => {
+            const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passInput.setAttribute('type', type);
+            togglePass.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+        });
+    </script>
+
+
+</body></html>

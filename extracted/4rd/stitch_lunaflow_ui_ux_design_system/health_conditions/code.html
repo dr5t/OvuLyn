@@ -1,0 +1,299 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Ovulyn Onboarding - Health Conditions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Config Execution -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary": "#ffffff",
+                "on-surface": "#1d1a24",
+                "on-error": "#ffffff",
+                "error": "#ba1a1a",
+                "surface-container-low": "#f9f1ff",
+                "on-primary": "#ffffff",
+                "error-container": "#ffdad6",
+                "surface-bright": "#fef7ff",
+                "on-primary-fixed": "#25005a",
+                "on-tertiary-container": "#f2dfff",
+                "on-tertiary-fixed-variant": "#6900b3",
+                "on-secondary-fixed": "#3e0022",
+                "on-tertiary-fixed": "#2c0051",
+                "on-background": "#1d1a24",
+                "surface-tint": "#732ee4",
+                "secondary": "#b4136d",
+                "surface-dim": "#dfd7e6",
+                "tertiary-container": "#8d36db",
+                "on-surface-variant": "#4a4455",
+                "tertiary-fixed-dim": "#ddb7ff",
+                "outline": "#7b7487",
+                "on-primary-container": "#ede0ff",
+                "surface-variant": "#e8dfee",
+                "on-secondary-fixed-variant": "#8c0053",
+                "surface": "#fef7ff",
+                "secondary-container": "#fd56a7",
+                "primary": "#630ed4",
+                "background": "#fef7ff",
+                "tertiary": "#730bc1",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#e8dfee",
+                "inverse-on-surface": "#f6eefc",
+                "surface-container-high": "#ede5f4",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed-dim": "#d2bbff",
+                "tertiary-fixed": "#f0dbff",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed-variant": "#5a00c6",
+                "inverse-surface": "#332f39",
+                "inverse-primary": "#d2bbff",
+                "primary-fixed": "#eaddff",
+                "on-secondary-container": "#600037",
+                "surface-container": "#f3ebfa",
+                "secondary-fixed": "#ffd9e4",
+                "secondary-fixed-dim": "#ffb0cd",
+                "outline-variant": "#ccc3d8",
+                "primary-container": "#7c3aed"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "lg": "24px",
+                "xxl": "48px",
+                "xs": "4px",
+                "gutter": "16px",
+                "sm": "12px",
+                "base": "8px",
+                "container-margin": "20px",
+                "md": "16px",
+                "xl": "32px"
+            },
+            "fontFamily": {
+                "title-lg": ["Inter"],
+                "label-sm": ["Inter"],
+                "label-md": ["Inter"],
+                "headline-md": ["Manrope"],
+                "body-md": ["Inter"],
+                "display-lg": ["Manrope"],
+                "headline-lg-mobile": ["Manrope"],
+                "body-lg": ["Inter"],
+                "headline-lg": ["Manrope"]
+            },
+            "fontSize": {
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08);
+        }
+        
+        .chip-active {
+            background-color: #7c3aed; /* Primary Container approx */
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .gradient-button {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+        }
+
+        .premium-blur-bg {
+            background: radial-gradient(circle at top right, #f3ebfa 0%, #fef7ff 100%);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Prevent scroll bounce for a native app feel */
+        body {
+            overscroll-behavior-y: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md premium-blur-bg min-h-screen flex flex-col">
+<!-- Top Navigation (Shell Rule: Suppressed as it's Transactional/Onboarding, but rendering a custom simple header) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin py-base bg-surface/80 backdrop-blur-md">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'wght' 600;">arrow_back</span>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-primary">OvuLyn</div>
+<div class="w-8"></div> <!-- Spacer -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col pt-xxl px-container-margin pb-xxl max-w-lg mx-auto w-full">
+<!-- Header Section -->
+<div class="mt-xl mb-xl text-center md:text-left">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-sm">
+                Any health conditions?
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                This helps us tailor your health regularity score and provide accurate insights.
+            </p>
+</div>
+<!-- Artistic Element: Subtle Animated Ambient Background Decor -->
+<div class="relative w-full h-48 mb-lg rounded-xl overflow-hidden glass-card">
+<div class="absolute inset-0 bg-cover bg-center opacity-60" data-alt="A macro photography shot of soft, ethereal lavender and orchid colored silk fabric flowing gently in the air. The lighting is bright and high-key, creating a clean, professional medical-grade aesthetic with soft shadows. The overall mood is peaceful and high-end, representing wellness and delicate health care." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0jBovpT_-fP-MagBx98kHVds-279wgqDjAFYH_eK8OTskNava5t-nzy8sddfiZ3zCEQesK5z6Y5Q2x8U9JVTOj4YLTa6ZY6MrVrt4jHy3e3jl_vk2P3rbgTEB_WwUNaaGUm_mjA09NuDZG9_Do9auZBUOMaVgzzFhXB_4koDSctCB3DhjrOfY2DfOQYXF3UVcw2zIARD8nPPKefslrb7q4109cZ_TM58kX8h9mVh5YsGJ_6LD04q2jKY8BXw4gut-arpNQYJrWV8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+<!-- Dynamic Floating Data Viz Decoration -->
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div class="flex gap-1 items-end">
+<div class="w-2 h-8 bg-primary/20 rounded-full"></div>
+<div class="w-2 h-12 bg-primary/40 rounded-full"></div>
+<div class="w-2 h-16 bg-primary/60 rounded-full"></div>
+<div class="w-2 h-10 bg-primary/30 rounded-full"></div>
+</div>
+<div class="text-right">
+<span class="text-label-sm font-label-sm text-primary uppercase block">Precision Tracking</span>
+<span class="text-headline-md font-headline-md text-primary">98.4%</span>
+</div>
+</div>
+</div>
+<!-- Selection Grid -->
+<section class="flex flex-wrap gap-md justify-center md:justify-start">
+<!-- Condition Chip: PCOS -->
+<button class="group flex items-center gap-base px-lg py-md rounded-full border border-outline-variant bg-surface-container-lowest transition-all duration-200 hover:border-primary/50" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-primary text-[20px]">spa</span>
+<span class="font-title-lg text-body-lg">PCOS</span>
+</button>
+<!-- Condition Chip: Endometriosis -->
+<button class="group flex items-center gap-base px-lg py-md rounded-full border border-outline-variant bg-surface-container-lowest transition-all duration-200 hover:border-primary/50" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-primary text-[20px]">emergency_home</span>
+<span class="font-title-lg text-body-lg">Endometriosis</span>
+</button>
+<!-- Condition Chip: Thyroid Issues -->
+<button class="group flex items-center gap-base px-lg py-md rounded-full border border-outline-variant bg-surface-container-lowest transition-all duration-200 hover:border-primary/50" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-primary text-[20px]">monitor_heart</span>
+<span class="font-title-lg text-body-lg">Thyroid issues</span>
+</button>
+<!-- Condition Chip: PMDD -->
+<button class="group flex items-center gap-base px-lg py-md rounded-full border border-outline-variant bg-surface-container-lowest transition-all duration-200 hover:border-primary/50" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-primary text-[20px]">psychology</span>
+<span class="font-title-lg text-body-lg">PMDD</span>
+</button>
+<!-- Condition Chip: Irregular Cycles -->
+<button class="group flex items-center gap-base px-lg py-md rounded-full border border-outline-variant bg-surface-container-lowest transition-all duration-200 hover:border-primary/50" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-primary text-[20px]">rebase_edit</span>
+<span class="font-title-lg text-body-lg">Irregular Cycles</span>
+</button>
+<!-- Condition Chip: None -->
+<button class="group flex items-center gap-base px-lg py-md rounded-full border border-outline-variant bg-surface-container-lowest transition-all duration-200 hover:border-primary/50" onclick="selectNone(this)">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="font-title-lg text-body-lg">None</span>
+</button>
+</section>
+<!-- Information Card -->
+<div class="mt-xl p-lg rounded-xl glass-card flex gap-md items-start">
+<span class="material-symbols-outlined text-primary mt-1">verified_user</span>
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-xs">Medical Privacy</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Your health data is encrypted and only used to improve your cycle predictions. We never share sensitive medical information with third parties.
+                </p>
+</div>
+</div>
+</main>
+<!-- Fixed Footer Action -->
+<footer class="sticky bottom-0 p-container-margin bg-surface/80 backdrop-blur-lg flex flex-col gap-base">
+<button class="gradient-button w-full py-md rounded-xl text-white font-title-lg shadow-lg active:scale-[0.98] transition-transform">
+            Continue
+        </button>
+<p class="text-center font-label-md text-label-md text-on-surface-variant/60">
+            Step 3 of 5
+        </p>
+</footer>
+<script>
+        function toggleChip(el) {
+            // Find "None" chip and deselect it if any other is clicked
+            const noneChip = document.querySelector('[onclick="selectNone(this)"]');
+            if (noneChip.classList.contains('chip-active')) {
+                noneChip.classList.remove('chip-active');
+                noneChip.classList.add('bg-surface-container-lowest', 'border-outline-variant');
+                noneChip.querySelector('span:last-child').classList.remove('text-white');
+                noneChip.querySelector('.material-symbols-outlined').classList.remove('text-white');
+                noneChip.querySelector('.material-symbols-outlined').classList.add('text-primary');
+            }
+
+            el.classList.toggle('chip-active');
+            const text = el.querySelector('span:last-child');
+            const icon = el.querySelector('.material-symbols-outlined');
+            
+            if (el.classList.contains('chip-active')) {
+                el.classList.remove('bg-surface-container-lowest', 'border-outline-variant');
+                text.classList.add('text-white');
+                icon.classList.remove('text-primary');
+                icon.classList.add('text-white');
+                // Micro-interaction haptic feel
+                el.style.transform = "scale(0.95)";
+                setTimeout(() => el.style.transform = "scale(1)", 100);
+            } else {
+                el.classList.add('bg-surface-container-lowest', 'border-outline-variant');
+                text.classList.remove('text-white');
+                icon.classList.remove('text-white');
+                icon.classList.add('text-primary');
+            }
+        }
+
+        function selectNone(el) {
+            // Deselect all other chips
+            const otherChips = document.querySelectorAll('[onclick="toggleChip(this)"]');
+            otherChips.forEach(chip => {
+                chip.classList.remove('chip-active');
+                chip.classList.add('bg-surface-container-lowest', 'border-outline-variant');
+                chip.querySelector('span:last-child').classList.remove('text-white');
+                chip.querySelector('.material-symbols-outlined').classList.remove('text-white');
+                chip.querySelector('.material-symbols-outlined').classList.add('text-primary');
+            });
+
+            // Toggle "None"
+            el.classList.toggle('chip-active');
+            const text = el.querySelector('span:last-child');
+            const icon = el.querySelector('.material-symbols-outlined');
+
+            if (el.classList.contains('chip-active')) {
+                el.classList.remove('bg-surface-container-lowest', 'border-outline-variant');
+                text.classList.add('text-white');
+                icon.classList.remove('text-primary');
+                icon.classList.add('text-white');
+            } else {
+                el.classList.add('bg-surface-container-lowest', 'border-outline-variant');
+                text.classList.remove('text-white');
+                icon.classList.remove('text-white');
+                icon.classList.add('text-primary');
+            }
+        }
+    </script>
+
+
+</body></html>

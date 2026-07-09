@@ -1,0 +1,295 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Ovulyn - Set up your cycle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary": "#ffffff",
+                "on-surface": "#1d1a24",
+                "on-error": "#ffffff",
+                "error": "#ba1a1a",
+                "surface-container-low": "#f9f1ff",
+                "on-primary": "#ffffff",
+                "error-container": "#ffdad6",
+                "surface-bright": "#fef7ff",
+                "on-primary-fixed": "#25005a",
+                "on-tertiary-container": "#f2dfff",
+                "on-tertiary-fixed-variant": "#6900b3",
+                "on-secondary-fixed": "#3e0022",
+                "on-tertiary-fixed": "#2c0051",
+                "on-background": "#1d1a24",
+                "surface-tint": "#732ee4",
+                "secondary": "#b4136d",
+                "surface-dim": "#dfd7e6",
+                "tertiary-container": "#8d36db",
+                "on-surface-variant": "#4a4455",
+                "tertiary-fixed-dim": "#ddb7ff",
+                "outline": "#7b7487",
+                "on-primary-container": "#ede0ff",
+                "surface-variant": "#e8dfee",
+                "on-secondary-fixed-variant": "#8c0053",
+                "surface": "#fef7ff",
+                "secondary-container": "#fd56a7",
+                "primary": "#630ed4",
+                "background": "#fef7ff",
+                "tertiary": "#730bc1",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#e8dfee",
+                "inverse-on-surface": "#f6eefc",
+                "surface-container-high": "#ede5f4",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed-dim": "#d2bbff",
+                "tertiary-fixed": "#f0dbff",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed-variant": "#5a00c6",
+                "inverse-surface": "#332f39",
+                "inverse-primary": "#d2bbff",
+                "primary-fixed": "#eaddff",
+                "on-secondary-container": "#600037",
+                "surface-container": "#f3ebfa",
+                "secondary-fixed": "#ffd9e4",
+                "secondary-fixed-dim": "#ffb0cd",
+                "outline-variant": "#ccc3d8",
+                "primary-container": "#7c3aed"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "card": "20px",
+                "full": "9999px"
+            },
+            "spacing": {
+                "lg": "24px",
+                "xxl": "48px",
+                "xs": "4px",
+                "gutter": "16px",
+                "sm": "12px",
+                "base": "8px",
+                "container-margin": "20px",
+                "md": "16px",
+                "xl": "32px"
+            },
+            "fontFamily": {
+                "title-lg": ["Inter"],
+                "label-sm": ["Inter"],
+                "label-md": ["Inter"],
+                "headline-md": ["Manrope"],
+                "body-md": ["Inter"],
+                "display-lg": ["Manrope"],
+                "headline-lg-mobile": ["Manrope"],
+                "body-lg": ["Inter"],
+                "headline-lg": ["Manrope"]
+            },
+            "fontSize": {
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FAFAFC;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #EADDFF;
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #7C3AED;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: transform 0.1s ease-in-out;
+        }
+        input[type="range"]::-webkit-slider-thumb:active {
+            transform: scale(1.2);
+        }
+        .date-input-custom::-webkit-calendar-picker-indicator {
+            background: transparent;
+            bottom: 0;
+            color: transparent;
+            cursor: pointer;
+            height: auto;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: auto;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-white/10 flex justify-between items-center px-container-margin py-base w-full">
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-primary-container/10 transition-colors rounded-full active:opacity-70">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary">OvuLyn</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a woman with a kind expression, soft natural lighting, high-end skincare aesthetic, clean background, minimal and modern vibe consistent with a premium health application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCASo2kPVb_4woc9YyPv28-txrx7DS53uABTimIS1C3sHTUgnzOdp5G6N3HJB-cbxBJl9UEE1myhuW5-wmKk5lGRTkOs82IWJ3fS4Zbt5KzwdyDa50tdfRCAa6kL1TVnFwK3LedvzoPcCzcCV_yNyduSB8wQWNI0OJWAy_Jms6ihgFg4_sC1LC0xqA-j2XrAdnw_FnStZ4G7gsqsFdvypczSN79MGq_OjzrYNtYc9-iRZPDUQIJN0yMxn8wgzsPne1s6h3McGCtwUg">
+</div>
+</header>
+<main class="flex-grow pt-xxl pb-xxl px-container-margin mt-12 max-w-2xl mx-auto w-full">
+<!-- Headline Section -->
+<div class="mb-xl text-center md:text-left">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Set up your cycle</h1>
+<p class="text-on-surface-variant font-body-lg">Provide a few details for personalized insights and accurate tracking.</p>
+</div>
+<div class="space-y-lg">
+<!-- Date Picker Card -->
+<section class="glass-card rounded-card p-lg transition-transform hover:translate-y-[-2px] duration-300">
+<div class="flex items-center gap-md mb-md">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">calendar_month</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface">When did your last period start?</h2>
+</div>
+<div class="relative">
+<input class="date-input-custom w-full h-14 bg-surface-container-lowest border-2 border-outline-variant rounded-xl px-md font-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" type="date" value="2023-10-24">
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+<span class="material-symbols-outlined text-outline">event</span>
+</div>
+</div>
+</section>
+<!-- Period Duration Slider Card -->
+<section class="glass-card rounded-card p-lg transition-transform hover:translate-y-[-2px] duration-300">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-secondary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary">water_drop</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Period duration</h2>
+</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-md py-xs rounded-full font-bold">
+<span id="period-val" class="">5</span> days
+                    </div>
+</div>
+<p class="text-on-surface-variant text-body-md mb-lg">How long does your period usually last?</p>
+<div class="relative px-2">
+<input class="accent-primary" id="period-slider" max="14" min="1" step="1" type="range" value="5">
+<div class="flex justify-between mt-sm text-label-md text-outline">
+<span class="">1 day</span>
+<span class="">14 days</span>
+</div>
+</div>
+</section>
+<!-- Cycle Length Slider Card -->
+<section class="glass-card rounded-card p-lg transition-transform hover:translate-y-[-2px] duration-300">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-tertiary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary">sync</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Cycle length</h2>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed px-md py-xs rounded-full font-bold">
+<span id="cycle-val" class="">28</span> days
+                    </div>
+</div>
+<p class="text-on-surface-variant text-body-md mb-lg">How long is your typical cycle?</p>
+<div class="relative px-2">
+<input class="accent-primary" id="cycle-slider" max="45" min="21" step="1" type="range" value="28">
+<div class="flex justify-between mt-sm text-label-md text-outline">
+<span class="">21 days</span>
+<span class="">45 days</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Illustration / Mood area -->
+<div class="mt-xl relative h-48 rounded-card overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10"></div>
+
+<div class="relative z-10 h-full flex items-center justify-center p-xl text-center">
+<p class="font-title-lg italic text-primary/60 max-w-sm">"Your cycle is unique. We're here to help you understand it better."</p>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom Action -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface/80 backdrop-blur-md px-container-margin py-md border-t border-white/10 z-50 flex justify-center">
+<button class="w-full max-w-2xl bg-gradient-to-r from-primary to-secondary text-on-primary font-title-lg h-14 rounded-full shadow-lg shadow-primary/20 hover:shadow-xl hover:scale-[1.01] transition-all active:scale-95 flex items-center justify-center gap-sm">
+            Continue
+            <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</footer>
+<script>
+        // Interactive Slider Updates
+        const periodSlider = document.getElementById('period-slider');
+        const periodVal = document.getElementById('period-val');
+        const cycleSlider = document.getElementById('cycle-slider');
+        const cycleVal = document.getElementById('cycle-val');
+
+        periodSlider.addEventListener('input', (e) => {
+            periodVal.textContent = e.target.value;
+        });
+
+        cycleSlider.addEventListener('input', (e) => {
+            cycleVal.textContent = e.target.value;
+        });
+
+        // Add subtle interaction effect to cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98) translateY(0px)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+
+        // Simple animation for the button pulse
+        const mainBtn = document.querySelector('footer button');
+        setInterval(() => {
+            mainBtn.classList.add('ring-4', 'ring-primary/10');
+            setTimeout(() => {
+                mainBtn.classList.remove('ring-4', 'ring-primary/10');
+            }, 1000);
+        }, 3000);
+    </script>
+
+
+</body></html>

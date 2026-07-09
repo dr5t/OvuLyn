@@ -1,0 +1,299 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Ovulyn - Pregnancy Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "success-emerald": "#10B981",
+                    "on-secondary-fixed-variant": "#713700",
+                    "tertiary": "#006398",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#ffdcc5",
+                    "tertiary-fixed-dim": "#93ccff",
+                    "on-tertiary-fixed": "#001d32",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#FFF4ED",
+                    "on-surface-variant": "#584237",
+                    "primary-fixed": "#ffdbca",
+                    "on-background": "#251913",
+                    "background": "#fff8f6",
+                    "surface-variant": "#f6ded3",
+                    "secondary-container": "#fd933d",
+                    "outline": "#8c7164",
+                    "on-tertiary-container": "#003554",
+                    "surface-bright": "#fff8f6",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#fce3d9",
+                    "on-primary-fixed": "#341100",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#944a00",
+                    "inverse-primary": "#ffb690",
+                    "shadow-tint": "rgba(249, 115, 22, 0.08)",
+                    "surface": "#fff8f6",
+                    "surface-dim": "#edd5cb",
+                    "primary": "#9d4300",
+                    "primary-fixed-dim": "#ffb690",
+                    "on-primary-container": "#582200",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#fff1eb",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#004b74",
+                    "on-secondary-container": "#693300",
+                    "primary-container": "#f97316",
+                    "outline-variant": "#e0c0b1",
+                    "tertiary-fixed": "#cde5ff",
+                    "inverse-on-surface": "#ffede6",
+                    "tertiary-container": "#00a2f4",
+                    "on-primary-fixed-variant": "#783200",
+                    "secondary-fixed-dim": "#ffb783",
+                    "surface-container": "#ffeae0",
+                    "surface-container-highest": "#f6ded3",
+                    "inverse-surface": "#3c2d26",
+                    "on-surface": "#251913",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#301400"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "base": "8px",
+                    "card-padding": "20px",
+                    "container-margin": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "label-sm": ["10px", {"lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .shadow-tint {
+            box-shadow: 0 10px 30px -5px rgba(249, 115, 22, 0.08);
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .progress-gradient {
+            background: linear-gradient(90deg, #F97316 0%, #FFB783 100%);
+        }
+        .baby-pulse {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.9; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 w-full sticky top-0 z-50 backdrop-blur-xl border-b border-outline-variant/20 shadow-tint flex items-center justify-between px-container-margin py-base w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A soft, professional studio portrait of a glowing pregnant woman with warm lighting, neutral colors, and a serene expression, reflecting a high-end wellness and maternal health brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQGSHsHXDK8UZujJktXk-7jMe0ihCjx3NYjv2xsC9KO75t_gDffoFPepZYmjwlFY8Mdrqf077Du1nCb2PiR6FEMVVih5nkO1YBKblzSJSx9IQLVzigOPfpMVXZLzxLf9xJ40qEHuc5IhZcGAs1MQEOvch3GBA7r69GvBauUlgX8VSwdVvqK233rliZ7uofCcJxde3hr-J02oasdAyMHHLkgkNsGZ4yrIEm5YSJoN-UcFcabsz-yit6Jlw_MvQSWsrcCWOvWiFKLTY">
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">OvuLyn</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-low text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="max-w-2xl mx-auto px-container-margin mt-base space-y-6">
+<!-- Hero Section: Circular Growth Indicator -->
+<section class="bg-surface-container-lowest rounded-[32px] p-card-padding shadow-tint overflow-hidden relative border border-outline-variant/10">
+<div class="relative z-10 flex flex-col items-center">
+<div class="text-center mb-6">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest bg-primary-fixed px-3 py-1 rounded-full">Week 12</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mt-2">Your baby is the size of a Plum</h2>
+</div>
+<!-- Growth Visualization -->
+<div class="relative w-64 h-64 flex items-center justify-center mb-6">
+<!-- Outer Ring -->
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-surface-container-high" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="12"></circle>
+<circle class="transition-all duration-1000" cx="128" cy="128" fill="transparent" r="110" stroke="url(#gradient)" stroke-dasharray="691" stroke-dashoffset="110" stroke-linecap="round" stroke-width="12"></circle>
+<defs>
+<linearGradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#9d4300"></stop>
+<stop offset="100%" stop-color="#f97316"></stop>
+</linearGradient>
+</defs>
+</svg>
+<!-- Baby Illustration Placeholder -->
+<div class="w-48 h-48 rounded-full bg-surface-tint flex items-center justify-center baby-pulse overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="A minimalist, soft-focus artistic 3D medical illustration of a 12-week fetus in utero, styled with a warm peach and orange color palette, glowing edges, and a serene, safe, and nurturing atmosphere suitable for a premium pregnancy app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhKkhtAy6pHuy1N5d8zBG-VcSYTZlAUaPSKGRr5A2WYeN3QZi9GCkbqHbV5HOrEEOD5SfxlyuuLQPzf88vY7uZo_RiUG6hXGS5yIgAvyLqTNQu6eeKqYmkT1lqb8_-mD81dKbLrre_VLLRufm3zxVc7GLQdTbb0uRekr3xmEiSZAelUiwxsXOqV2QWMMp1SupDRpe_y09Jfcs2inLmM-zz6ql6PyUYEJvsSNwN9oEgpTWxIGi6uelrx2vgvThUH44SW-Z0YUgdR7s">
+</div>
+</div>
+<!-- Milestone Progress -->
+<div class="w-full px-4">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">1st Trimester</span>
+<span class="font-label-md text-label-md text-primary font-bold">84% Complete</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full progress-gradient rounded-full" style="width: 84%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center mt-4">Only 2 weeks until your 2nd Trimester begins!</p>
+</div>
+</div>
+</section>
+<!-- Daily Insight -->
+<section class="bg-primary-container/10 border border-primary-container/20 rounded-3xl p-card-padding flex gap-4 items-start">
+<div class="w-12 h-12 rounded-2xl bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white">smart_toy</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-primary font-bold mb-1">DAILY AI INSIGHT</h3>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                    Your baby's vocal cords are forming! Consider starting a prenatal vitamin with DHA today to support brain development.
+                </p>
+</div>
+</section>
+<!-- Health Cards Grid (Bento Style) -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Weight Gain -->
+<div class="bg-surface-container-lowest p-card-padding rounded-[24px] shadow-tint border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary-container">monitor_weight</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Weight Gain</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-on-surface">+2.4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">kg</span>
+</div>
+<div class="mt-2 text-success-emerald font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                    On track for W12
+                </div>
+</div>
+<!-- Hydration -->
+<div class="bg-surface-container-lowest p-card-padding rounded-[24px] shadow-tint border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-tertiary-container">water_drop</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Hydration</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-on-surface">1.8</span>
+<span class="font-label-md text-label-md text-on-surface-variant">L</span>
+</div>
+<div class="mt-2 text-on-surface-variant font-label-sm text-label-sm">
+                    Goal: 2.5L
+                </div>
+</div>
+<!-- Baby Kicks (Full width in mobile grid) -->
+<div class="col-span-2 bg-surface-container-lowest p-card-padding rounded-[24px] shadow-tint border border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">child_care</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase block">Baby Kicks</span>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Not felt yet</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full italic">Typical at 16-24w</span>
+</div>
+</section>
+<!-- Action Section -->
+<section class="bg-surface-container-high rounded-[24px] p-6 text-center">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Feeling different today?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Tracking your symptoms helps Ovulyn personalize your daily health insights.</p>
+<button class="bg-primary text-white font-label-md text-label-md px-8 py-3 rounded-full shadow-lg active:scale-95 transition-transform">
+                Open Symptoms Log
+            </button>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary-container text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-lg flex justify-around items-center h-20 px-4 pb-safe w-full">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 duration-150 transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Growth -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">child_care</span>
+<span class="font-label-md text-label-md">Growth</span>
+</a>
+<!-- Insights -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</a>
+<!-- AI Assistant -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md">AI Assistant</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the FAB
+        const fab = document.querySelector('button.fixed.bottom-24');
+        fab.addEventListener('click', () => {
+            console.log('Opening daily symptoms log...');
+            // In a real app, this would trigger a modal
+        });
+
+        // Add scroll effect to TopAppBar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+
+
+</body></html>

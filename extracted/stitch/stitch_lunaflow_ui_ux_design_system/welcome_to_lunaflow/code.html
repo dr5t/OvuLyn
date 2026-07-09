@@ -1,0 +1,258 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>OvuLyn - Welcome</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#600037",
+                    "tertiary": "#730bc1",
+                    "surface-dim": "#dfd7e6",
+                    "surface": "#fef7ff",
+                    "on-background": "#1d1a24",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#eaddff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "secondary": "#b4136d",
+                    "outline-variant": "#ccc3d8",
+                    "on-tertiary-container": "#f2dfff",
+                    "surface-bright": "#fef7ff",
+                    "primary": "#630ed4",
+                    "primary-fixed-dim": "#d2bbff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e8dfee",
+                    "on-secondary-fixed": "#3e0022",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "inverse-primary": "#d2bbff",
+                    "background": "#fef7ff",
+                    "secondary-fixed": "#ffd9e4",
+                    "tertiary-container": "#8d36db",
+                    "surface-tint": "#732ee4",
+                    "on-surface-variant": "#4a4455",
+                    "secondary-container": "#fd56a7",
+                    "outline": "#7b7487",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f9f1ff",
+                    "on-surface": "#1d1a24",
+                    "surface-container-high": "#ede5f4",
+                    "primary-container": "#7c3aed",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#f3ebfa",
+                    "on-tertiary-fixed": "#2c0051",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "inverse-on-surface": "#f6eefc",
+                    "inverse-surface": "#332f39",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-primary-fixed": "#25005a",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#ede0ff",
+                    "surface-container-highest": "#e8dfee"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "xxl": "48px",
+                    "sm": "12px",
+                    "container-margin": "20px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FAFAFC;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.05);
+        }
+
+        .organic-shape {
+            filter: blur(40px);
+            opacity: 0.15;
+            position: absolute;
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+        }
+
+        .btn-gradient:active {
+            transform: scale(0.96);
+            opacity: 0.9;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- Background Atmospheric Shapes -->
+<div class="organic-shape w-96 h-96 bg-primary top-[-10%] right-[-10%]"></div>
+<div class="organic-shape w-80 h-80 bg-secondary bottom-[-5%] left-[-5%]"></div>
+<div class="organic-shape w-64 h-64 bg-tertiary top-[20%] left-[10%]"></div>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-container-margin relative z-10 py-xxl">
+<!-- Hero Section -->
+<div class="w-full max-w-lg flex flex-col items-center text-center">
+<!-- Branding Header -->
+<div class="mb-xxl animate-float">
+<div class="w-24 h-24 bg-white/40 rounded-[32px] p-4 glass-card mx-auto mb-md flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: 'FILL' 1;">
+                        auto_awesome
+                    </span>
+</div>
+<h1 class="font-headline-md text-headline-md-mobile md:font-headline-md md:text-headline-md text-primary tracking-tight">OvuLyn</h1>
+</div>
+<!-- Premium Onboarding Graphic Container -->
+<div class="relative w-full aspect-square max-w-[320px] mb-xl flex items-center justify-center">
+<!-- Outer Ring -->
+<div class="absolute inset-0 border-[1px] border-primary/10 rounded-full animate-[spin_20s_linear_infinite]"></div>
+<div class="absolute inset-8 border-[1px] border-secondary/10 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+<!-- Center Visual (Placeholder for Fertility Imagery) -->
+<div class="w-64 h-64 rounded-full overflow-hidden glass-card p-2 flex items-center justify-center">
+<img class="w-full h-full object-cover rounded-full" data-alt="A sophisticated, high-end digital art piece for a women's wellness app. Minimalist organic shapes in shades of lavender, soft rose pink, and creamy white overlapping to create a sense of harmony and biological rhythm. The lighting is ethereal and bright, capturing a premium medical-grade aesthetic with a nurturing, empathetic feel. Studio quality lighting with soft gradients and deep depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHQr0_oe-usQtNlB9yEuEDdn91lkM5i1LJNSvUPfY1crtfW79X-0eq50AKhlETiflM_Tsbfqy9wTg6mTmb6WgBTDxBsw7lKLDWx0gw6K9yHID4arwsVaGHiPJsPDA13055H4jUV03Mol-iu-HZQHAybMPaSrwpKMTIL2uJXjYmJrmbaAEnBcBPpYWxoRnjbQveuM_AmDyplhX_g1qX-YK5coME9pcifQ6CWPvdF4VnUsFPHs6EUyGUAxvgTuwlp2OT-v-gKVVXXjs">
+</div>
+<!-- Floating Semantic Badges -->
+<div class="absolute top-0 right-4 glass-card px-sm py-xs rounded-full flex items-center gap-2 animate-float" style="animation-delay: -1s;">
+<span class="material-symbols-outlined text-secondary text-sm">favorite</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Cycle Day 14</span>
+</div>
+<div class="absolute bottom-12 left-0 glass-card px-sm py-xs rounded-full flex items-center gap-2 animate-float" style="animation-delay: -3s;">
+<span class="material-symbols-outlined text-primary text-sm">self_improvement</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Mindful Flow</span>
+</div>
+</div>
+<!-- Tagline and Content -->
+<div class="space-y-md mb-xxl">
+<p class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background max-w-sm mx-auto leading-tight">Track your cycle. <span class="text-primary italic">Understand</span> your body.</p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto">
+                    Advanced hormonal health tracking with a focus on medical precision and emotional harmony.
+                </p>
+</div>
+<!-- Call to Action -->
+<div class="w-full space-y-md">
+<button class="w-full h-[56px] rounded-full btn-gradient text-white font-label-md text-[16px] tracking-wide flex items-center justify-center gap-2">
+                    Get Started
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="w-full h-[56px] rounded-full border-[1px] border-outline/20 hover:bg-surface-container-low transition-colors text-on-surface font-label-md text-[14px]">
+                    Already have an account? Log In
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer Meta Info (Privacy/Trust) -->
+<footer class="py-xl px-container-margin text-center">
+<div class="flex items-center justify-center gap-2 mb-xs text-on-surface-variant/60">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span class="font-label-sm text-label-sm">Privacy-first &amp; Medical Grade Encryption</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant/40">
+            By continuing, you agree to our Terms and Health Policy.
+        </p>
+</footer>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Subtle parallax effect for background shapes
+            document.addEventListener('mousemove', (e) => {
+                const shapes = document.querySelectorAll('.organic-shape');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                shapes.forEach((shape, index) => {
+                    const speed = (index + 1) * 10;
+                    const shiftX = (x - 0.5) * speed;
+                    const shiftY = (y - 0.5) * speed;
+                    shape.style.transform = `translate(${shiftX}px, ${shiftY}px)`;
+                });
+            });
+
+            // Smooth scaling for the primary CTA
+            const btn = document.querySelector('.btn-gradient');
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = 'translateY(-2px)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Profile - Ovulyn</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#630ed4",
+                    "primary-container": "#7c3aed",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#ccc3d8",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#d2bbff",
+                    "inverse-on-surface": "#f6eefc",
+                    "tertiary-fixed": "#f0dbff",
+                    "tertiary": "#730bc1",
+                    "surface-container-low": "#f9f1ff",
+                    "outline": "#7b7487",
+                    "error": "#ba1a1a",
+                    "surface": "#fef7ff",
+                    "on-secondary-container": "#600037",
+                    "secondary": "#b4136d",
+                    "surface-bright": "#fef7ff",
+                    "on-primary-fixed": "#25005a",
+                    "secondary-container": "#fd56a7",
+                    "on-background": "#1d1a24",
+                    "primary-fixed": "#eaddff",
+                    "surface-dim": "#dfd7e6",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e8dfee",
+                    "secondary-fixed": "#ffd9e4",
+                    "surface-container": "#f3ebfa",
+                    "on-surface": "#1d1a24",
+                    "tertiary-container": "#8d36db",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#f2dfff",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "surface-tint": "#732ee4",
+                    "primary-fixed-dim": "#d2bbff",
+                    "on-secondary-fixed": "#3e0022",
+                    "on-primary-container": "#ede0ff",
+                    "on-surface-variant": "#4a4455",
+                    "inverse-surface": "#332f39",
+                    "surface-variant": "#e8dfee",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "surface-container-high": "#ede5f4",
+                    "on-tertiary-fixed": "#2c0051",
+                    "background": "#fef7ff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "xxl": "20px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xxl": "48px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "container-margin": "20px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "title-lg": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        body {
+            background-color: #FAFAFC;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/10 shadow-sm flex justify-between items-center px-container-margin h-16">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-display-lg text-headline-lg-mobile tracking-tight text-primary">Profile</h1>
+</div>
+<button class="active:scale-95 duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+</header>
+<main class="pt-20 pb-32 px-container-margin max-w-lg mx-auto">
+<!-- User Profile Header -->
+<section class="mb-xl flex flex-col items-center text-center">
+<div class="relative mb-md">
+<div class="w-28 h-28 rounded-full border-4 border-white shadow-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional and warm studio portrait of a woman in her late 20s with a confident smile. She has a minimalist, clean aesthetic, with soft lighting and a muted lavender background that feels high-end and clinical yet empathetic. The photography style is modern, bright, and airy, consistent with a premium medical-grade wellness platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4MVMmHBTFPoAlRe-uwZfieFTzCoDGCPRvLo1SoMSRyqDKAVUrBb-iQ2E4n3Pp4dkSAHnguqKYLk2XaR6Hi0MSYXkl08gmtg18YgKAnJ2gU-Nfzi68eXlB4Pl7HxIE_b03zCf7uyTkeQp3tH8nOLx2O8-U4N_q7dY2sxC5NPJwlZXA06Qd7v-rVOa0ZmnFKpKmEPE0rCDobDB--KqCU-Qai1s8oQ-dWRAk58mMUShQGPk_AgZXr34Avy2w14PgYbiJMdXWn6-6OL8">
+</div>
+<div class="absolute bottom-1 right-1 bg-secondary-container text-white p-1 rounded-full border-2 border-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface mb-xs">Sarah Mitchell</h2>
+<div class="inline-flex items-center gap-2 bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-label-md text-label-md">Cycle Day 13</span>
+</div>
+</section>
+<!-- Health Summary Cards (2 Columns) -->
+<section class="grid grid-cols-2 gap-md mb-xl">
+<div class="glass-card p-lg rounded-xxl shadow-[0_4px_20px_rgba(99,14,212,0.06)]">
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider mb-2">Avg Cycle</p>
+<p class="font-headline-md text-headline-md-mobile text-primary">28 days</p>
+<div class="mt-4 h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%] rounded-full"></div>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xxl shadow-[0_4px_20px_rgba(99,14,212,0.06)]">
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider mb-2">Period</p>
+<p class="font-headline-md text-headline-md-mobile text-secondary">5 days</p>
+<div class="mt-4 h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[60%] rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Medical Profile Section -->
+<section class="mb-xl">
+<h3 class="font-title-lg text-title-lg mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">medical_services</span>
+                Medical Profile
+            </h3>
+<div class="glass-card rounded-xxl overflow-hidden shadow-[0_4px_20px_rgba(99,14,212,0.06)]">
+<!-- Row 1 -->
+<button class="w-full flex items-center justify-between p-lg hover:bg-primary/5 transition-colors border-b border-surface-container-highest">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">fingerprint</span>
+<span class="font-body-lg text-body-lg">Biological Info</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<!-- Row 2 -->
+<button class="w-full flex flex-col p-lg hover:bg-primary/5 transition-colors border-b border-surface-container-highest text-left">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">stethoscope</span>
+<span class="font-body-lg text-body-lg">Health Conditions</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex flex-wrap gap-2 pl-10">
+<span class="bg-primary-container/10 text-primary-container px-3 py-1 rounded-full font-label-md text-label-md">PCOS</span>
+<span class="bg-primary-container/10 text-primary-container px-3 py-1 rounded-full font-label-md text-label-md">Irregular Cycles</span>
+</div>
+</button>
+<!-- Row 3 -->
+<button class="w-full flex items-center justify-between p-lg hover:bg-primary/5 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">pill</span>
+<span class="font-body-lg text-body-lg">Medications</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Personal Stats (Horizontal Scroll) -->
+<section class="mb-xl">
+<h3 class="font-title-lg text-title-lg mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">monitoring</span>
+                Personal Stats
+            </h3>
+<div class="flex gap-md overflow-x-auto hide-scrollbar pb-4 snap-x">
+<div class="snap-start flex-shrink-0 w-44 glass-card p-lg rounded-xxl shadow-[0_4px_20px_rgba(99,14,212,0.06)] relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-5">
+<span class="material-symbols-outlined text-[80px]">history_edu</span>
+</div>
+<p class="font-display-lg text-primary mb-1">24</p>
+<p class="text-on-surface-variant font-body-md text-body-md">Logs this month</p>
+<p class="text-label-sm font-label-sm text-primary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>
+                        +12% vs last
+                    </p>
+</div>
+<div class="snap-start flex-shrink-0 w-44 glass-card p-lg rounded-xxl shadow-[0_4px_20px_rgba(99,14,212,0.06)] relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-5">
+<span class="material-symbols-outlined text-[80px]">psychology</span>
+</div>
+<p class="font-display-lg text-secondary mb-1">12</p>
+<p class="text-on-surface-variant font-body-md text-body-md">AI Consultations</p>
+<p class="text-label-sm font-label-sm text-secondary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                        Health Score: 92
+                    </p>
+</div>
+<!-- Additional Card for visual balance -->
+<div class="snap-start flex-shrink-0 w-44 glass-card p-lg rounded-xxl shadow-[0_4px_20px_rgba(99,14,212,0.06)] relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-5">
+<span class="material-symbols-outlined text-[80px]">favorite</span>
+</div>
+<p class="font-display-lg text-tertiary mb-1">98%</p>
+<p class="text-on-surface-variant font-body-md text-body-md">Data Accuracy</p>
+<p class="text-label-sm font-label-sm text-tertiary mt-2 flex items-center gap-1">
+                        Premium Member
+                    </p>
+</div>
+</div>
+</section>
+<!-- Danger Zone / Account Settings -->
+<section class="mt-8">
+<button class="w-full flex items-center justify-center gap-2 p-md border border-error/20 text-error rounded-xl hover:bg-error/5 transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-lg">Sign Out</span>
+</button>
+<p class="text-center text-label-md text-outline mt-lg">OvuLyn v2.4.0 • Built with Care</p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-white/80 dark:bg-surface-container/80 backdrop-blur-xl rounded-t-xl border-t border-white/20 dark:border-outline-variant/10 shadow-[0_-4px_20px_rgba(99,14,212,0.1)] flex justify-around items-center h-20 pb-safe px-4">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:scale-90 transition-transform duration-200 hover:bg-primary/5 rounded-full p-2">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:scale-90 transition-transform duration-200 hover:bg-primary/5 rounded-full p-2">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md mt-1">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:scale-90 transition-transform duration-200 hover:bg-primary/5 rounded-full p-2">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md mt-1">Insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:scale-90 transition-transform duration-200 hover:bg-primary/5 rounded-full p-2">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-md text-label-md mt-1">AI Assistant</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold active:scale-90 transition-transform duration-200 p-2">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.2s ease-out';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+
+</body></html>

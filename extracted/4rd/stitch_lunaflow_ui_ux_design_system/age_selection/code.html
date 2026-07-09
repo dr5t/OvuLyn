@@ -1,0 +1,260 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Ovulyn - Age Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#1d1a24",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f9f1ff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fef7ff",
+                        "on-primary-fixed": "#25005a",
+                        "on-tertiary-container": "#f2dfff",
+                        "on-tertiary-fixed-variant": "#6900b3",
+                        "on-secondary-fixed": "#3e0022",
+                        "on-tertiary-fixed": "#2c0051",
+                        "on-background": "#1d1a24",
+                        "surface-tint": "#732ee4",
+                        "secondary": "#b4136d",
+                        "surface-dim": "#dfd7e6",
+                        "tertiary-container": "#8d36db",
+                        "on-surface-variant": "#4a4455",
+                        "tertiary-fixed-dim": "#ddb7ff",
+                        "outline": "#7b7487",
+                        "on-primary-container": "#ede0ff",
+                        "surface-variant": "#e8dfee",
+                        "on-secondary-fixed-variant": "#8c0053",
+                        "surface": "#fef7ff",
+                        "secondary-container": "#fd56a7",
+                        "primary": "#630ed4",
+                        "background": "#fef7ff",
+                        "tertiary": "#730bc1",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e8dfee",
+                        "inverse-on-surface": "#f6eefc",
+                        "surface-container-high": "#ede5f4",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#d2bbff",
+                        "tertiary-fixed": "#f0dbff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "inverse-surface": "#332f39",
+                        "inverse-primary": "#d2bbff",
+                        "primary-fixed": "#eaddff",
+                        "on-secondary-container": "#600037",
+                        "surface-container": "#f3ebfa",
+                        "secondary-fixed": "#ffd9e4",
+                        "secondary-fixed-dim": "#ffb0cd",
+                        "outline-variant": "#ccc3d8",
+                        "primary-container": "#7c3aed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .picker-container {
+            mask-image: linear-gradient(to bottom, transparent, black 40%, black 60%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 40%, black 60%, transparent);
+        }
+        .picker-item {
+            scroll-snap-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.05);
+        }
+        .active-ring {
+            box-shadow: 0 0 0 2px #7C3AED, 0 0 12px rgba(124, 58, 237, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-white/10 flex justify-between items-center px-container-margin py-base w-full">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary-container/10 transition-colors active:opacity-70">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">OvuLyn</span>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-container-margin pt-xxl pb-xxl max-w-lg mx-auto w-full relative">
+<!-- Progress Bar Indicator -->
+<div class="absolute top-xxl left-container-margin right-container-margin flex gap-2 h-1 mb-xl">
+<div class="h-full flex-grow bg-primary rounded-full"></div>
+<div class="h-full flex-grow bg-surface-container-high rounded-full"></div>
+<div class="h-full flex-grow bg-surface-container-high rounded-full"></div>
+<div class="h-full flex-grow bg-surface-container-high rounded-full"></div>
+</div>
+<div class="text-center mt-xl mb-xxl">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-sm">
+                How old are you?
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px] mx-auto">
+                Your age helps us provide more accurate cycle insights.
+            </p>
+</div>
+<!-- Elegant Scroll Picker -->
+<div class="relative w-full max-w-[280px] h-[300px] flex items-center justify-center">
+<!-- Highlight Box -->
+<div class="absolute w-full h-[64px] rounded-xl border-2 border-primary/20 bg-primary/5 active-ring z-0"></div>
+<!-- Scroll List -->
+<div class="picker-container h-full w-full overflow-y-scroll hide-scrollbar snap-y snap-mandatory z-10 py-[118px]" id="age-picker">
+<!-- Numbers generated by script -->
+<div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="12">12</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="13">13</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="14">14</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="15">15</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="16">16</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="17">17</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="18">18</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="19">19</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="20">20</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="21">21</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="22">22</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="23">23</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-90 opacity-60" data-age="24">24</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg transition-colors duration-200 text-primary scale-110 font-bold" data-age="25">25</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-90 opacity-60" data-age="26">26</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="27">27</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="28">28</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="29">29</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="30">30</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="31">31</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="32">32</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="33">33</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="34">34</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="35">35</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="36">36</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="37">37</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="38">38</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="39">39</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="40">40</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="41">41</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="42">42</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="43">43</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="44">44</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="45">45</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="46">46</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="47">47</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="48">48</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="49">49</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="50">50</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="51">51</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="52">52</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="53">53</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="54">54</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="55">55</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="56">56</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="57">57</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="58">58</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="59">59</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="60">60</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="61">61</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="62">62</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="63">63</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="64">64</span></div><div class="picker-item h-[64px] flex items-center justify-center snap-center"><span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200 scale-75 opacity-30" data-age="65">65</span></div></div>
+<!-- Decorative Unit -->
+<div class="absolute right-8 pointer-events-none">
+<span class="font-headline-md text-headline-md text-primary/40 font-bold">Years</span>
+</div>
+</div>
+<!-- Illustrative Decoration (Subtle Glassmorphic Element) -->
+<div class="mt-xl hidden md:block">
+<div class="glass-card p-lg rounded-[20px] flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="text-left">
+<p class="font-title-lg text-title-lg text-on-surface">Privacy First</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Your data is encrypted and secure.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<footer class="px-container-margin pb-xxl pt-lg bg-gradient-to-t from-background to-transparent w-full flex flex-col items-center">
+<button class="w-full max-w-sm h-14 rounded-full bg-primary-container text-on-primary font-headline-md flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/20">
+            Continue
+            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="mt-md text-center text-on-surface-variant font-label-md">
+            Skip for now
+        </p>
+</footer>
+<!-- Script for Picker Logic -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const picker = document.getElementById('age-picker');
+            const startAge = 12;
+            const endAge = 65;
+            const defaultAge = 25;
+
+            // Generate age items
+            for (let i = startAge; i <= endAge; i++) {
+                const item = document.createElement('div');
+                item.className = 'picker-item h-[64px] flex items-center justify-center snap-center';
+                item.innerHTML = `<span class="age-value font-display-lg text-display-lg text-on-surface-variant transition-colors duration-200" data-age="${i}">${i}</span>`;
+                picker.appendChild(item);
+            }
+
+            // Scroll to default age
+            const scrollToIndex = defaultAge - startAge;
+            picker.scrollTop = scrollToIndex * 64;
+
+            // Update styles on scroll
+            picker.addEventListener('scroll', () => {
+                const items = document.querySelectorAll('.age-value');
+                const pickerRect = picker.getBoundingClientRect();
+                const centerY = pickerRect.top + pickerRect.height / 2;
+
+                items.forEach(item => {
+                    const rect = item.getBoundingClientRect();
+                    const itemCenterY = rect.top + rect.height / 2;
+                    const distance = Math.abs(centerY - itemCenterY);
+
+                    if (distance < 32) {
+                        item.classList.remove('text-on-surface-variant', 'scale-90', 'opacity-40');
+                        item.classList.add('text-primary', 'scale-110', 'font-bold');
+                    } else if (distance < 80) {
+                        item.classList.remove('text-primary', 'scale-110', 'font-bold');
+                        item.classList.add('text-on-surface-variant', 'scale-90', 'opacity-60');
+                    } else {
+                        item.classList.remove('text-primary', 'scale-110', 'font-bold');
+                        item.classList.add('text-on-surface-variant', 'scale-75', 'opacity-30');
+                    }
+                });
+            });
+
+            // Initial call to set active state
+            setTimeout(() => picker.dispatchEvent(new Event('scroll')), 50);
+        });
+
+        // Simple button interaction
+        const mainBtn = document.querySelector('button.bg-primary-container');
+        mainBtn.addEventListener('click', () => {
+            mainBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span>';
+            setTimeout(() => {
+                alert("Age saved successfully. Proceeding to cycle history...");
+                location.reload();
+            }, 800);
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>LunaFlow AI Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#600037",
+                    "tertiary": "#730bc1",
+                    "surface-dim": "#dfd7e6",
+                    "surface": "#fef7ff",
+                    "on-background": "#1d1a24",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#eaddff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "secondary": "#b4136d",
+                    "outline-variant": "#ccc3d8",
+                    "on-tertiary-container": "#f2dfff",
+                    "surface-bright": "#fef7ff",
+                    "primary": "#630ed4",
+                    "primary-container": "#7c3aed",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "inverse-primary": "#d2bbff",
+                    "background": "#fef7ff",
+                    "secondary-fixed": "#ffd9e4",
+                    "tertiary-container": "#8d36db",
+                    "surface-tint": "#732ee4",
+                    "on-surface-variant": "#4a4455",
+                    "secondary-container": "#fd56a7",
+                    "outline": "#7b7487",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f9f1ff",
+                    "on-surface": "#1d1a24",
+                    "surface-container-high": "#ede5f4",
+                    "on-primary-container": "#ede0ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#f3ebfa",
+                    "on-tertiary-fixed": "#2c0051",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "inverse-on-surface": "#f6eefc",
+                    "inverse-surface": "#332f39",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-primary-fixed": "#25005a",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e8dfee"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "xxl": "48px",
+                    "sm": "12px",
+                    "container-margin": "20px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fef7ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .chat-container {
+            height: calc(100vh - 160px);
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .chat-container::-webkit-scrollbar {
+            display: none;
+        }
+        .message-bubble-bot {
+            border-bottom-left-radius: 4px;
+        }
+        .message-bubble-user {
+            border-bottom-right-radius: 4px;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container-high/80 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/10 shadow-sm">
+<div class="flex items-center justify-between px-container-margin py-base w-full max-w-7xl mx-auto h-16">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container/20 flex items-center justify-center border border-primary/10">
+<img class="w-full h-full object-cover" data-alt="A professional high-end studio portrait of a modern woman with a warm, welcoming expression, soft natural lighting, and a clean minimalist aesthetic background consistent with a premium wellness brand using soft lavenders and whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANGn_fGk1qKqDltBQHFSHGCHu-g3_buscBSPbmwzpeyqoTWD3wBO-xebN-dSXCtufCZMQ85OGVSTYS3zmaB7mS9a6nT0SleQr8uis-EeuqFuGq9Bk2ZyqHBvpa33CmZ0otW5Zf1waIBpK3aVSpuxFoKePsLUv0GQwCMfTzHPcEoJpRgjk8uFEf6r_CeKBrm-J6v03A5GVjL973RyUkSK7WZ7NKeJbnXNOmCl9SZvfXxHPvIMxMKl4S7kxoiibGxocixN67D0WdywA">
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">OvuLyn</h1>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-primary-container/10 p-2 rounded-full transition-colors active:scale-95 duration-200" title="Notifications">notifications</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-container-margin max-w-2xl mx-auto flex flex-col h-screen">
+<!-- AI Avatar & Welcome Area -->
+<div class="flex flex-col items-center py-xl text-center">
+<div class="relative w-24 h-24 mb-md">
+<!-- Floating Glow Effect -->
+<div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-150 animate-pulse"></div>
+<div class="relative w-full h-full rounded-3xl glass-panel flex items-center justify-center animate-float overflow-hidden border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">OvuLyn AI</h2>
+<p class="font-body-md text-on-surface-variant max-w-[280px]">Track your cycle. Understand your body.</p>
+</div>
+<!-- Chat Experience Area -->
+<div class="flex-1 overflow-y-auto chat-container flex flex-col gap-lg pb-10" id="chat-messages">
+<!-- Bot Message -->
+<div class="flex flex-col gap-xs max-w-[85%] self-start">
+<div class="glass-panel p-lg rounded-[20px] message-bubble-bot shadow-sm">
+<p class="font-body-md text-on-surface leading-relaxed">
+                        Hi Sarah, based on your logs, you might experience mild fatigue tomorrow. Here are some tips to keep your energy balanced during this phase:
+                    </p>
+<ul class="mt-md space-y-base">
+<li class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="text-on-surface-variant font-label-md">Prioritize magnesium-rich snacks</span>
+</li>
+<li class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="text-on-surface-variant font-label-md">Aim for 8+ hours of rest tonight</span>
+</li>
+</ul>
+</div>
+<span class="text-[10px] text-on-surface-variant/60 ml-base uppercase tracking-widest font-bold">Luna • Just now</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col gap-xs max-w-[85%] self-end">
+<div class="bg-primary p-lg rounded-[20px] message-bubble-user shadow-md">
+<p class="font-body-md text-on-primary leading-relaxed">
+                        Thanks, Luna! Why does fatigue happen in the luteal phase?
+                    </p>
+</div>
+<span class="text-[10px] text-on-surface-variant/60 mr-base text-right uppercase tracking-widest font-bold">You • 1 min ago</span>
+</div>
+<!-- Bot Message -->
+<div class="flex flex-col gap-xs max-w-[85%] self-start">
+<div class="glass-panel p-lg rounded-[20px] message-bubble-bot shadow-sm">
+<p class="font-body-md text-on-surface leading-relaxed">
+                        Great question! It's primarily due to a drop in estrogen and serotonin levels. Progesterone also rises, which has a calming, sometimes sedating effect. It's your body's way of asking for a slower pace.
+                    </p>
+</div>
+<span class="text-[10px] text-on-surface-variant/60 ml-base uppercase tracking-widest font-bold">Luna • Now typing...</span>
+</div>
+</div>
+<!-- Sticky Input Area -->
+<div class="fixed bottom-20 left-0 w-full px-container-margin pb-safe z-40 bg-gradient-to-t from-surface via-surface/95 to-transparent pt-xl">
+<div class="max-w-2xl mx-auto flex flex-col gap-md">
+<!-- Quick Action Chips -->
+<div class="flex gap-sm overflow-x-auto pb-xs no-scrollbar">
+<button class="whitespace-nowrap px-lg py-sm rounded-full bg-surface-container-high text-primary font-label-md hover:bg-primary-container/10 transition-colors border border-primary/5 active:scale-95">Symptom analysis</button>
+<button class="whitespace-nowrap px-lg py-sm rounded-full bg-surface-container-high text-primary font-label-md hover:bg-primary-container/10 transition-colors border border-primary/5 active:scale-95">Cycle insights</button>
+<button class="whitespace-nowrap px-lg py-sm rounded-full bg-surface-container-high text-primary font-label-md hover:bg-primary-container/10 transition-colors border border-primary/5 active:scale-95">FAQs</button>
+</div>
+<!-- Main Input -->
+<div class="relative group">
+<input class="w-full h-14 bg-white/80 backdrop-blur-md border border-outline-variant/30 rounded-xl px-lg pr-14 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-on-surface-variant/50 font-body-md shadow-sm" placeholder="Ask Ovulyn about your health..." type="text">
+<button class="absolute right-2 top-2 w-10 h-10 bg-primary text-on-primary rounded-lg flex items-center justify-center hover:opacity-90 active:scale-90 transition-all">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (COMPONENTS_2) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-t border-white/20 dark:border-outline-variant/10 shadow-[0_-4px_20px_rgba(124,58,237,0.1)]">
+<div class="flex justify-around items-center h-20 px-2 pb-safe w-full max-w-7xl mx-auto">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Calendar -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+<!-- Insights -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</a>
+<!-- AI Assistant (Active) -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-md text-label-md">AI Assistant</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        // Smooth scrolling for chat container
+        const chatContainer = document.getElementById('chat-messages');
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+
+        // Micro-interaction for input buttons
+        const input = document.querySelector('input');
+        const sendBtn = document.querySelector('button.bg-primary');
+
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && input.value.trim() !== '') {
+                sendMessage();
+            }
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        function sendMessage() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Create user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'flex flex-col gap-xs max-w-[85%] self-end animate-in slide-in-from-bottom-2 duration-300';
+            userMsg.innerHTML = `
+                <div class="bg-primary p-lg rounded-[20px] message-bubble-user shadow-md">
+                    <p class="font-body-md text-on-primary leading-relaxed">${text}</p>
+                </div>
+                <span class="text-[10px] text-on-surface-variant/60 mr-base text-right uppercase tracking-widest font-bold">You • Just now</span>
+            `;
+            chatContainer.appendChild(userMsg);
+            input.value = '';
+            
+            chatContainer.scrollTo({
+                top: chatContainer.scrollHeight,
+                behavior: 'smooth'
+            });
+
+            // Simulate bot "thinking"
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'flex flex-col gap-xs max-w-[85%] self-start animate-in fade-in duration-500';
+                botMsg.innerHTML = `
+                    <div class="glass-panel p-lg rounded-[20px] message-bubble-bot shadow-sm">
+                        <p class="font-body-md text-on-surface leading-relaxed">
+                            That's a very thoughtful observation. I'm checking your historical data to provide a more personalized answer...
+                        </p>
+                    </div>
+                    <span class="text-[10px] text-on-surface-variant/60 ml-base uppercase tracking-widest font-bold">Luna • Just now</span>
+                `;
+                chatContainer.appendChild(botMsg);
+                chatContainer.scrollTo({
+                    top: chatContainer.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }, 1000);
+        }
+    </script>
+
+
+
+
+</body></html>

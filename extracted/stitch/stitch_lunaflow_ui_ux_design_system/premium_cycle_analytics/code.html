@@ -1,0 +1,357 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Ovulyn Analytics - Premium Health Insights</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#ccc3d8",
+                    "primary-fixed": "#eaddff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#f2dfff",
+                    "primary": "#630ed4",
+                    "on-surface-variant": "#4a4455",
+                    "on-primary-container": "#ede0ff",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "on-secondary-fixed": "#3e0022",
+                    "tertiary": "#730bc1",
+                    "surface": "#fef7ff",
+                    "primary-container": "#7c3aed",
+                    "outline": "#7b7487",
+                    "surface-container": "#f3ebfa",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#1d1a24",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f9f1ff",
+                    "primary-fixed-dim": "#d2bbff",
+                    "secondary": "#b4136d",
+                    "inverse-primary": "#d2bbff",
+                    "surface-dim": "#dfd7e6",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#fd56a7",
+                    "surface-variant": "#e8dfee",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "background": "#fef7ff",
+                    "on-secondary-container": "#600037",
+                    "secondary-fixed": "#ffd9e4",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#732ee4",
+                    "surface-container-high": "#ede5f4",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f6eefc",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "tertiary-fixed": "#f0dbff",
+                    "surface-bright": "#fef7ff",
+                    "on-primary-fixed": "#25005a",
+                    "on-tertiary-fixed": "#2c0051",
+                    "inverse-surface": "#332f39",
+                    "on-surface": "#1d1a24",
+                    "tertiary-container": "#8d36db",
+                    "surface-container-highest": "#e8dfee",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "12px",
+                    "2xl": "20px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xxl": "48px",
+                    "container-margin": "20px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "title-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FAFAFC;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08);
+        }
+        .chart-gradient-rose {
+            background: linear-gradient(180deg, rgba(236, 72, 153, 0.2) 0%, rgba(236, 72, 153, 0) 100%);
+        }
+        .chart-gradient-purple {
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.2) 0%, rgba(124, 58, 237, 0) 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E8DFEE;
+            border-radius: 10px;
+        }
+        .active-tab {
+            color: #630ed4;
+            position: relative;
+        }
+        .active-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #630ed4;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface mb-24 overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-white/20 dark:border-white/10 shadow-sm flex justify-between items-center px-container-margin py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a woman with a serene expression, soft lighting, and high-fashion aesthetic. The image uses a clean, bright background with subtle lavender highlights, reflecting a premium wellness brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYXoninWip1PtM1pAOW0qXIEp-q7yD9LYr80qos86q8DnCpeJmpAvcqyNPdLGZ_9SviE2BD2D5z8uMB5EYE3ekJQ8qTH5qHuJvv_y9IBU17IBzab3uh5vQ3oN-g2VmRmjn8Iji_tQBitkgaxkg2uvHF_V-zZvVvtB6Sax-Q11o9b9qkkv2JpKoZPZua1wYIcFoRq6_rGkXa1Z-418buFiT3ZdC6qDe_RionNoBzhlMBNiMfiNnOEEnx_f9ILkA4wN4WhMLcWunvtQ">
+</div>
+<h1 class="font-display-lg text-headline-md-mobile text-primary dark:text-primary-fixed">OvuLyn</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="mt-24 px-container-margin space-y-lg max-w-2xl mx-auto">
+<!-- Tab Navigation -->
+<div class="flex justify-between items-center bg-white/50 p-sm rounded-2xl border border-outline-variant/30">
+<button class="flex-1 py-base font-label-md text-label-md active-tab">Cycle</button>
+<button class="flex-1 py-base font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Symptoms</button>
+<button class="flex-1 py-base font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Mood</button>
+</div>
+<!-- Section 1: Cycle Length Trends -->
+<section class="space-y-md">
+<div class="flex justify-between items-end px-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface">Cycle History</h2>
+<span class="font-label-md text-label-md text-secondary">Last 6 Months</span>
+</div>
+<div class="glass-card rounded-2xl p-lg space-y-lg">
+<div class="h-40 w-full relative">
+<!-- Fake Chart Visualization -->
+<svg class="w-full h-full" viewBox="0 0 400 150">
+<defs>
+<linearGradient id="gradient-cycle" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#EC4899;stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:#EC4899;stop-opacity:0"></stop>
+</linearGradient>
+</defs>
+<path d="M0,120 C50,100 80,130 130,80 C180,30 220,110 270,90 C320,70 350,110 400,60 L400,150 L0,150 Z" fill="url(#gradient-cycle)"></path>
+<path d="M0,120 C50,100 80,130 130,80 C180,30 220,110 270,90 C320,70 350,110 400,60" fill="none" stroke="#EC4899" stroke-linecap="round" stroke-width="3"></path>
+<!-- Dots -->
+<circle cx="130" cy="80" fill="#EC4899" r="5"></circle>
+<circle cx="270" cy="90" fill="#EC4899" r="5"></circle>
+</svg>
+<!-- Y-Axis Labels -->
+<div class="absolute inset-y-0 left-0 flex flex-col justify-between font-label-sm text-label-sm text-outline/50 py-xs pointer-events-none">
+<span class="">32d</span>
+<span class="">28d</span>
+<span class="">24d</span>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/10 pt-md">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Average</p>
+<p class="font-headline-md text-headline-md text-primary">28 Days</p>
+</div>
+<div class="w-[1px] h-8 bg-outline-variant/20"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Variation</p>
+<p class="font-headline-md text-headline-md text-secondary">±1.2 Days</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Symptom Heatmap -->
+<section class="space-y-md">
+<div class="flex justify-between items-end px-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface">Cycle Heatmap</h2>
+<div class="flex items-center gap-xs font-label-md text-label-md text-outline">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span> Intensity
+                </div>
+</div>
+<div class="glass-card rounded-2xl p-lg overflow-x-auto custom-scrollbar">
+<div class="grid grid-cols-4 gap-gutter min-w-[400px]">
+<!-- Rows: Symptoms -->
+<div class="flex flex-col justify-around gap-sm">
+<span class="font-label-md text-label-md text-on-surface-variant h-8 flex items-center">Cramps</span>
+<span class="font-label-md text-label-md text-on-surface-variant h-8 flex items-center">Fatigue</span>
+<span class="font-label-md text-label-md text-on-surface-variant h-8 flex items-center">Headache</span>
+</div>
+<!-- Columns: Time blocks (Day 1-7, 8-14, 15-21, 22-28) -->
+<div class="col-span-3 grid grid-cols-7 gap-xs">
+<!-- Simulated 21 grid cells per row -->
+<div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-secondary-container/40 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-secondary-container/40 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-secondary-container/40 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-secondary-container/40 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-secondary-container/40 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-secondary-container/40 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-secondary-container/40 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-secondary-container/40 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-surface-container-low transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/60 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-secondary-container/40 transition-all hover:scale-110 cursor-pointer"></div><div class="w-full aspect-square rounded-sm bg-primary-container/30 transition-all hover:scale-110 cursor-pointer"></div><script>
+                            const colors = ['bg-primary-container/10', 'bg-primary-container/30', 'bg-primary-container/60', 'bg-primary-container', 'bg-secondary-container/40'];
+                            let heatmapHtml = '';
+                            for (let r = 0; r < 3; r++) {
+                                for (let c = 0; c < 21; c++) {
+                                    const intensity = Math.floor(Math.random() * 5);
+                                    const colorClass = intensity === 0 ? 'bg-surface-container-low' : colors[intensity % colors.length];
+                                    heatmapHtml += `<div class="w-full aspect-square rounded-sm ${colorClass} transition-all hover:scale-110 cursor-pointer"></div>`;
+                                }
+                            }
+                            document.currentScript.insertAdjacentHTML('beforebegin', heatmapHtml);
+                        </script>
+</div>
+</div>
+<div class="flex justify-between mt-md font-label-sm text-label-sm text-outline px-lg">
+<span class="">Day 1</span>
+<span class="">Day 14</span>
+<span class="">Day 28</span>
+</div>
+</div>
+</section>
+<!-- Section 3: Mood Insights -->
+<section class="space-y-md">
+<div class="flex justify-between items-end px-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface">Emotional Stability</h2>
+<button class="font-label-md text-label-md text-primary flex items-center gap-xs">
+                    View Details <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="glass-card rounded-2xl p-lg">
+<div class="flex justify-between items-center mb-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">sentiment_very_satisfied</span>
+</div>
+<div>
+<p class="font-title-lg text-title-lg">Stable</p>
+<p class="font-label-sm text-label-sm text-outline">Current Cycle Sentiment</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary">84%</span>
+</div>
+</div>
+<div class="h-32 w-full">
+<svg class="w-full h-full overflow-visible" viewBox="0 0 400 100">
+<defs>
+<linearGradient id="gradient-mood" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#730bc1;stop-opacity:0.25"></stop>
+<stop offset="100%" style="stop-color:#730bc1;stop-opacity:0"></stop>
+</linearGradient>
+</defs>
+<path d="M0,50 Q100,20 200,60 T400,40 L400,100 L0,100 Z" fill="url(#gradient-mood)"></path>
+<path d="M0,50 Q100,20 200,60 T400,40" fill="none" stroke="#730bc1" stroke-dasharray="2 4" stroke-linecap="round" stroke-width="3"></path>
+<circle class="animate-float" cx="200" cy="60" fill="#730bc1" r="6"></circle>
+</svg>
+</div>
+</div>
+</section>
+<!-- Section 4: AI Summary -->
+<section class="pb-lg">
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-tertiary to-primary-container p-[1px] shadow-lg">
+<div class="bg-white dark:bg-inverse-surface rounded-[19px] p-lg relative overflow-hidden">
+<!-- Decorative Background Gradient for Card -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="flex gap-md relative z-10">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div class="space-y-sm">
+<h3 class="font-title-lg text-title-lg text-primary">Ovulyn Insights</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                                Your cycle is <span class="font-bold text-primary">92% regular</span>. Your symptoms peak on <span class="font-semibold text-secondary">Day 2</span>, which is highly consistent with your medical history. We recommend increasing magnesium intake tonight.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-white/80 dark:bg-surface-container/80 backdrop-blur-xl border-t border-white/20 dark:border-white/10 shadow-lg flex justify-around items-center h-xxl px-sm rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-primary-container/10 rounded-full w-12 h-12 transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-primary-container/10 rounded-full w-12 h-12 transition-all">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-sm text-label-sm">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-semibold hover:bg-primary-container/10 rounded-full w-12 h-12 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-primary-container/10 rounded-full w-12 h-12 transition-all">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-sm text-label-sm">AI</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-primary-container/10 rounded-full w-12 h-12 transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple Interaction Logic
+        document.querySelectorAll('nav button, main button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Tactical feedback
+                btn.style.opacity = '0.7';
+                setTimeout(() => btn.style.opacity = '1', 100);
+            });
+        });
+    </script>
+
+
+</body></html>

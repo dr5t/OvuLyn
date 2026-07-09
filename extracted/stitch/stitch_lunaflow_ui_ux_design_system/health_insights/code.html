@@ -1,0 +1,391 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Ovulyn | Health Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-container": "#600037",
+                "tertiary": "#730bc1",
+                "surface-dim": "#dfd7e6",
+                "surface": "#fef7ff",
+                "on-background": "#1d1a24",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#eaddff",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#ffb0cd",
+                "secondary": "#b4136d",
+                "outline-variant": "#ccc3d8",
+                "on-tertiary-container": "#f2dfff",
+                "surface-bright": "#fef7ff",
+                "primary": "#630ed4",
+                "primary-fixed-dim": "#d2bbff",
+                "on-secondary": "#ffffff",
+                "error": "#ba1a1a",
+                "surface-variant": "#e8dfee",
+                "on-secondary-fixed": "#3e0022",
+                "on-primary-fixed-variant": "#5a00c6",
+                "inverse-primary": "#d2bbff",
+                "background": "#fef7ff",
+                "secondary-fixed": "#ffd9e4",
+                "tertiary-container": "#8d36db",
+                "surface-tint": "#732ee4",
+                "on-surface-variant": "#4a4455",
+                "secondary-container": "#fd56a7",
+                "outline": "#7b7487",
+                "on-primary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "surface-container-low": "#f9f1ff",
+                "on-surface": "#1d1a24",
+                "surface-container-high": "#ede5f4",
+                "primary-container": "#7c3aed",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#f3ebfa",
+                "on-tertiary-fixed": "#2c0051",
+                "on-secondary-fixed-variant": "#8c0053",
+                "inverse-on-surface": "#f6eefc",
+                "inverse-surface": "#332f39",
+                "on-tertiary-fixed-variant": "#6900b3",
+                "tertiary-fixed": "#f0dbff",
+                "on-primary-fixed": "#25005a",
+                "tertiary-fixed-dim": "#ddb7ff",
+                "on-error": "#ffffff",
+                "on-primary-container": "#ede0ff",
+                "surface-container-highest": "#e8dfee"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "md": "16px",
+                "base": "8px",
+                "gutter": "16px",
+                "xs": "4px",
+                "xl": "32px",
+                "xxl": "48px",
+                "sm": "12px",
+                "container-margin": "20px",
+                "lg": "24px"
+            },
+            "fontFamily": {
+                "label-sm": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-lg-mobile": ["Manrope"],
+                "display-lg": ["Manrope"],
+                "body-md": ["Inter"],
+                "headline-md": ["Manrope"],
+                "label-md": ["Inter"],
+                "headline-lg": ["Manrope"],
+                "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fef7ff;
+            color: #1d1a24;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.05);
+        }
+        .chart-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 2s ease-in-out forwards;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+        .bar-animate {
+            transform-origin: bottom;
+            animation: scaleUp 1s ease-out forwards;
+        }
+        @keyframes scaleUp {
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #eaddff;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm">
+<div class="flex items-center justify-between px-container-margin py-base w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+</div>
+<h1 class="font-headline-md text-headline-md-mobile md:font-headline-md md:text-headline-md text-primary tracking-tight">OvuLyn</h1>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-primary-container/10 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-container-margin max-w-5xl mx-auto space-y-lg">
+<!-- Header Section -->
+<section class="flex items-end justify-between">
+<div>
+<p class="font-label-md text-label-md text-secondary uppercase tracking-widest">Analytics</p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mt-1">Health Insights</h2>
+</div>
+<div class="flex gap-2 bg-surface-container-low p-1 rounded-xl">
+<button class="px-4 py-1.5 rounded-lg bg-white shadow-sm text-primary font-label-md text-label-md">Month</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant/60 font-label-md text-label-md">Year</button>
+</div>
+</section>
+<!-- Top Section: Cycle Trends Bento -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Cycle Length Chart -->
+<div class="glass-card rounded-[20px] p-lg space-y-md">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-background">Cycle Length</h3>
+<p class="font-body-md text-body-md text-on-surface-variant/70">Last 6 months</p>
+</div>
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-full">history_toggle_off</span>
+</div>
+<div class="h-48 w-full flex items-end justify-between relative group">
+<!-- Simple SVG Line Chart Placeholder -->
+<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+<path class="chart-line fill-none stroke-primary" d="M0,70 Q20,40 40,65 T80,30 T100,50" stroke-width="2.5"></path>
+<linearGradient id="grad-primary" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:var(--primary);stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:var(--primary);stop-opacity:0"></stop>
+</linearGradient>
+<path d="M0,70 Q20,40 40,65 T80,30 T100,50 V100 H0 Z" fill="url(#grad-primary)"></path>
+</svg>
+<!-- Data Points Labels (Absolute Positioned for UI feel) -->
+<div class="absolute bottom-0 w-full flex justify-between px-1 text-[10px] text-on-surface-variant/40 font-medium">
+<span class="">Jan</span><span class="">Feb</span><span class="">Mar</span><span class="">Apr</span><span class="">May</span><span class="">Jun</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-title-lg font-title-lg text-primary">28.4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">avg days</span>
+<span class="ml-auto text-green-600 flex items-center font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 2%
+                    </span>
+</div>
+</div>
+<!-- Period Duration Chart -->
+<div class="glass-card rounded-[20px] p-lg space-y-md">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-background">Period Duration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant/70">Variance over time</p>
+</div>
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-2 rounded-full">calendar_month</span>
+</div>
+<div class="h-48 w-full flex items-end justify-between relative">
+<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+<path class="chart-line fill-none stroke-secondary" d="M0,40 Q25,35 50,45 T100,38" stroke-width="2.5"></path>
+<linearGradient id="grad-secondary" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:var(--secondary);stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:var(--secondary);stop-opacity:0"></stop>
+</linearGradient>
+<path d="M0,40 Q25,35 50,45 T100,38 V100 H0 Z" fill="url(#grad-secondary)"></path>
+</svg>
+<div class="absolute bottom-0 w-full flex justify-between px-1 text-[10px] text-on-surface-variant/40 font-medium">
+<span class="">Jan</span><span class="">Feb</span><span class="">Mar</span><span class="">Apr</span><span class="">May</span><span class="">Jun</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-title-lg font-title-lg text-secondary">5.2</span>
+<span class="font-label-md text-label-md text-on-surface-variant">avg days</span>
+<span class="ml-auto text-green-600 flex items-center font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">table</span> Stable
+                    </span>
+</div>
+</div>
+</section>
+<!-- Mid Section: Symptom Trends -->
+<section class="glass-card rounded-[20px] p-lg">
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-background">Symptom Trends</h3>
+<p class="font-body-md text-body-md text-on-surface-variant/70">Top physical indicators logged</p>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                    See Details <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-4 sm:grid-cols-7 gap-4 h-56 items-end">
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-3 h-full justify-end group">
+<div class="relative w-full max-w-[40px] h-full flex items-end">
+<div class="bar-animate w-full bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-all duration-300" style="height: 65%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">12</div>
+</div>
+</div>
+<span class="font-label-md text-[10px] text-on-surface-variant text-center leading-none">Cramps</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-3 h-full justify-end group">
+<div class="relative w-full max-w-[40px] h-full flex items-end">
+<div class="bar-animate w-full bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-all duration-300" style="height: 40%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">8</div>
+</div>
+</div>
+<span class="font-label-md text-[10px] text-on-surface-variant text-center leading-none">Bloat</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex flex-col items-center gap-3 h-full justify-end group">
+<div class="relative w-full max-w-[40px] h-full flex items-end">
+<div class="bar-animate w-full bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-all duration-300" style="height: 85%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">18</div>
+</div>
+</div>
+<span class="font-label-md text-[10px] text-on-surface-variant text-center leading-none">Fatigue</span>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-3 h-full justify-end group">
+<div class="relative w-full max-w-[40px] h-full flex items-end">
+<div class="bar-animate w-full bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-all duration-300" style="height: 30%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">5</div>
+</div>
+</div>
+<span class="font-label-md text-[10px] text-on-surface-variant text-center leading-none">Mood</span>
+</div>
+<!-- Desktop extra bars -->
+<div class="hidden sm:flex flex-col items-center gap-3 h-full justify-end group">
+<div class="relative w-full max-w-[40px] h-full flex items-end">
+<div class="bar-animate w-full bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-all duration-300" style="height: 55%;">
+</div>
+</div>
+<span class="font-label-md text-[10px] text-on-surface-variant text-center leading-none">Headache</span>
+</div>
+<div class="hidden sm:flex flex-col items-center gap-3 h-full justify-end group">
+<div class="relative w-full max-w-[40px] h-full flex items-end">
+<div class="bar-animate w-full bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-all duration-300" style="height: 20%;">
+</div>
+</div>
+<span class="font-label-md text-[10px] text-on-surface-variant text-center leading-none">Backache</span>
+</div>
+<div class="hidden sm:flex flex-col items-center gap-3 h-full justify-end group">
+<div class="relative w-full max-w-[40px] h-full flex items-end">
+<div class="bar-animate w-full bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-all duration-300" style="height: 45%;">
+</div>
+</div>
+<span class="font-label-md text-[10px] text-on-surface-variant text-center leading-none">Cravings</span>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Regularity Score Card -->
+<section class="relative overflow-hidden glass-card rounded-[20px] p-lg flex flex-col md:flex-row items-center gap-xl">
+<!-- Animated Background Glow -->
+<div class="absolute -right-24 -top-24 w-64 h-64 bg-primary/10 blur-[80px] rounded-full"></div>
+<div class="relative flex-shrink-0">
+<!-- Circular Progress -->
+<svg class="w-32 h-32" viewBox="0 0 100 100">
+<circle class="stroke-surface-container-high" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="stroke-primary" cx="50" cy="50" fill="transparent" r="40" stroke-dasharray="251.2" stroke-dashoffset="20.1" stroke-linecap="round" stroke-width="8" style="transform: rotate(-90deg); transform-origin: 50% 50%;"></circle>
+<text class="font-bold text-[24px] fill-on-background" text-anchor="middle" x="50" y="55">92%</text>
+</svg>
+</div>
+<div class="relative text-center md:text-left flex-1">
+<h3 class="font-headline-md text-headline-md text-on-background">Health Regularity Score</h3>
+<p class="font-body-md text-body-md text-on-surface-variant/80 mt-2 max-w-lg">
+                    Your cycle shows exceptional consistency over the last 90 days. Regularity in cycle length is a key indicator of overall hormonal wellness.
+                </p>
+<div class="flex flex-wrap gap-2 mt-4 justify-center md:justify-start">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full font-label-sm text-label-sm">High Consistency</span>
+<span class="px-3 py-1 bg-primary-fixed text-primary rounded-full font-label-sm text-label-sm">Hormone Health</span>
+</div>
+</div>
+<button class="relative z-10 w-full md:w-auto px-6 py-3 bg-primary text-white rounded-xl font-label-md text-label-md shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+                Full Report
+            </button>
+</section>
+<!-- Additional Tip Card -->
+<div class="bg-primary-container p-lg rounded-[20px] text-on-primary-container flex gap-md items-start">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div>
+<p class="font-title-lg text-title-lg text-on-primary-container">AI Insight</p>
+<p class="font-body-md text-body-md opacity-90 mt-1">Track your cycle. Understand your body.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 backdrop-blur-xl border-t border-white/20 shadow-[0_-4px_20px_rgba(124,58,237,0.1)]">
+<div class="flex justify-around items-center h-20 px-2 pb-safe w-full">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+<!-- Active Tab: Insights -->
+<a class="flex flex-col items-center justify-center text-secondary font-bold hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md text-label-md">AI Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        // Simple interactivity for bar hover effect simulation if needed
+        document.querySelectorAll('.bar-animate').forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.style.filter = 'brightness(1.1)';
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.style.filter = 'none';
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

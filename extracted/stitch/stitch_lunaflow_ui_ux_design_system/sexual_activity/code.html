@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Ovulyn | Log Activity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fef7ff",
+                    "on-error": "#ffffff",
+                    "on-background": "#1d1a24",
+                    "on-primary-fixed": "#25005a",
+                    "surface-container-low": "#f9f1ff",
+                    "on-tertiary-container": "#f2dfff",
+                    "on-surface-variant": "#4a4455",
+                    "surface-bright": "#fef7ff",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "inverse-primary": "#d2bbff",
+                    "secondary": "#b4136d",
+                    "primary-fixed-dim": "#d2bbff",
+                    "tertiary": "#730bc1",
+                    "on-tertiary-fixed": "#2c0051",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#600037",
+                    "tertiary-fixed": "#f0dbff",
+                    "surface-container-highest": "#e8dfee",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "inverse-surface": "#332f39",
+                    "surface-container-high": "#ede5f4",
+                    "secondary-fixed": "#ffd9e4",
+                    "outline-variant": "#ccc3d8",
+                    "primary": "#630ed4",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "secondary-container": "#fd56a7",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#eaddff",
+                    "on-secondary-fixed": "#3e0022",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e8dfee",
+                    "surface-tint": "#732ee4",
+                    "on-primary-container": "#ede0ff",
+                    "tertiary-container": "#8d36db",
+                    "outline": "#7b7487",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "surface-dim": "#dfd7e6",
+                    "surface-container": "#f3ebfa",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-surface": "#1d1a24",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fef7ff",
+                    "primary-container": "#7c3aed",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f6eefc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "16px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "xxl": "48px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.05);
+        }
+        .active-ring {
+            box-shadow: 0 0 0 2px #7c3aed, 0 0 15px rgba(124, 58, 237, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .transition-all-custom {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body {
+            background-color: #fef7ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-on-surface">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm">
+<div class="flex items-center justify-between px-container-margin py-base w-full max-w-7xl mx-auto">
+<button class="p-2 -ml-2 rounded-full hover:bg-primary-container/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary tracking-tight">Activity Log</h1>
+<button class="font-label-md text-label-md text-primary px-4 py-2 rounded-full hover:bg-primary-container/10 active:scale-95 transition-all">
+                Save
+            </button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin max-w-2xl mx-auto">
+<!-- Date Selector -->
+<section class="mb-xl text-center">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-1">Logging for</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">Today, Oct 24</h2>
+</section>
+<!-- Fertility Indicator Card -->
+<section class="mb-xl">
+<div class="glass-card rounded-[20px] p-lg overflow-hidden relative group">
+<!-- Subtle background mesh animation -->
+
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex-1">
+<span class="inline-block px-3 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm uppercase mb-2">Fertility Forecast</span>
+<h3 class="font-title-lg text-title-lg text-on-surface-variant mb-1">High chance of conception</h3>
+<p class="font-body-md text-body-md text-on-surface-variant/70">You are in your peak fertile window. Activity logged today has a higher impact on cycle tracking.</p>
+</div>
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-white ml-lg">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Activity Selection Grid -->
+<section class="mb-xl">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest block mb-4">Sexual Activity</label>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Option: No Sex -->
+<button class="activity-btn flex flex-col items-center justify-center p-xl rounded-[20px] bg-white border-2 border-transparent transition-all-custom group active:scale-95 shadow-sm hover:shadow-md" onclick="selectActivity(this, 'none')">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-base text-on-surface-variant group-[.active]:bg-primary/10 group-[.active]:text-primary">
+<span class="material-symbols-outlined text-3xl">block</span>
+</div>
+<span class="font-title-lg text-body-lg text-on-surface-variant group-[.active]:text-primary group-[.active]:font-bold">No Sex</span>
+</button>
+<!-- Option: Protected -->
+<button class="activity-btn flex flex-col items-center justify-center p-xl rounded-[20px] bg-white border-2 border-transparent transition-all-custom group active:scale-95 shadow-sm hover:shadow-md" onclick="selectActivity(this, 'protected')">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-base text-on-surface-variant group-[.active]:bg-primary/10 group-[.active]:text-primary">
+<span class="material-symbols-outlined text-3xl">shield</span>
+</div>
+<span class="font-title-lg text-body-lg text-on-surface-variant group-[.active]:text-primary group-[.active]:font-bold">Protected</span>
+</button>
+<!-- Option: Unprotected -->
+<button class="activity-btn flex flex-col items-center justify-center p-xl rounded-[20px] bg-white border-2 border-transparent transition-all-custom group active:scale-95 shadow-sm hover:shadow-md" onclick="selectActivity(this, 'unprotected')">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-base text-on-surface-variant group-[.active]:bg-primary/10 group-[.active]:text-primary">
+<span class="material-symbols-outlined text-3xl">favorite_border</span>
+</div>
+<span class="font-title-lg text-body-lg text-on-surface-variant group-[.active]:text-primary group-[.active]:font-bold">Unprotected</span>
+</button>
+</div>
+</section>
+<!-- Symptom/Detail Toggles -->
+<section class="mb-xl">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest block mb-4">Additional Details</label>
+<div class="flex flex-wrap gap-sm">
+<button class="px-md py-base rounded-full bg-surface-variant/40 border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md transition-colors" onclick="this.classList.toggle('bg-primary-fixed'); this.classList.toggle('text-primary');">
+                    Orgasmic
+                </button>
+<button class="px-md py-base rounded-full bg-surface-variant/40 border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md transition-colors" onclick="this.classList.toggle('bg-primary-fixed'); this.classList.toggle('text-primary');">
+                    Painful
+                </button>
+<button class="px-md py-base rounded-full bg-surface-variant/40 border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md transition-colors" onclick="this.classList.toggle('bg-primary-fixed'); this.classList.toggle('text-primary');">
+                    High Libido
+                </button>
+<button class="px-md py-base rounded-full bg-surface-variant/40 border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md transition-colors" onclick="this.classList.toggle('bg-primary-fixed'); this.classList.toggle('text-primary');">
+                    Spotting after
+                </button>
+</div>
+</section>
+<!-- Notes Section -->
+<section class="mb-xl">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest block mb-4" for="notes">Personal Notes</label>
+<div class="glass-card rounded-[20px] p-base">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-body-md text-body-md placeholder-on-surface-variant/50 resize-none" id="notes" placeholder="Add details about your experience..." rows="4"></textarea>
+</div>
+</section>
+<!-- Discrete Indicator -->
+<div class="flex items-center justify-center py-lg text-on-surface-variant/40 gap-2">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span class="font-label-sm text-label-sm">Privacy protected and encrypted</span>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Hidden on Focus or Interaction as per shell rules) -->
+<nav class="fixed bottom-0 w-full z-50 bg-white/80 backdrop-blur-xl border-t border-white/20 shadow-[0_-4px_20px_rgba(124,58,237,0.1)] rounded-t-xl md:hidden">
+<div class="flex justify-around items-center h-20 px-2 pb-safe w-full">
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary font-bold">
+<div class="absolute -top-6 bg-primary-container p-3 rounded-full shadow-lg active:scale-90 transition-all">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+<span class="font-label-md text-label-md mt-6">Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md text-label-md">AI Assistant</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</div>
+</nav>
+<script>
+        function selectActivity(element, type) {
+            // Remove active state from all buttons
+            document.querySelectorAll('.activity-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-primary', 'bg-primary-container/5');
+            });
+            
+            // Add active state to selected button
+            element.classList.add('active', 'border-primary', 'bg-primary-container/5');
+            
+            // Subtle Haptic feedback simulation
+            if (window.navigator && window.navigator.vibrate) {
+                window.navigator.vibrate(10);
+            }
+        }
+
+        // Handle text area focus to hide nav on mobile if needed for focus
+        const notesArea = document.getElementById('notes');
+        const nav = document.querySelector('nav');
+        
+        notesArea.addEventListener('focus', () => {
+            if (window.innerWidth < 768) {
+                nav.style.transform = 'translateY(100%)';
+                nav.style.transition = 'transform 0.3s ease';
+            }
+        });
+
+        notesArea.addEventListener('blur', () => {
+            nav.style.transform = 'translateY(0)';
+        });
+    </script>
+</body></html>

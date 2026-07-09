@@ -1,0 +1,300 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Ovulyn AI - Symptom Analyzer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary-fixed": "#f0dbff",
+                "tertiary": "#730bc1",
+                "surface-container-low": "#f9f1ff",
+                "on-secondary": "#ffffff",
+                "inverse-primary": "#d2bbff",
+                "inverse-on-surface": "#f6eefc",
+                "on-error-container": "#93000a",
+                "outline-variant": "#ccc3d8",
+                "primary": "#630ed4",
+                "primary-container": "#7c3aed",
+                "tertiary-fixed-dim": "#ddb7ff",
+                "on-secondary-fixed-variant": "#8c0053",
+                "on-error": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-highest": "#e8dfee",
+                "on-background": "#1d1a24",
+                "primary-fixed": "#eaddff",
+                "surface-dim": "#dfd7e6",
+                "secondary": "#b4136d",
+                "surface-bright": "#fef7ff",
+                "on-primary-fixed": "#25005a",
+                "secondary-container": "#fd56a7",
+                "outline": "#7b7487",
+                "error": "#ba1a1a",
+                "surface": "#fef7ff",
+                "on-secondary-container": "#600037",
+                "on-tertiary-container": "#f2dfff",
+                "secondary-fixed-dim": "#ffb0cd",
+                "on-primary": "#ffffff",
+                "tertiary-container": "#8d36db",
+                "on-tertiary-fixed-variant": "#6900b3",
+                "secondary-fixed": "#ffd9e4",
+                "surface-container": "#f3ebfa",
+                "on-surface": "#1d1a24",
+                "error-container": "#ffdad6",
+                "on-tertiary": "#ffffff",
+                "surface-container-high": "#ede5f4",
+                "on-tertiary-fixed": "#2c0051",
+                "background": "#fef7ff",
+                "inverse-surface": "#332f39",
+                "surface-variant": "#e8dfee",
+                "on-primary-fixed-variant": "#5a00c6",
+                "surface-tint": "#732ee4",
+                "primary-fixed-dim": "#d2bbff",
+                "on-secondary-fixed": "#3e0022",
+                "on-primary-container": "#ede0ff",
+                "on-surface-variant": "#4a4455"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "xxl": "20px",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xxl": "48px",
+                "lg": "24px",
+                "xl": "32px",
+                "container-margin": "20px",
+                "base": "8px",
+                "sm": "12px",
+                "md": "16px",
+                "xs": "4px",
+                "gutter": "16px"
+            },
+            "fontFamily": {
+                "label-md": ["Inter"],
+                "display-lg": ["Manrope"],
+                "label-sm": ["Inter"],
+                "headline-lg": ["Manrope"],
+                "headline-md": ["Manrope"],
+                "title-lg": ["Inter"],
+                "headline-lg-mobile": ["Manrope"],
+                "body-md": ["Inter"],
+                "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .ai-gradient-border {
+            position: relative;
+            background: #fff;
+            background-clip: padding-box;
+            border: 2px solid transparent;
+        }
+        .ai-gradient-border::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -2px;
+            border-radius: inherit;
+            background: linear-gradient(to bottom right, #7C3AED, #A855F7, #FD56A7);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #FAFAFC;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/20 shadow-sm flex justify-between items-center px-container-margin py-base">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a smiling woman with clear skin and natural hair, soft morning light, medical wellness aesthetic, clean background, lavender tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaTQMXP1agh6bsu238CrS5ByXNBGuEHAKkThC7t8OPjr1YdQN42JY2_1AbT85EJcUBpLI1afSz_rWW6AL4t-VguVhvF4cdfBWsBYKbyI5x25HNdaCmymMlRwXt8HjGE7XUbkGejKMsGta0WOqWaMptGsvGjUBAGjvwl4vHSlVv-reCeQxaOUHpjzI5T3vviW0hS0PvGET9CDmHHqR69JKoiePTsrJJuGGHhvktxnu_ALIXJT3rif2PBL7sStb9y6dcMy2gpdgJqFE">
+</div>
+<h1 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary tracking-tight">OvuLyn</h1>
+</div>
+<button class="active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-[72px] pb-[100px] px-container-margin max-w-2xl mx-auto space-y-lg">
+<!-- Symptom Confirmation Header -->
+<section class="mt-base">
+<div class="flex items-center justify-between mb-sm">
+<h2 class="font-title-lg text-title-lg">Logged Symptoms</h2>
+<span class="text-on-surface-variant font-label-md text-label-md">Today, 10:24 AM</span>
+</div>
+<div class="flex flex-wrap gap-sm">
+<div class="px-md py-sm bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="neurology">neurology</span>
+<span class="font-label-md text-label-md">Headache</span>
+</div>
+<div class="px-md py-sm bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="battery_low">battery_low</span>
+<span class="font-label-md text-label-md">Fatigue</span>
+</div>
+<div class="px-md py-sm bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="health_and_safety">health_and_safety</span>
+<span class="font-label-md text-label-md">Cramps</span>
+</div>
+</div>
+</section>
+<!-- AI Analysis Card -->
+<section class="ai-gradient-border rounded-xxl p-lg shadow-xl overflow-hidden relative">
+<div class="absolute top-0 right-0 p-lg opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-lg">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-primary">AI Analysis</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Luteal Phase Insights</p>
+</div>
+</div>
+<p class="font-body-lg text-body-lg leading-relaxed text-on-surface mb-lg">
+                    These symptoms commonly occur during your <span class="text-secondary font-bold">luteal phase</span> and match your historic pattern with high precision.
+                </p>
+<!-- Pattern Match Visualization -->
+<div class="bg-surface-container-low rounded-xl p-md flex items-center justify-between mb-lg border border-primary/10">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Pattern Match</span>
+<div class="flex items-baseline gap-xs">
+<span class="text-[32px] font-bold text-primary">94</span>
+<span class="text-primary/70 font-bold">%</span>
+</div>
+</div>
+<div class="flex items-center gap-xs px-md py-xs bg-secondary-fixed text-on-secondary-fixed rounded-full">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-md text-label-md font-bold">Strong Match</span>
+</div>
+</div>
+<!-- Subtle Insight Graph Placeholder -->
+<div class="w-full h-24 bg-white/50 rounded-lg flex items-end gap-1 px-base mb-base">
+<div class="w-full bg-primary-fixed-dim/20 h-8 rounded-t-sm"></div>
+<div class="w-full bg-primary-fixed-dim/30 h-12 rounded-t-sm"></div>
+<div class="w-full bg-primary-fixed-dim/40 h-16 rounded-t-sm"></div>
+<div class="w-full bg-primary-container h-20 rounded-t-sm relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-primary">Today</div>
+</div>
+<div class="w-full bg-primary-fixed-dim/30 h-14 rounded-t-sm"></div>
+<div class="w-full bg-primary-fixed-dim/20 h-10 rounded-t-sm"></div>
+<div class="w-full bg-primary-fixed-dim/10 h-6 rounded-t-sm"></div>
+</div>
+</div>
+</section>
+<!-- Actionable Advice Section -->
+<section class="space-y-md">
+<h4 class="font-title-lg text-title-lg px-xs">Recommended for Relief</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="glass-card p-md rounded-xxl flex items-start gap-md hover:bg-white transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-500 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<p class="font-title-lg text-body-lg font-semibold">Hydration Boost</p>
+<p class="font-body-md text-on-surface-variant">Increase intake by 500ml today to reduce headache intensity.</p>
+</div>
+</div>
+<div class="glass-card p-md rounded-xxl flex items-start gap-md hover:bg-white transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-orange-500 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="pill">pill</span>
+</div>
+<div>
+<p class="font-title-lg text-body-lg font-semibold">Magnesium</p>
+<p class="font-body-md text-on-surface-variant">Consider a magnesium-rich snack or supplement for cramps.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Chat CTA -->
+<section class="pt-base">
+<button class="w-full py-lg bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xxl font-title-lg flex items-center justify-center gap-sm shadow-lg active:scale-[0.98] transition-all hover:opacity-90">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+                Chat with AI to dive deeper
+            </button>
+<p class="text-center mt-md text-on-surface-variant font-label-md text-label-md px-lg">
+                Your data is encrypted and only visible to you. AI medical insights are for informational purposes.
+            </p>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/80 backdrop-blur-md border-t border-white/20 shadow-[0_-4px_20px_rgba(124,58,237,0.1)] rounded-t-xl flex justify-around items-center px-4 py-2 pb-safe">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-primary-container/10 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-primary-container/10 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-primary-container/10 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-primary-container/10 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-md text-label-md">AI</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-primary-container/10 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for chips
+        document.querySelectorAll('.rounded-full').forEach(chip => {
+            chip.addEventListener('click', () => {
+                chip.style.transform = 'scale(0.95)';
+                setTimeout(() => chip.style.transform = 'scale(1)', 100);
+            });
+        });
+
+        // Atmospheric parallax on scroll for the AI gradient card
+        window.addEventListener('scroll', () => {
+            const scroll = window.scrollY;
+            const card = document.querySelector('.ai-gradient-border');
+            if (card) {
+                card.style.transform = `translateY(${scroll * 0.02}px)`;
+            }
+        });
+    </script>
+
+
+</body></html>

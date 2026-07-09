@@ -1,0 +1,266 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Partner Sync - OvuLyn</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#2c0051",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e8dfee",
+                    "inverse-on-surface": "#f6eefc",
+                    "on-primary-container": "#ede0ff",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#1d1a24",
+                    "surface-tint": "#732ee4",
+                    "surface-container-low": "#f9f1ff",
+                    "primary-fixed-dim": "#d2bbff",
+                    "inverse-primary": "#d2bbff",
+                    "error-container": "#ffdad6",
+                    "background": "#fef7ff",
+                    "surface": "#fef7ff",
+                    "primary-fixed": "#eaddff",
+                    "on-tertiary-container": "#f2dfff",
+                    "surface-bright": "#fef7ff",
+                    "inverse-surface": "#332f39",
+                    "tertiary": "#730bc1",
+                    "secondary-fixed": "#ffd9e4",
+                    "tertiary-container": "#8d36db",
+                    "on-secondary-container": "#600037",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#ccc3d8",
+                    "surface-variant": "#e8dfee",
+                    "primary-container": "#7c3aed",
+                    "on-primary-fixed": "#25005a",
+                    "secondary-container": "#fd56a7",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "tertiary-fixed": "#f0dbff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dfd7e6",
+                    "on-secondary-fixed": "#3e0022",
+                    "surface-container-high": "#ede5f4",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1d1a24",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#4a4455",
+                    "secondary": "#b4136d",
+                    "surface-container": "#f3ebfa",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "outline": "#7b7487",
+                    "primary": "#630ed4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "gutter": "16px",
+                    "xxl": "48px",
+                    "container-margin": "20px",
+                    "lg": "24px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "mono": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fef7ff;
+            color: #1d1a24;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 20px rgba(115, 46, 228, 0.1);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+        }
+        .code-container {
+            letter-spacing: 0.15em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .floating-heart {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Top App Bar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-gutter h-14">
+<button class="text-primary hover:bg-primary/5 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Partner Sync</h1>
+<button class="text-primary hover:bg-primary/5 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-20 pb-24 px-gutter max-w-lg mx-auto w-full">
+<!-- Hero Section -->
+<div class="text-center mb-xl">
+<div class="inline-flex items-center justify-center w-20 h-20 bg-secondary-container rounded-full mb-lg shadow-lg floating-heart">
+<span class="material-symbols-outlined text-white text-[40px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-sm">Sync with a Partner</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px] mx-auto">
+                Share cycle insights, coordinate schedules, and receive better support together.
+            </p>
+</div>
+<!-- Connection Card -->
+<div class="glass-card rounded-[20px] p-xl text-center relative overflow-hidden mb-lg">
+<!-- Decorative Background Element -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl"></div>
+<div class="absolute -bottom-10 -left-10 w-32 h-32 bg-secondary/10 rounded-full blur-2xl"></div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest mb-md block">Your Unique Invite Code</span>
+<div class="code-container bg-surface-container-low border border-outline-variant/50 rounded-xl py-lg mb-xl">
+<span class="font-mono text-[36px] font-bold text-primary select-all" id="invite-code">OVL-4839</span>
+</div>
+<div class="flex flex-col gap-sm">
+<button class="primary-gradient text-on-primary font-title-lg text-title-lg py-md px-xl rounded-full shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-base" onclick="copyCode()">
+<span class="material-symbols-outlined">content_copy</span>
+                    Copy Code
+                </button>
+<button class="border border-primary text-primary font-title-lg text-title-lg py-md px-xl rounded-full hover:bg-primary/5 active:scale-95 transition-transform flex items-center justify-center gap-base">
+<span class="material-symbols-outlined">share</span>
+                    Share Invite Link
+                </button>
+</div>
+</div>
+<!-- Benefits Bento Grid (Modern Pattern) -->
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container rounded-[20px] p-lg flex flex-col items-start gap-sm">
+<div class="w-10 h-10 bg-tertiary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface leading-tight">Shared Insights</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Real-time tracking visibility for both.</p>
+</div>
+<div class="bg-surface-container rounded-[20px] p-lg flex flex-col items-start gap-sm">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface leading-tight">Cycle Alerts</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Stay ahead of physical and emotional shifts.</p>
+</div>
+<div class="bg-primary-container/10 border border-primary/20 col-span-2 rounded-[20px] p-lg flex items-center gap-lg">
+<div class="flex-grow">
+<h3 class="font-title-lg text-title-lg text-primary">Privacy First</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">You control exactly what data is shared at any time.</p>
+</div>
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl">lock</span>
+</div>
+</div>
+</div>
+<!-- Footer Spacer for Nav -->
+<div class="h-20"></div>
+</main>
+<!-- Success Toast (Hidden by default) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-lg py-sm rounded-full shadow-2xl opacity-0 transition-opacity duration-300 pointer-events-none z-[100] flex items-center gap-base" id="toast">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="font-label-md text-label-md">Code copied to clipboard</span>
+</div>
+<!-- Bottom Navigation Bar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe px-4 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-t border-outline-variant/30 shadow-lg z-50 rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high p-2 rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm">Tracker</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high p-2 rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</div>
+<!-- Active Tab: Partner -->
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-sm text-label-sm">Partner</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high p-2 rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+<script>
+        function copyCode() {
+            const code = document.getElementById('invite-code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 2000);
+            });
+        }
+
+        // Simple parallax effect on scroll for cards
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const glassCard = document.querySelector('.glass-card');
+            if (glassCard) {
+                glassCard.style.transform = `translateY(${scrolled * 0.05}px)`;
+            }
+        });
+    </script>
+
+
+</body></html>

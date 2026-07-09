@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Mood &amp; Journal | LunaFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fef7ff",
+                        "on-error": "#ffffff",
+                        "on-background": "#1d1a24",
+                        "on-primary-fixed": "#25005a",
+                        "surface-container-low": "#f9f1ff",
+                        "on-tertiary-container": "#f2dfff",
+                        "on-surface-variant": "#4a4455",
+                        "surface-bright": "#fef7ff",
+                        "tertiary-fixed-dim": "#ddb7ff",
+                        "inverse-primary": "#d2bbff",
+                        "secondary": "#b4136d",
+                        "primary-fixed-dim": "#d2bbff",
+                        "tertiary": "#730bc1",
+                        "on-tertiary-fixed": "#2c0051",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#600037",
+                        "tertiary-fixed": "#f0dbff",
+                        "surface-container-highest": "#e8dfee",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "inverse-surface": "#332f39",
+                        "surface-container-high": "#ede5f4",
+                        "secondary-fixed": "#ffd9e4",
+                        "outline-variant": "#ccc3d8",
+                        "primary": "#630ed4",
+                        "on-secondary-fixed-variant": "#8c0053",
+                        "secondary-container": "#fd56a7",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#eaddff",
+                        "on-secondary-fixed": "#3e0022",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e8dfee",
+                        "surface-tint": "#732ee4",
+                        "on-primary-container": "#ede0ff",
+                        "tertiary-container": "#8d36db",
+                        "outline": "#7b7487",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#ffb0cd",
+                        "surface-dim": "#dfd7e6",
+                        "surface-container": "#f3ebfa",
+                        "on-tertiary-fixed-variant": "#6900b3",
+                        "on-surface": "#1d1a24",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#fef7ff",
+                        "primary-container": "#7c3aed",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f6eefc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "16px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "xxl": "48px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fef7ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.05);
+        }
+        .mood-node-active {
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
+            transform: scale(1.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #ccc3d8;
+            border-radius: 10px;
+        }
+        .line-chart-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 3s linear forwards;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background pb-32">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm">
+<div class="flex items-center justify-between px-container-margin py-base w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="A professional, clean studio portrait of a woman in her late 20s with a gentle smile, shot with soft, high-key lighting. The background is a soft lavender gradient. The overall aesthetic is health-conscious, premium, and sophisticated, matching a high-end wellness application brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0GK2TVWoQRm-fZbEnRt33e1KxGzkgTYG5eELIWMhuG4QgtJDtoR9__W5gZ4XP0IwbGKEFYuWF6-G1FdaqETqooYb0zZVTiUrdq_M6T9A61tHfjLAEC6YXufiDArRVi1cNZs9iTnFKb5o1V2_XNjo7P58JP0zq5MV8obRXcienCr1ZVPsJAQtZhIFWM0PVddQbBSgs7JPznBCEXFY1hB7-Ei3qK46WHQVbfAKO4rTqz8u7IQC3I5bqRKdKQzUtAWYoXQq02c55hF8"/>
+</div>
+<h1 class="font-headline-md text-headline-md-mobile text-primary tracking-tight">LunaFlow</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-primary-container/10 transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="mt-24 px-container-margin max-w-2xl mx-auto space-y-xl">
+<!-- Date Header -->
+<section class="text-center space-y-xs">
+<p class="font-label-md text-label-md text-primary/70 uppercase tracking-widest">Today</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">How are you feeling?</h2>
+</section>
+<!-- Mood Wheel Area (Bento Layout) -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- Happy -->
+<button class="mood-card glass-card flex flex-col items-center justify-center p-lg rounded-[20px] transition-all duration-300 hover:scale-[1.02] active:scale-95 group" onclick="selectMood(this)">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-100 to-yellow-200 flex items-center justify-center mb-base group-hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-yellow-600 scale-125" style="font-variation-settings: 'FILL' 1;">sentiment_very_satisfied</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Happy</span>
+</button>
+<!-- Neutral -->
+<button class="mood-card glass-card flex flex-col items-center justify-center p-lg rounded-[20px] transition-all duration-300 hover:scale-[1.02] active:scale-95 group" onclick="selectMood(this)">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center mb-base group-hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-blue-600 scale-125" style="font-variation-settings: 'FILL' 1;">sentiment_neutral</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Neutral</span>
+</button>
+<!-- Emotional -->
+<button class="mood-card glass-card flex flex-col items-center justify-center p-lg rounded-[20px] transition-all duration-300 hover:scale-[1.02] active:scale-95 group" onclick="selectMood(this)">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center mb-base group-hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-purple-600 scale-125" style="font-variation-settings: 'FILL' 1;">mood_bad</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Sensitive</span>
+</button>
+<!-- Frustrated -->
+<button class="mood-card glass-card flex flex-col items-center justify-center p-lg rounded-[20px] transition-all duration-300 hover:scale-[1.02] active:scale-95 group" onclick="selectMood(this)">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center mb-base group-hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-red-600 scale-125" style="font-variation-settings: 'FILL' 1;">sentiment_very_dissatisfied</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Frustrated</span>
+</button>
+</section>
+<!-- Daily Journal -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-background">Daily Journal</h3>
+<span class="font-label-md text-label-md text-outline">Optional</span>
+</div>
+<div class="glass-card rounded-[20px] p-lg overflow-hidden ring-1 ring-primary-container/10 focus-within:ring-primary/40 transition-all shadow-xl">
+<textarea class="w-full h-40 bg-transparent border-none focus:ring-0 resize-none font-body-lg text-body-lg text-on-surface-variant placeholder:text-outline-variant custom-scrollbar" placeholder="Describe your thoughts, physical symptoms, or anything on your mind today..."></textarea>
+<div class="flex justify-end pt-md">
+<button class="px-xl py-base bg-gradient-to-r from-primary to-tertiary text-on-primary rounded-full font-label-md text-label-md shadow-md hover:opacity-90 active:scale-95 transition-all">
+                        Save Entry
+                    </button>
+</div>
+</div>
+</section>
+<!-- Mood Trends (Chart Section) -->
+<section class="glass-card rounded-[20px] p-lg space-y-lg relative overflow-hidden">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">insights</span>
+                    7-Day Trends
+                </h3>
+<div class="flex items-center gap-1 px-sm py-xs bg-primary-container/10 rounded-full">
+<span class="material-symbols-outlined text-[16px] text-primary">trending_up</span>
+<span class="font-label-sm text-label-sm text-primary">Stable</span>
+</div>
+</div>
+<!-- SVG Chart -->
+<div class="h-32 w-full relative group">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 400 100">
+<defs>
+<lineargradient id="gradient-mood" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#7C3AED" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#7C3AED" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Area fill -->
+<path d="M0 80 Q 50 20, 100 50 T 200 40 T 300 60 T 400 30 V 100 H 0 Z" fill="url(#gradient-mood)"></path>
+<!-- Smooth line -->
+<path class="line-chart-path" d="M0 80 Q 50 20, 100 50 T 200 40 T 300 60 T 400 30" fill="none" stroke="#7C3AED" stroke-linecap="round" stroke-width="3"></path>
+<!-- Data points -->
+<circle class="animate-pulse shadow-lg" cx="100" cy="50" fill="#7C3AED" r="5"></circle>
+<circle cx="200" cy="40" fill="#7C3AED" r="5"></circle>
+<circle cx="300" cy="60" fill="#7C3AED" r="5"></circle>
+<circle cx="400" cy="30" fill="#7C3AED" r="5"></circle>
+</svg>
+</div>
+<div class="flex justify-between px-2">
+<span class="font-label-sm text-label-sm text-outline">Mon</span>
+<span class="font-label-sm text-label-sm text-outline">Tue</span>
+<span class="font-label-sm text-label-sm text-outline">Wed</span>
+<span class="font-label-sm text-label-sm text-outline">Thu</span>
+<span class="font-label-sm text-label-sm text-outline">Fri</span>
+<span class="font-label-sm text-label-sm text-outline">Sat</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Today</span>
+</div>
+</section>
+<!-- Insights Bento Section -->
+<section class="grid grid-cols-2 gap-md pb-12">
+<div class="glass-card rounded-[20px] p-lg flex flex-col justify-between h-40">
+<div class="p-base bg-secondary-container/20 w-fit rounded-xl">
+<span class="material-symbols-outlined text-secondary">self_care</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-background">Self-care tip</h4>
+<p class="font-label-sm text-label-sm text-outline mt-1">Luteal phase: Try gentle yoga.</p>
+</div>
+</div>
+<div class="glass-card rounded-[20px] p-lg flex flex-col justify-between h-40">
+<div class="p-base bg-tertiary-container/20 w-fit rounded-xl">
+<span class="material-symbols-outlined text-tertiary">spa</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-background">Reflection</h4>
+<p class="font-label-sm text-label-sm text-outline mt-1">What made you smile today?</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Fixed) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 backdrop-blur-xl border-t border-white/20 shadow-[0_-4px_20px_rgba(124,58,237,0.1)]">
+<div class="flex justify-around items-center h-20 px-2 pb-safe w-full max-w-7xl mx-auto">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary font-bold hover:opacity-80 transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md text-label-md">AI Assistant</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</div>
+</nav>
+<script>
+        function selectMood(element) {
+            // Remove active classes from all mood cards
+            document.querySelectorAll('.mood-card').forEach(card => {
+                card.classList.remove('ring-4', 'ring-primary/20', 'bg-primary-container/10');
+                card.querySelector('div').classList.remove('shadow-xl');
+            });
+            
+            // Add active class to selected card
+            element.classList.add('ring-4', 'ring-primary/20', 'bg-primary-container/10');
+            element.querySelector('div').classList.add('shadow-xl');
+            
+            // Subtle haptic-like scale effect already handled by tailwind classes
+        }
+
+        // Auto-focus logic for text area if needed or other micro-interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.querySelector('textarea');
+            textarea.addEventListener('focus', () => {
+                textarea.parentElement.classList.add('shadow-2xl', 'scale-[1.01]');
+            });
+            textarea.addEventListener('blur', () => {
+                textarea.parentElement.classList.remove('shadow-2xl', 'scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

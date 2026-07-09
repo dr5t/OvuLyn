@@ -1,0 +1,313 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>OvuLyn | Cycle Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-container": "#600037",
+                "tertiary": "#730bc1",
+                "surface-dim": "#dfd7e6",
+                "surface": "#fef7ff",
+                "on-background": "#1d1a24",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#eaddff",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#ffb0cd",
+                "secondary": "#b4136d",
+                "outline-variant": "#ccc3d8",
+                "on-tertiary-container": "#f2dfff",
+                "surface-bright": "#fef7ff",
+                "primary": "#630ed4",
+                "primary-fixed-dim": "#d2bbff",
+                "on-secondary": "#ffffff",
+                "error": "#ba1a1a",
+                "surface-variant": "#e8dfee",
+                "on-secondary-fixed": "#3e0022",
+                "on-primary-fixed-variant": "#5a00c6",
+                "inverse-primary": "#d2bbff",
+                "background": "#fef7ff",
+                "secondary-fixed": "#ffd9e4",
+                "tertiary-container": "#8d36db",
+                "surface-tint": "#732ee4",
+                "on-surface-variant": "#4a4455",
+                "secondary-container": "#fd56a7",
+                "outline": "#7b7487",
+                "on-primary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "surface-container-low": "#f9f1ff",
+                "on-surface": "#1d1a24",
+                "surface-container-high": "#ede5f4",
+                "primary-container": "#7c3aed",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#f3ebfa",
+                "on-tertiary-fixed": "#2c0051",
+                "on-secondary-fixed-variant": "#8c0053",
+                "inverse-on-surface": "#f6eefc",
+                "inverse-surface": "#332f39",
+                "on-tertiary-fixed-variant": "#6900b3",
+                "tertiary-fixed": "#f0dbff",
+                "on-primary-fixed": "#25005a",
+                "tertiary-fixed-dim": "#ddb7ff",
+                "on-error": "#ffffff",
+                "on-primary-container": "#ede0ff",
+                "surface-container-highest": "#e8dfee"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "md": "16px",
+                "base": "8px",
+                "gutter": "16px",
+                "xs": "4px",
+                "xl": "32px",
+                "xxl": "48px",
+                "sm": "12px",
+                "container-margin": "20px",
+                "lg": "24px"
+            },
+            "fontFamily": {
+                "label-sm": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-lg-mobile": ["Manrope"],
+                "display-lg": ["Manrope"],
+                "body-md": ["Inter"],
+                "headline-md": ["Manrope"],
+                "label-md": ["Inter"],
+                "headline-lg": ["Manrope"],
+                "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FAFAFC;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.06);
+        }
+
+        .cycle-progress {
+            background: conic-gradient(from 0deg, #7c3aed 0% 70%, #eaddff 70% 100%);
+            mask: radial-gradient(transparent 62%, white 63%);
+            -webkit-mask: radial-gradient(transparent 62%, white 63%);
+        }
+
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.02); }
+        }
+
+        .animate-subtle {
+            animation: pulse-subtle 4s ease-in-out infinite;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container-high/80 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/10 shadow-sm">
+<div class="flex items-center justify-between px-container-margin py-base w-full max-w-7xl mx-auto h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 overflow-hidden border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a woman with a serene expression, soft natural lighting, and a clean minimalist background. The photography style is editorial, emphasizing health and wellness with a sophisticated, high-end feel. Colors are muted and warm, fitting the premium medical-grade aesthetic of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDKdBKYPnhhLMTrFJvOIRV0sHYna0h9dXqtMNcag17cUpFeEE8GD3P22FxOwS7lJMbirMz7OS5RzQpZCLDbBc9ZQxAhLnY0tZY9-ydsYGSuoHgS5wYq74rHtRrf9osFJzOh5s813CbASO3gI7yx5uwOQp1SfqsrkS-el4jt37kH4S3bD3WFr-YC53LannVAQz5E3pkSSej11f0ny-XIBKTUBds9juiU-xjiSdxOs9hBUzjIOxUrYjQGVXbeynswsSf-7XptH0otlQ">
+</div>
+<div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Track your cycle. Understand your body.</span>
+<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">OvuLyn</span></div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-primary-container/10 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin max-w-lg mx-auto space-y-lg">
+<!-- Hero Section: Cycle Progress -->
+<section class="relative flex flex-col items-center justify-center py-xl">
+<div class="absolute inset-0 z-0 flex items-center justify-center">
+<div class="w-72 h-72 rounded-full bg-primary/5 blur-3xl"></div>
+</div>
+<div class="relative w-64 h-64 md:w-72 md:h-72 flex items-center justify-center">
+<!-- Circular Indicator -->
+<div class="absolute inset-0 cycle-progress rounded-full opacity-90 rotate-[120deg]" style="background: conic-gradient(rgb(124, 58, 237) 0%, rgb(124, 58, 237) 70%, rgb(236, 72, 153) 70%, rgb(236, 72, 153) 100%);"></div>
+<!-- Inner Glass Content -->
+<div class="z-10 w-[80%] h-[80%] rounded-full glass-card flex flex-col items-center justify-center text-center p-lg">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-1">Luteal Phase</span>
+<h1 class="font-display-lg text-display-lg text-on-surface leading-none mb-1 transition-all duration-700" style="opacity: 1; transform: translateY(0px);">Day 25</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[120px]">Period in 3 days</p>
+</div>
+<!-- Active Day Indicator Dot -->
+<div class="absolute top-[4%] left-1/2 -translate-x-1/2 w-4 h-4 bg-primary border-4 border-white rounded-full shadow-md z-20"></div>
+</div>
+</section>
+<!-- Insights Summary Cards -->
+<div class="grid grid-cols-2 gap-md">
+<div class="glass-card rounded-[20px] p-md flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary text-2xl mb-2" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Next Period</span>
+<span class="font-title-lg text-title-lg text-on-surface mt-1">Oct 27</span>
+</div>
+<div class="glass-card rounded-[20px] p-md flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary text-2xl mb-2" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Fertility</span>
+<span class="font-title-lg text-title-lg text-on-surface mt-1">Low</span>
+</div>
+</div>
+<!-- Today's Tracking -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface">Today's Tracking</h2>
+<button class="text-primary font-label-md text-label-md hover:underline transition-all">Edit All</button>
+</div>
+<div class="flex gap-md overflow-x-auto no-scrollbar pb-xs">
+<!-- Symptoms Card -->
+<div class="min-w-[200px] glass-card rounded-[20px] p-lg flex flex-col gap-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Symptoms</span>
+<span class="material-symbols-outlined text-primary text-sm">edit</span>
+</div>
+<div class="flex gap-2">
+<div class="px-sm py-1.5 rounded-full bg-secondary-container/10 border border-secondary-container/20 text-secondary font-label-md text-label-md flex items-center gap-1.5">
+<span class="text-base">😖</span> Cramps
+                        </div>
+<div class="px-sm py-1.5 rounded-full bg-secondary-container/10 border border-secondary-container/20 text-secondary font-label-md text-label-md flex items-center gap-1.5">
+<span class="text-base">🎈</span> Bloating
+                        </div>
+</div>
+</div>
+<!-- Mood Card -->
+<div class="min-w-[160px] glass-card rounded-[20px] p-lg flex flex-col gap-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mood</span>
+<span class="material-symbols-outlined text-primary text-sm">edit</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-xl">😌</div>
+<span class="font-body-lg text-body-lg text-on-surface">Calm</span>
+</div>
+</div>
+<!-- Energy Card (Bonus) -->
+<div class="min-w-[160px] glass-card rounded-[20px] p-lg flex flex-col gap-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Energy</span>
+<span class="material-symbols-outlined text-primary text-sm">edit</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-xl">📉</div>
+<span class="font-body-lg text-body-lg text-on-surface">Low</span>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Insights Bento Card -->
+<section class="glass-card rounded-[20px] overflow-hidden relative group cursor-pointer hover:shadow-lg transition-shadow">
+<div class="p-lg relative z-10 flex flex-col h-full">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-bold tracking-widest">Luna AI Insight</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Notice higher fatigue today?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Your progesterone levels are peaking. Consider gentle yoga and increasing your magnesium intake this evening.</p>
+<div class="mt-auto">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-lg py-2.5 rounded-full flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+                        Talk to Assistant <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Decorative background element -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-tertiary/20 to-primary/5 rounded-bl-full blur-2xl"></div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-t border-white/20 dark:border-outline-variant/10 shadow-[0_-4px_20px_rgba(124,58,237,0.1)]">
+<div class="flex justify-around items-center h-20 px-2 pb-safe w-full max-w-7xl mx-auto">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Calendar -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+<!-- Insights -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</a>
+<!-- AI Assistant -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span class="font-label-md text-label-md">AI Assistant</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 dark:text-surface-variant/70 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</nav>
+<!-- FAB Contextual Action (Record Today) -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-lg flex items-center justify-center active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<script>
+        // Micro-interaction for cycle indicator
+        document.addEventListener('DOMContentLoaded', () => {
+            const cycleText = document.querySelector('.glass-card h1');
+            if(cycleText) {
+                cycleText.classList.add('transition-all', 'duration-700');
+                // Subtle entrance animation
+                cycleText.style.opacity = '0';
+                cycleText.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    cycleText.style.opacity = '1';
+                    cycleText.style.transform = 'translateY(0)';
+                }, 300);
+            }
+        });
+    </script>
+
+
+
+
+
+
+</body></html>

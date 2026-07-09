@@ -1,0 +1,300 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Log Period - OvuLyn</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fef7ff",
+                    "on-error": "#ffffff",
+                    "on-background": "#1d1a24",
+                    "on-primary-fixed": "#25005a",
+                    "surface-container-low": "#f9f1ff",
+                    "on-tertiary-container": "#f2dfff",
+                    "on-surface-variant": "#4a4455",
+                    "surface-bright": "#fef7ff",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "inverse-primary": "#d2bbff",
+                    "secondary": "#b4136d",
+                    "primary-fixed-dim": "#d2bbff",
+                    "tertiary": "#730bc1",
+                    "on-tertiary-fixed": "#2c0051",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#600037",
+                    "tertiary-fixed": "#f0dbff",
+                    "surface-container-highest": "#e8dfee",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "inverse-surface": "#332f39",
+                    "surface-container-high": "#ede5f4",
+                    "secondary-fixed": "#ffd9e4",
+                    "outline-variant": "#ccc3d8",
+                    "primary": "#630ed4",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "secondary-container": "#fd56a7",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#eaddff",
+                    "on-secondary-fixed": "#3e0022",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e8dfee",
+                    "surface-tint": "#732ee4",
+                    "on-primary-container": "#ede0ff",
+                    "tertiary-container": "#8d36db",
+                    "outline": "#7b7487",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "surface-dim": "#dfd7e6",
+                    "surface-container": "#f3ebfa",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-surface": "#1d1a24",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fef7ff",
+                    "primary-container": "#7c3aed",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f6eefc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "16px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "xxl": "48px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 4px 20px rgba(124, 58, 237, 0.05);
+      }
+      .intensity-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .intensity-card.active {
+        background: #fd56a7; /* secondary-container */
+        color: white;
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+      }
+      .intensity-card.active .material-symbols-outlined {
+        color: white !important;
+      }
+      body {
+        background-color: #fef7ff;
+        background-image: radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%),
+                          radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.05) 0px, transparent 50%);
+        min-height: 100vh;
+      }
+      .safe-pb {
+        padding-bottom: calc(env(safe-area-inset-bottom) + 100px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background selection:bg-primary-container selection:text-white">
+<!-- Top App Bar (Suppressing shared component for task-focused navigation) -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-surface-container-high/80 backdrop-blur-xl border-b border-white/20">
+<div class="flex items-center justify-between px-container-margin py-base w-full max-w-7xl mx-auto h-16">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary tracking-tight">Log Period</h1>
+<div class="w-10"></div> <!-- Spacer for symmetry -->
+</div>
+</header>
+<main class="pt-24 px-container-margin max-w-2xl mx-auto safe-pb">
+<!-- Date Selection Section -->
+<section class="mb-xl">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-md">When did it start?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="glass-card rounded-[20px] p-lg flex flex-col gap-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Start Date</span>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+<input class="bg-transparent border-none focus:ring-0 font-body-lg text-body-lg text-on-background w-full" type="date" value="2023-10-24">
+</div>
+</div>
+<div class="glass-card rounded-[20px] p-lg flex flex-col gap-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">End Date</span>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">event_repeat</span>
+<input class="bg-transparent border-none focus:ring-0 font-body-lg text-body-lg text-on-background w-full" placeholder="Ongoing" type="date">
+</div>
+</div>
+</div>
+</section>
+<!-- Intensity Selection Section -->
+<section class="mb-xl">
+<div class="flex justify-between items-end mb-md">
+<h2 class="font-title-lg text-title-lg text-on-surface">Flow Intensity</h2>
+<span class="font-label-md text-label-md text-secondary">Rose Pink Palette</span>
+</div>
+<!-- Horizontal Scroll on Mobile, Grid on Desktop -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-sm">
+<!-- Spotting -->
+<button class="intensity-card glass-card rounded-[20px] p-md flex flex-col items-center justify-center gap-base text-center group" onclick="selectIntensity(this)">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 0;">water_drop</span>
+</div>
+<span class="font-label-md text-label-md">Spotting</span>
+</button>
+<!-- Light -->
+<button class="intensity-card glass-card rounded-[20px] p-md flex flex-col items-center justify-center gap-base text-center group" onclick="selectIntensity(this)">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<span class="font-label-md text-label-md">Light</span>
+</button>
+<!-- Medium -->
+<button class="intensity-card active glass-card rounded-[20px] p-md flex flex-col items-center justify-center gap-base text-center group" onclick="selectIntensity(this)">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">opacity</span>
+</div>
+<span class="font-label-md text-label-md">Medium</span>
+</button>
+<!-- Heavy -->
+<button class="intensity-card glass-card rounded-[20px] p-md flex flex-col items-center justify-center gap-base text-center group" onclick="selectIntensity(this)">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">blood_pressure</span>
+</div>
+<span class="font-label-md text-label-md">Heavy</span>
+</button>
+<!-- Very Heavy -->
+<button class="intensity-card glass-card rounded-[20px] p-md flex flex-col items-center justify-center gap-base text-center group col-span-2 md:col-span-1" onclick="selectIntensity(this)">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">flood</span>
+</div>
+<span class="font-label-md text-label-md">Very Heavy</span>
+</button>
+</div>
+</section>
+<!-- Decorative Illustration Card -->
+<section class="mb-xl">
+<div class="relative w-full h-48 rounded-[20px] overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 z-10"></div>
+<div class="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A premium, soft-focus lifestyle photograph of an elegant ceramic bowl filled with clean water and pink peony petals. The lighting is ethereal and bright, reflecting a high-end medical wellness brand. Soft purple and pink hues dominate the palette, creating a calm, supportive, and sophisticated atmosphere for a women's health application." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhK-pIOa5PFfsldR5zKs1HCAJ8sEBHO0ASeOiUuQf6B_q8yJWvG8kdnMr9ZEGOCoJnBGLVpbr6W6AFoN8rOR_dJno39Bt8iI4cyGTt7PYUuDY_HpawgrCcZZx8e5u5upyxnkp6XHv7F3wBCW18pmHTPwnHjIS4IRI4hV0yhwmrMNyxaOP-m8mRMJbuZmpllE_LUhJccEOQLoSri-k7a1PLW-rSuMlI6D2NOgtZcQ5VnvWoz9t413PXZK9F1SNbYf-ZY14HS67T6ew')">
+</div>
+<div class="absolute bottom-lg left-lg z-20 max-w-[80%]">
+<p class="font-body-md text-on-surface-variant bg-white/60 backdrop-blur-sm p-sm rounded-xl">Regular logging helps OvuLyn's AI predict your fertile window with up to 98% accuracy.</p>
+</div>
+</div>
+</section>
+<!-- Notes Section -->
+<section class="mb-xl">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-md">Any notes for today?</h2>
+<div class="glass-card rounded-[20px] p-lg border-2 border-transparent focus-within:border-primary/20 transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface-variant placeholder:text-outline" placeholder="How are you feeling? Add details about cramps, mood, or energy levels..." rows="4"></textarea>
+<div class="flex gap-sm mt-md flex-wrap">
+<span class="px-md py-xs bg-surface-container-low text-primary rounded-full font-label-md border border-primary/10 cursor-pointer hover:bg-primary-container/10 transition-colors">#Cramps</span>
+<span class="px-md py-xs bg-surface-container-low text-primary rounded-full font-label-md border border-primary/10 cursor-pointer hover:bg-primary-container/10 transition-colors">#Bloating</span>
+<span class="px-md py-xs bg-surface-container-low text-primary rounded-full font-label-md border border-primary/10 cursor-pointer hover:bg-primary-container/10 transition-colors">#MoodSwings</span>
+</div>
+</div>
+</section>
+<!-- Fixed Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full p-container-margin bg-gradient-to-t from-background via-background/95 to-transparent z-40">
+<div class="max-w-2xl mx-auto">
+<button class="w-full h-14 bg-gradient-to-r from-primary to-secondary text-white font-title-lg rounded-full shadow-lg hover:shadow-xl active:scale-[0.98] transition-all flex items-center justify-center gap-sm" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Save Entry
+                </button>
+</div>
+</div>
+</main>
+<script>
+        function selectIntensity(element) {
+            // Remove active class from all intensity cards
+            const cards = document.querySelectorAll('.intensity-card');
+            cards.forEach(card => {
+                card.classList.remove('active');
+                // Reset icon color and fill state for non-active cards
+                const icon = card.querySelector('.material-symbols-outlined');
+                const bgCircle = card.querySelector('div');
+                
+                icon.classList.remove('text-white');
+                icon.classList.add('text-secondary');
+                bgCircle.classList.remove('bg-white/20');
+                bgCircle.classList.add('bg-surface-container-low');
+            });
+
+            // Add active class to clicked element
+            element.classList.add('active');
+            
+            // Adjust styles for active card
+            const activeIcon = element.querySelector('.material-symbols-outlined');
+            const activeBgCircle = element.querySelector('div');
+            
+            activeIcon.classList.remove('text-secondary');
+            activeIcon.classList.add('text-white');
+            activeBgCircle.classList.remove('bg-surface-container-low');
+            activeBgCircle.classList.add('bg-white/20');
+
+            // Haptic feedback simulation
+            if (window.navigator.vibrate) {
+                window.navigator.vibrate(10);
+            }
+        }
+
+        // Simple animation for the save button appearance
+        window.addEventListener('DOMContentLoaded', () => {
+            const saveBtn = document.querySelector('button.bg-gradient-to-r');
+            saveBtn.style.opacity = '0';
+            saveBtn.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                saveBtn.style.transition = 'all 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+                saveBtn.style.opacity = '1';
+                saveBtn.style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+
+
+</body></html>

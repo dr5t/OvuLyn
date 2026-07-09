@@ -1,0 +1,15 @@
+# Ovulyn Onboarding & Auth Flow
+
+## Onboarding
+1. **Age Selection**: Simple picker for user age.
+2. **Cycle Setup**: 
+   - Date picker for "When did your last period start?".
+   - Slider or picker for "How long does your period usually last?".
+   - Slider or picker for "How long is your typical cycle?".
+3. **Health Conditions**: Multi-select chips for conditions like PCOS, Endometriosis, Thyroid issues, or "None".
+4. **Permissions**: Large, clear toggles for Notifications (reminders) and Privacy (data encryption).
+
+## Authentication
+1. **Sign Up**: Email, Password, and Terms acceptance.
+2. **Login**: Email/Password with "Forgot Password" and Biometric (FaceID/Fingerprint) options.
+3. **Security**: Biometric setup screen with a "Protect your data" focus.

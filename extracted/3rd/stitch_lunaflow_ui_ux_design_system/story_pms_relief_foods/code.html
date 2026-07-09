@@ -1,0 +1,290 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nature's PMS Relief | OvuLyn</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dfd7e6",
+                    "on-surface-variant": "#4a4455",
+                    "surface-variant": "#e8dfee",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-tertiary-container": "#f2dfff",
+                    "on-background": "#1d1a24",
+                    "outline-variant": "#ccc3d8",
+                    "secondary": "#b4136d",
+                    "background": "#fef7ff",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "on-tertiary-fixed": "#2c0051",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#ede0ff",
+                    "secondary-fixed": "#ffd9e4",
+                    "primary-fixed-dim": "#d2bbff",
+                    "outline": "#7b7487",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#ede5f4",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f6eefc",
+                    "inverse-surface": "#332f39",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e8dfee",
+                    "surface-bright": "#fef7ff",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-secondary-fixed": "#3e0022",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f9f1ff",
+                    "surface-tint": "#732ee4",
+                    "primary": "#630ed4",
+                    "primary-container": "#7c3aed",
+                    "inverse-primary": "#d2bbff",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "surface": "#fef7ff",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-secondary-container": "#600037",
+                    "surface-container": "#f3ebfa",
+                    "on-primary-fixed": "#25005a",
+                    "tertiary": "#730bc1",
+                    "on-surface": "#1d1a24",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#fd56a7",
+                    "primary-fixed": "#eaddff",
+                    "tertiary-container": "#8d36db",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "container-margin": "20px",
+                    "xxl": "48px",
+                    "md": "16px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Manrope"],
+                    "title-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fef7ff;
+            overflow: hidden;
+        }
+        .story-container {
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.3);
+            height: 4px;
+            border-radius: 2px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .food-item {
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.6s forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+            @keyframes progress {
+                from { width: 0%; }
+                to { width: 100%; }
+            }
+        </style></head>
+<body class="font-body-md text-on-background">
+<!-- Main Story Canvas -->
+<main class="story-container flex flex-col items-center overflow-hidden">
+<!-- Animated Background Shader (Nurturing Pink/Purple) -->
+
+<!-- Rose Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-br from-secondary-fixed/30 via-white/40 to-primary-fixed/20 pointer-events-none"></div>
+<!-- Header: Progress & Close -->
+<header class="relative z-10 w-full px-container-margin pt-xl pb-md">
+<!-- Progress Bars -->
+<div class="flex gap-2 w-full mb-md">
+<div class="progress-bar-bg flex-1">
+<div class="progress-bar-fill bg-secondary w-full"></div>
+</div>
+<div class="progress-bar-bg flex-1 overflow-hidden">
+<div class="progress-bar-fill bg-secondary w-1/2 animate-[progress_5s_linear_forwards]"></div>
+</div>
+<div class="progress-bar-bg flex-1">
+<div class="progress-bar-fill bg-secondary w-0"></div>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">nutrition</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Nutrition Guide</span>
+</div>
+<button class="p-2 rounded-full hover:bg-black/5 active:scale-90 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</div>
+</header>
+<!-- Content Area -->
+<section class="relative z-10 flex-1 w-full px-container-margin flex flex-col justify-center max-w-2xl mx-auto">
+<!-- Headline -->
+<div class="mb-xxl text-center">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Nature's PMS Relief</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[80%] mx-auto">Soothe your cycle naturally with these nutrient-dense hormone balancers.</p>
+</div>
+<!-- Food Bento Grid (Custom UI Pattern) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Food Item 1: Salmon -->
+<div class="food-item stagger-1 glass-panel rounded-xl p-lg flex flex-col gap-sm">
+<div class="flex items-start justify-between">
+<div class="w-14 h-14 rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of a fresh, vibrant pink salmon fillet garnished with a sprig of rosemary and lemon slice. The lighting is soft and natural, emphasizing the texture of the fish. The style is clean, modern, and clinical with a high-end wellness aesthetic, set against a soft lavender and white studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8Ldhst3m3VBoI1xuPkZx7D2sHdB0jsGH3ktSspy_0ntTVMv2lqq3FAZ0i5S3A4xMHQ29UVMDwQAgJibUcHOSwyGQEoyFcWNTWNXYEQqHB8IoyjmJyqLxpg2I95R0SVMOVn5fOFy1OX_Os8qjEufbss1RsNy5MoY5ZQhFXOFgldDBTeL3h2WaVN9b4fR0Bz7zJCZLHtSd6yYT9AnLdxThja3Jz6ahDtcFbgdi6ewC4QrgT9qFtgwThvutfg7HpHR23OJM4KLDWIEc">
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Fatty Salmon</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-tight">Rich in Omega-3s to fight inflammation and reduce menstrual cramping.</p>
+</div>
+</div>
+<!-- Food Item 2: Dark Chocolate -->
+<div class="food-item stagger-2 glass-panel rounded-xl p-lg flex flex-col gap-sm">
+<div class="flex items-start justify-between">
+<div class="w-14 h-14 rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A collection of gourmet dark chocolate squares stacked elegantly, with a dusting of cocoa powder. The image uses a warm, moody lighting palette with deep browns and subtle gold highlights. The background is a clean, minimal surface, conveying a sense of premium health and indulgent wellness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcCMzdZWwMYRckQEWwnXgzjJFe57muIJM6bwAt20pE000jYeuiZKthrGHpN1i_Ulh_T1H0OVPlvFpeD1Ie77QwwzqIuaQ2xPCZ3-bSp2WIBsDEkO_9dcpzRhpit0aohN81zFUe1hoJiwnsRt0_aJPZ7JwxwHq_eXNtx-yEJK74DelnDWh-Q3Mpd3WG1JTHa84kucvmlvXdvTwnM_BDYNhe-IbTd92aVdJLQ2d8gJq3U9VIYT_ALhUDqqa05Ku_WiNZT12I6JSJ-mA">
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Dark Chocolate</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-tight">High magnesium levels help relax muscles and stabilize mood fluctuations.</p>
+</div>
+</div>
+<!-- Food Item 3: Avocado -->
+<div class="food-item stagger-3 glass-panel rounded-xl p-lg flex flex-col gap-sm md:col-span-2">
+<div class="flex items-center gap-lg">
+<div class="w-16 h-16 shrink-0 rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A perfectly ripe avocado halved with the pit removed, showing its creamy light green interior. The image is bright and airy, using high-key lighting to reflect a fresh, organic, and clinical-grade health focus. The aesthetic is extremely clean, minimalist, and inviting for a premium wellness app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJOYUfKcJF46W9It3dKen3M0xATWpg3uvXhO3MCbe0mYoN7tpY9GXsM6mqOVcsr5TzHorj-7GhKDiAFyBhLbCUNRLUV-u5r0BIGnhNqVzrytIMAgLtZ1Pu_Y3FAeVsbUYaFLarvYZR28t9adLPhpFjLsP0xLEbSJj86FnvqVMs1U2Q5nvX0oS4JVlfeZ7He5fpmzSZ-a7ooeZ2P-XZNpK2cqdL2mFxwurjMmj-WeRa5em4RTUmytSFOyATOgFMTO05t-F096tRbI4">
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Creamy Avocado</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-tight">Healthy fats and fiber assist in excess estrogen detox and hormone regulation.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA/Navigation Interaction -->
+<div class="mt-xxl flex flex-col items-center gap-md">
+<button class="bg-primary-container text-on-primary-container px-xxl py-md rounded-full font-title-lg shadow-lg hover:shadow-primary/20 active:scale-95 transition-all flex items-center gap-2">
+                    Add to Meal Plan
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Navigation Cues (Left/Right Taps) -->
+<div class="absolute inset-y-0 left-0 w-12 flex items-center justify-center opacity-20 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-4xl">chevron_left</span>
+</div>
+<div class="absolute inset-y-0 right-0 w-12 flex items-center justify-center opacity-20 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-4xl">chevron_right</span>
+</div>
+<!-- Swipe Indicator -->
+<footer class="relative z-10 w-full py-xl flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined animate-bounce text-on-surface-variant">keyboard_double_arrow_up</span>
+<span class="font-label-md text-label-md text-on-surface-variant/60">Swipe up for recipes</span>
+</footer>
+</main>
+<script>
+        // Progress bar simulation logic
+        const progressBar = document.querySelector('.progress-bar-fill.animate-\\[progress_5s_linear_forwards\\]');
+        
+        // Simple micro-interaction for food cards
+        document.querySelectorAll('.food-item').forEach(item => {
+            item.addEventListener('touchstart', () => {
+                item.style.transform = 'scale(0.98)';
+                item.style.backgroundColor = 'rgba(255, 255, 255, 0.6)';
+            });
+            item.addEventListener('touchend', () => {
+                item.style.transform = 'scale(1)';
+                item.style.backgroundColor = 'rgba(255, 255, 255, 0.4)';
+            });
+        });
+
+        // Add progress bar keyframe via JS for better control if needed
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes progress {
+                from { width: 0%; }
+                to { width: 100%; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+
+</body></html>

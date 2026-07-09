@@ -1,0 +1,241 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Ovulyn - Permissions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#1d1a24",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f9f1ff",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#fef7ff",
+                    "on-primary-fixed": "#25005a",
+                    "on-tertiary-container": "#f2dfff",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-secondary-fixed": "#3e0022",
+                    "on-tertiary-fixed": "#2c0051",
+                    "on-background": "#1d1a24",
+                    "surface-tint": "#732ee4",
+                    "secondary": "#b4136d",
+                    "surface-dim": "#dfd7e6",
+                    "tertiary-container": "#8d36db",
+                    "on-surface-variant": "#4a4455",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "outline": "#7b7487",
+                    "on-primary-container": "#ede0ff",
+                    "surface-variant": "#e8dfee",
+                    "on-secondary-fixed-variant": "#8c0053",
+                    "surface": "#fef7ff",
+                    "secondary-container": "#fd56a7",
+                    "primary": "#630ed4",
+                    "background": "#fef7ff",
+                    "tertiary": "#730bc1",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e8dfee",
+                    "inverse-on-surface": "#f6eefc",
+                    "surface-container-high": "#ede5f4",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#d2bbff",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "inverse-surface": "#332f39",
+                    "inverse-primary": "#d2bbff",
+                    "primary-fixed": "#eaddff",
+                    "on-secondary-container": "#600037",
+                    "surface-container": "#f3ebfa",
+                    "secondary-fixed": "#ffd9e4",
+                    "secondary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#ccc3d8",
+                    "primary-container": "#7c3aed"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xxl": "48px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "container-margin": "20px",
+                    "md": "16px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "title-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1);
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #630ed4;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+        }
+        .bg-mesh {
+            background-color: #fef7ff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(180, 19, 109, 0.1) 0px, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-mesh min-h-screen text-on-surface font-body-md flex flex-col">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-white/10 flex justify-between items-center px-container-margin py-base">
+<div class="flex items-center gap-4">
+<button class="text-primary hover:bg-primary-container/10 transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">OvuLyn</h1>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center justify-center px-container-margin pt-xxl pb-32 max-w-2xl mx-auto w-full">
+<!-- Hero Section -->
+<div class="text-center mb-xl">
+<div class="w-20 h-20 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-md animate-pulse">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-sm">Your data, your control</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">
+                Ovulyn is built on medical-grade security. We believe your health information is yours alone.
+            </p>
+</div>
+<!-- Permissions Grid -->
+<div class="grid grid-cols-1 gap-md w-full">
+<!-- Notifications Toggle -->
+<div class="glass-card p-lg rounded-xl flex items-start gap-md group transition-all hover:translate-y-[-2px]">
+<div class="p-sm bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-xs">
+<h3 class="font-title-lg text-title-lg text-on-surface">Notifications</h3>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox">
+<div class="w-12 h-6 bg-surface-container-highest rounded-full transition-colors duration-200 toggle-label">
+<div class="toggle-dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform duration-200 shadow-sm"></div>
+</div>
+</label>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Get timely reminders for symptom tracking, ovulation windows, and cycle insights. We'll only send what's essential.
+                    </p>
+</div>
+</div>
+<!-- Privacy & Encryption Toggle -->
+<div class="glass-card p-lg rounded-xl flex items-start gap-md group transition-all hover:translate-y-[-2px]">
+<div class="p-sm bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary">encrypted</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-xs">
+<h3 class="font-title-lg text-title-lg text-on-surface">Privacy &amp; Encryption</h3>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" disabled="" type="checkbox">
+<div class="w-12 h-6 bg-primary rounded-full transition-colors duration-200 opacity-50 cursor-not-allowed">
+<div class="absolute right-1 top-1 bg-white w-4 h-4 rounded-full shadow-sm"></div>
+</div>
+</label>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Medical-grade AES-256 encryption is enabled by default. Your data is anonymized and never sold to third parties.
+                    </p>
+<span class="inline-block mt-xs px-2 py-0.5 bg-secondary-container/20 text-secondary font-label-sm text-label-sm rounded uppercase">Mandatory for Security</span>
+</div>
+</div>
+<!-- Additional Context Card -->
+<div class="bg-surface-container-low p-md rounded-xl border border-outline-variant/30 mt-sm">
+<div class="flex gap-sm items-center">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">info</span>
+<p class="font-label-md text-label-md text-on-surface-variant">
+                        You can revoke these permissions at any time in your profile settings.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="mt-xl opacity-20 hidden md:block">
+<div class="w-full h-32 overflow-hidden rounded-xl">
+<div class="w-full h-full" data-alt="Abstract, flowing waves of soft lavender and deep violet colors moving elegantly across a clean white canvas. The visual style is premium, medical-grade, and calm, reflecting a sophisticated health and wellness aesthetic with high-key lighting and no harsh shadows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtsaMwEMa5Akc6t1qmez5dmAf23A3pRS5q66PrVrplXfmP6jyHqk1gJ4Ef5Wsuely7L4ariG-uWlaiflpQn3p_dcRUy6n1O9z_IJVvxsMtVtW3yo8wsesSaX-yZTklqtu1-uexPqIL1-NxPC5roISq1mXyPvpUE4dFLPmaEJZvgW_WI-CaCoqnH6WnS2lEVi820mIEiaRKLZkLeBAa1junVDP07sxthJ7FFaCb87CJIAwMSjTwndjoMhgGD3I9EmJcS4cfkwDOVps')"></div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full p-container-margin bg-gradient-to-t from-background via-background to-transparent pt-8">
+<div class="max-w-2xl mx-auto w-full">
+<button class="w-full h-14 bg-gradient-to-r from-primary to-tertiary text-on-primary font-title-lg text-title-lg rounded-xl shadow-lg hover:shadow-primary/30 transition-all active:scale-95 flex items-center justify-center gap-2">
+                Finish Setup
+                <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.toggle-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const parent = this.closest('.glass-card');
+                if (this.checked) {
+                    parent.classList.add('shadow-primary/10');
+                } else {
+                    parent.classList.remove('shadow-primary/10');
+                }
+            });
+        });
+    </script>
+
+
+</body></html>
