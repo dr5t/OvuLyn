@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/animated_cycle_ring.dart';
+import '../widgets/cycle_planet.dart';
 import 'logging_screen.dart';
 import 'story_viewer_screen.dart';
 
@@ -52,12 +52,12 @@ class DashboardScreen extends StatelessWidget {
               ),
               const SizedBox(height: 48),
               
-              // Animated Cycle Ring
+              // 3D Cycle Planet
               const Center(
-                child: AnimatedCycleRing(
+                child: CyclePlanet(
+                  radius: 120.0,
                   currentDay: 14,
-                  statusText: 'Ovulation in 2 Days',
-                  progress: 0.5,
+                  cycleLength: 28,
                 ),
               ),
               const SizedBox(height: 56),
