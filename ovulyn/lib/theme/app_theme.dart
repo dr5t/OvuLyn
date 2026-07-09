@@ -196,6 +196,22 @@ class AppTheme {
         : _getAdaptiveTheme(phase, brightness);
 
     final textTheme = brightness == Brightness.dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme;
+    final interTheme = GoogleFonts.interTextTheme(textTheme);
+    
+    final customTextTheme = interTheme.copyWith(
+      displayLarge: GoogleFonts.outfit(textStyle: interTheme.displayLarge),
+      displayMedium: GoogleFonts.outfit(textStyle: interTheme.displayMedium),
+      displaySmall: GoogleFonts.outfit(textStyle: interTheme.displaySmall),
+      headlineLarge: GoogleFonts.outfit(textStyle: interTheme.headlineLarge),
+      headlineMedium: GoogleFonts.outfit(textStyle: interTheme.headlineMedium),
+      headlineSmall: GoogleFonts.outfit(textStyle: interTheme.headlineSmall),
+      titleLarge: GoogleFonts.outfit(textStyle: interTheme.titleLarge),
+      titleMedium: GoogleFonts.outfit(textStyle: interTheme.titleMedium),
+      titleSmall: GoogleFonts.outfit(textStyle: interTheme.titleSmall),
+    ).apply(
+      bodyColor: ovulynTheme.textPrimary,
+      displayColor: ovulynTheme.textPrimary,
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -215,16 +231,13 @@ class AppTheme {
       extensions: <ThemeExtension<dynamic>>[
         ovulynTheme,
       ],
-      textTheme: GoogleFonts.interTextTheme(textTheme).apply(
-        bodyColor: ovulynTheme.textPrimary,
-        displayColor: ovulynTheme.textPrimary,
-      ),
+      textTheme: customTextTheme,
       appBarTheme: AppBarTheme(
         backgroundColor: ovulynTheme.background,
         elevation: 0,
         centerTitle: true,
         iconTheme: IconThemeData(color: ovulynTheme.textPrimary),
-        titleTextStyle: GoogleFonts.inter(
+        titleTextStyle: GoogleFonts.outfit(
           color: ovulynTheme.textPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w600,

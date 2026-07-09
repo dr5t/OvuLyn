@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'login_screen.dart';
 import '../onboarding/age_selection_screen.dart';
 import '../../core/supabase_client.dart';
+import '../../widgets/lunar_seal_button.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -149,20 +150,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ),
               const SizedBox(height: 24),
               
-              ElevatedButton(
-                onPressed: _canSubmit ? _signUp : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: theme.colorScheme.primary,
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor: theme.colorScheme.primary.withOpacity(0.3),
-                  disabledForegroundColor: Colors.white.withOpacity(0.5),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              Center(
+                child: LunarSealButton(
+                  isEnabled: _canSubmit,
+                  onCommitted: () {
+                    // Start the backend signup flow
+                    _signUp();
+                  },
                 ),
-                child: _isLoading 
-                    ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                    : const Text('Sign Up', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               ),
+              
+              if (_isLoading)
+                const Padding(
+                  padding: EdgeInsets.only(top: 16.0),
+                  child: Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                ),
               
               const SizedBox(height: 16),
               TextButton(
