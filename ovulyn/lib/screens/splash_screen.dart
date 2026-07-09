@@ -120,7 +120,27 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const SizedBox(height: 180), // Push below the ring
+                    // New App Logo Image
+                    Hero(
+                      tag: 'app_logo',
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFF7C3AED).withOpacity(0.2),
+                              blurRadius: 24,
+                              spreadRadius: 4,
+                            )
+                          ]
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(32),
+                          child: Image.asset('assets/images/ovulyn.png', width: 120, height: 120),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
                     const Text(
                       'OvuLyn',
                       style: TextStyle(

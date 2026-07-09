@@ -111,8 +111,8 @@ class ThemeStudioScreen extends StatelessWidget {
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 children: [
-                  _buildAppIconPreview(context, 'Classic', Colors.indigo, Icons.water_drop, true),
-                  _buildAppIconPreview(context, 'Lavender', Colors.purple.shade200, Icons.spa, false),
+                  _buildImageAppIconPreview(context, 'Classic', 'assets/images/ovulyn.png', true),
+                  _buildImageAppIconPreview(context, 'Lavender', 'assets/images/ovulyn-lavender.png', false),
                   _buildAppIconPreview(context, 'Rose', Colors.pink, Icons.local_florist, false),
                   _buildAppIconPreview(context, 'Gold', Colors.amber, Icons.star, false),
                 ],
@@ -318,6 +318,40 @@ class ThemeStudioScreen extends StatelessWidget {
                 ],
               ),
               child: Icon(icon, color: Colors.white, size: 32),
+            ),
+            const SizedBox(height: 8),
+            Text(name, style: TextStyle(fontWeight: isSelected ? FontWeight.bold : FontWeight.normal, fontSize: 12)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildImageAppIconPreview(BuildContext context, String name, String imagePath, bool isSelected) {
+    final theme = Theme.of(context);
+    return GestureDetector(
+      onTap: () {
+        // Here we would use a dynamic icon plugin (like flutter_dynamic_icon) to apply the icon at OS level.
+        Navigator.push(context, MaterialPageRoute(builder: (_) => const PremiumUpsellScreen()));
+      },
+      child: Container(
+        margin: const EdgeInsets.only(right: 16),
+        child: Column(
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: isSelected ? Border.all(color: theme.colorScheme.primary, width: 3) : Border.all(color: Colors.transparent, width: 3),
+                boxShadow: [
+                  BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8, offset: const Offset(0, 4)),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(13), // slightly smaller than 16 to fit inside border
+                child: Image.asset(imagePath, fit: BoxFit.cover),
+              ),
             ),
             const SizedBox(height: 8),
             Text(name, style: TextStyle(fontWeight: isSelected ? FontWeight.bold : FontWeight.normal, fontSize: 12)),
