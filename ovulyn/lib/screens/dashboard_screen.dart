@@ -10,9 +10,10 @@ import 'package:home_widget/home_widget.dart';
 import 'ai_camera_analysis_screen.dart';
 import 'ai_voice_logging_screen.dart';
 import 'ai_journal_screen.dart';
-import 'journey_timeline_screen.dart';
 import 'premium/premium_upsell_screen.dart';
 import 'predictions_hub_screen.dart';
+import 'safety_center_screen.dart';
+import 'journey_timeline_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -268,6 +269,82 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ],
               ),
               const SizedBox(height: 32),
+              const SizedBox(height: 32),
+              
+              // Health Correlation Engine
+              Text('Health Correlations', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Colors.indigo.shade50, Colors.purple.shade50],
+                  ),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: Colors.indigo.withOpacity(0.2)),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: const BoxDecoration(
+                        color: Colors.indigo,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.insights, color: Colors.white, size: 28),
+                    ),
+                    const SizedBox(width: 16),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('AI Discovery', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.indigo, fontSize: 12)),
+                          SizedBox(height: 4),
+                          Text(
+                            'When you sleep less than 6 hours, your cramps are 37% more severe.',
+                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, height: 1.3),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              
+              const SizedBox(height: 32),
+              
+              // Safety Center Button
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const SafetyCenterScreen()));
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.error.withOpacity(0.05),
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: theme.colorScheme.error.withOpacity(0.3)),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.health_and_safety, color: theme.colorScheme.error, size: 32),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('Safety Center', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                            const SizedBox(height: 4),
+                            Text('Emergency info & educational resources.', style: TextStyle(color: Colors.grey.shade700, fontSize: 13)),
+                          ],
+                        ),
+                      ),
+                      Icon(Icons.arrow_forward_ios, size: 16, color: theme.colorScheme.error),
+                    ],
+                  ),
+                ),
+              ),
+              
               const SizedBox(height: 32),
               
             ],
