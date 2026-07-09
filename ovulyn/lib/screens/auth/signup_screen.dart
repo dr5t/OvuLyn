@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'login_screen.dart';
-import '../onboarding/age_selection_screen.dart';
 import '../onboarding/username_claim_screen.dart';
 import '../../core/supabase_client.dart';
-import '../../widgets/lunar_seal_button.dart';
+import '../../theme/ovulyn_theme.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -19,57 +18,50 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
-  // Consent trackers
-  bool _agreedToTerms = false;
-  bool _agreedToPrivacy = false;
-  bool _agreedToHealthDisclaimer = false;
+  Future<void> _continueWithEmail() async {
+    final email = _emailController.text.trim();
+    if (email.isEmpty || !email.contains('@')) {
+      setState(() => _errorMessage = 'Please enter a valid email address.');
+      return;
+    }
 
-  bool get _canSubmit => _agreedToTerms && _agreedToPrivacy && _agreedToHealthDisclaimer && !_isLoading;
-
-  Future<void> _signUp() async {
     setState(() {
       _isLoading = true;
       _errorMessage = null;
     });
 
-    try {
-      await SupabaseManager.client.auth.signUp(
-        email: _emailController.text.trim(),
-        password: _passwordController.text,
-        // In a real app with backend configured, we would send consent payload here:
-        // data: {
-        //   'terms_version': '1.0',
-        //   'privacy_version': '1.0',
-        //   'health_version': '1.0',
-        // }
+    // Simulate backend check: Does user already exist?
+    await Future.delayed(const Duration(seconds: 1));
+    
+    // For mock purposes, let's assume 'test@ovulyn.com' already exists
+    if (email == 'test@ovulyn.com') {
+      setState(() {
+        _isLoading = false;
+        _errorMessage = 'This email is already registered. Please log in.';
+      });
+      return;
+    }
+
+    if (mounted) {
+      setState(() => _isLoading = false);
+      Navigator.pushReplacement(
+        context, 
+        MaterialPageRoute(builder: (_) => UsernameClaimScreen(email: email)),
       );
-      
-      // On success, go to onboarding flow instead of dashboard immediately
-      if (mounted) {
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const UsernameClaimScreen()));
-      }
-    } on AuthException catch (error) {
-      setState(() {
-        _errorMessage = error.message;
-      });
-    } catch (error) {
-      setState(() {
-        _errorMessage = 'An error occurred. Check Supabase configuration.';
-      });
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = Theme.of(context).extension<OvulynTheme>()!;
+    
     return Scaffold(
-      appBar: AppBar(leading: const BackButton()),
+      backgroundColor: theme.background,
+      appBar: AppBar(
+        leading: BackButton(color: theme.textPrimary),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
@@ -77,106 +69,149 @@ class _SignUpScreenState extends State<SignUpScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Create Account', style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.bold)),
+              Text(
+                'Welcome',
+                style: TextStyle(
+                  color: theme.textPrimary,
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 8),
-              Text('Start your journey with OvuLyn.', style: theme.textTheme.bodyLarge?.copyWith(color: Colors.grey)),
+              Text(
+                'Create an account to begin your journey.',
+                style: TextStyle(
+                  color: theme.textSecondary,
+                  fontSize: 16,
+                ),
+              ),
               const SizedBox(height: 40),
               
               if (_errorMessage != null)
                 Container(
                   padding: const EdgeInsets.all(12),
-                  margin: const EdgeInsets.only(bottom: 16),
-                  color: theme.colorScheme.error.withOpacity(0.1),
-                  child: Text(_errorMessage!, style: TextStyle(color: theme.colorScheme.error)),
+                  margin: const EdgeInsets.only(bottom: 24),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.error.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.error_outline, color: Theme.of(context).colorScheme.error),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(_errorMessage!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                      ),
+                    ],
+                  ),
                 ),
+
+              // Social Logins (Mocked)
+              _buildSocialButton(
+                theme,
+                'Continue with Google',
+                Icons.g_mobiledata,
+                Colors.white,
+                Colors.black,
+              ),
+              const SizedBox(height: 12),
+              _buildSocialButton(
+                theme,
+                'Continue with Apple',
+                Icons.apple,
+                Colors.black,
+                Colors.white,
+              ),
+              
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(child: Divider(color: theme.border)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text('OR', style: TextStyle(color: theme.textSecondary, fontSize: 12)),
+                  ),
+                  Expanded(child: Divider(color: theme.border)),
+                ],
+              ),
+              const SizedBox(height: 24),
 
               TextField(
                 controller: _emailController,
+                style: TextStyle(color: theme.textPrimary),
                 decoration: InputDecoration(
-                  labelText: 'Email',
-                  prefixIcon: const Icon(Icons.email_outlined),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                  labelText: 'Email Address',
+                  labelStyle: TextStyle(color: theme.textSecondary),
+                  prefixIcon: Icon(Icons.email_outlined, color: theme.textSecondary),
+                  filled: true,
+                  fillColor: theme.surface,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: theme.border),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: theme.primary, width: 2),
+                  ),
                 ),
                 keyboardType: TextInputType.emailAddress,
               ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: _passwordController,
-                decoration: InputDecoration(
-                  labelText: 'Password',
-                  prefixIcon: const Icon(Icons.lock_outline),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-                obscureText: true,
-              ),
               const SizedBox(height: 24),
               
-              // Legally Defensible Consent System
-              Container(
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: theme.dividerColor),
-                ),
-                child: Column(
-                  children: [
-                    CheckboxListTile(
-                      title: const Text('I have read and agree to the Terms & Conditions', style: TextStyle(fontSize: 12)),
-                      value: _agreedToTerms,
-                      onChanged: (val) => setState(() => _agreedToTerms = val ?? false),
-                      controlAffinity: ListTileControlAffinity.leading,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                      dense: true,
-                    ),
-                    const Divider(height: 1),
-                    CheckboxListTile(
-                      title: const Text('I have read and agree to the Privacy Policy', style: TextStyle(fontSize: 12)),
-                      value: _agreedToPrivacy,
-                      onChanged: (val) => setState(() => _agreedToPrivacy = val ?? false),
-                      controlAffinity: ListTileControlAffinity.leading,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                      dense: true,
-                    ),
-                    const Divider(height: 1),
-                    CheckboxListTile(
-                      title: const Text('I understand OvuLyn is not a substitute for professional medical advice', style: TextStyle(fontSize: 12)),
-                      value: _agreedToHealthDisclaimer,
-                      onChanged: (val) => setState(() => _agreedToHealthDisclaimer = val ?? false),
-                      controlAffinity: ListTileControlAffinity.leading,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                      dense: true,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
-              
-              Center(
-                child: LunarSealButton(
-                  isEnabled: _canSubmit,
-                  onCommitted: () {
-                    // Start the backend signup flow
-                    _signUp();
-                  },
-                ),
-              ),
-              
-              if (_isLoading)
-                const Padding(
-                  padding: EdgeInsets.only(top: 16.0),
-                  child: Center(
-                    child: CircularProgressIndicator(),
+              SizedBox(
+                height: 56,
+                child: ElevatedButton(
+                  onPressed: _isLoading ? null : _continueWithEmail,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: theme.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
+                  child: _isLoading
+                      ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                      : const Text('Continue with Email', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
+              ),
               
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
               TextButton(
                 onPressed: () {
                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
                 },
-                child: Text("Already have an account? Log In", style: TextStyle(color: theme.colorScheme.secondary, fontWeight: FontWeight.bold)),
+                child: Text.rich(
+                  TextSpan(
+                    text: 'Already have an account? ',
+                    style: TextStyle(color: theme.textSecondary),
+                    children: [
+                      TextSpan(
+                        text: 'Log In',
+                        style: TextStyle(color: theme.primary, fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSocialButton(OvulynTheme theme, String text, IconData icon, Color bgColor, Color fgColor) {
+    return SizedBox(
+      height: 56,
+      child: ElevatedButton.icon(
+        onPressed: () {},
+        icon: Icon(icon, size: 28),
+        label: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: bgColor,
+          foregroundColor: fgColor,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(color: theme.border),
           ),
         ),
       ),
