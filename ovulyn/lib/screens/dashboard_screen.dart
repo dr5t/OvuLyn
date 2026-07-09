@@ -324,23 +324,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 24),
                 decoration: BoxDecoration(
-                  color: theme.surfaceElevated,
+                  color: theme.colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: theme.border.withValues(alpha: 0.5)),
+                  border: Border.all(color: theme.colorScheme.outline.withValues(alpha: 0.5)),
                 ),
                 child: Column(
                   children: [
                     Icon(
                       Icons.nights_stay,
                       size: 48,
-                      color: theme.primary.withValues(alpha: 0.6),
+                      color: theme.colorScheme.primary.withValues(alpha: 0.6),
                     ),
                     const SizedBox(height: 16),
                     Text(
                       'Your story begins here 🌙',
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: theme.textPrimary,
+                        color: theme.colorScheme.onSurface,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -348,7 +348,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     Text(
                       'Track your first cycle to unlock insights.',
                       style: TextStyle(
-                        color: theme.textSecondary,
+                        color: theme.colorScheme.onSurfaceVariant,
                         fontSize: 14,
                       ),
                       textAlign: TextAlign.center,

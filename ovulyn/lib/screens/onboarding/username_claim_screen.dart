@@ -204,13 +204,13 @@ class _UsernameClaimScreenState extends State<UsernameClaimScreen> with SingleTi
                       border: Border.all(
                         color: _isClaimed 
                             ? theme.primary 
-                            : (_isAvailable ? theme.success : theme.border),
+                            : (_isAvailable ? const Color(0xFF10B981) : theme.border),
                         width: _isAvailable || _isClaimed ? 2 : 1,
                       ),
                       boxShadow: [
                         if (_isClaimed || _isAvailable)
                           BoxShadow(
-                            color: (_isClaimed ? theme.primary : theme.success).withValues(alpha: 0.2),
+                            color: (_isClaimed ? theme.primary : const Color(0xFF10B981)).withValues(alpha: 0.2),
                             blurRadius: 16,
                             spreadRadius: 2,
                           ),
@@ -257,7 +257,7 @@ class _UsernameClaimScreenState extends State<UsernameClaimScreen> with SingleTi
                             ),
                           )
                         else if (_isAvailable && !_isClaimed)
-                          Icon(Icons.check_circle, color: theme.success)
+                          Icon(Icons.check_circle, color: const Color(0xFF10B981))
                       ],
                     ),
                   ),
@@ -277,7 +277,7 @@ class _UsernameClaimScreenState extends State<UsernameClaimScreen> with SingleTi
                       padding: const EdgeInsets.only(top: 12.0),
                       child: Text(
                         _successMessage,
-                        style: TextStyle(color: theme.success, fontWeight: FontWeight.bold),
+                        style: TextStyle(color: const Color(0xFF10B981), fontWeight: FontWeight.bold),
                         textAlign: TextAlign.center,
                       ),
                     ),
