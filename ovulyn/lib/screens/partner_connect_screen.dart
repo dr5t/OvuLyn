@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'partner_dashboard_screen.dart';
 
 class PartnerConnectScreen extends StatefulWidget {
   const PartnerConnectScreen({super.key});
@@ -105,7 +106,12 @@ class _PartnerConnectScreenState extends State<PartnerConnectScreen> {
                 ),
                 const SizedBox(width: 16),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (_) => const PartnerDashboardScreen()),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: theme.colorScheme.secondary,
                     padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
