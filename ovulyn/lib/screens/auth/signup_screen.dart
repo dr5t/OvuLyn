@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'login_screen.dart';
 import '../onboarding/age_selection_screen.dart';
+import '../onboarding/username_claim_screen.dart';
 import '../../core/supabase_client.dart';
 import '../../widgets/lunar_seal_button.dart';
 
