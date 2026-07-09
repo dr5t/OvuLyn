@@ -105,6 +105,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
               );
             },
           ),
+          ListTile(
+            title: const Text('Test Zomato Notification', style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: const Text('Simulate a personalized AI push notification in 5 seconds.'),
+            leading: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(color: Colors.deepPurpleAccent.withValues(alpha: 0.2), shape: BoxShape.circle),
+              child: const Icon(Icons.send_to_mobile, color: Colors.deepPurpleAccent),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              import '../core/notification_engine.dart';
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Notification scheduled in 5 seconds. Background the app!')),
+              );
+              Future.delayed(const Duration(seconds: 5), () {
+                NotificationEngine().sendZomatoStyleNotification(
+                  title: 'Daily Insight 🌸',
+                  body: 'Your uterus just sent a calendar invite 📅. Period arrives tomorrow.',
+                );
+              });
+            },
+          ),
           
           const SizedBox(height: 32),
           const Divider(),
