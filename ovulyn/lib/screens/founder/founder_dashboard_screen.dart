@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/ovulyn_theme.dart';
 import 'user_gifting_panel.dart';
+import 'gift_history_screen.dart';
 
 class FounderDashboardScreen extends StatefulWidget {
   const FounderDashboardScreen({super.key});
@@ -55,185 +56,206 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).extension<OvulynTheme>()!;
 
-    return Scaffold(
-      backgroundColor: theme.background,
-      appBar: AppBar(
-        title: const Text('Founder Dashboard', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: theme.textPrimary,
-        actions: [
-          Container(
-            margin: const EdgeInsets.only(right: 16),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: Colors.amber.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Row(
-              children: [
-                Icon(Icons.admin_panel_settings, color: Colors.amber, size: 16),
-                SizedBox(width: 6),
-                Text('ADMIN', style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 12)),
-              ],
-            ),
-          )
-        ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Gifts & Rewards',
-              style: TextStyle(color: theme.primary, fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 1.2),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Select whether to gift items to a specific user or distribute them globally to all users.',
-              style: TextStyle(color: theme.textSecondary, fontSize: 14, height: 1.4),
-            ),
-            const SizedBox(height: 24),
-            
-            // Mode Toggle
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        backgroundColor: theme.background,
+        appBar: AppBar(
+          title: const Text('Founder Dashboard', style: TextStyle(fontWeight: FontWeight.bold)),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          foregroundColor: theme.textPrimary,
+          bottom: TabBar(
+            indicatorColor: theme.primary,
+            labelColor: theme.primary,
+            unselectedLabelColor: theme.textSecondary,
+            tabs: const [
+              Tab(icon: Icon(Icons.card_giftcard), text: 'Gifts & Rewards'),
+              Tab(icon: Icon(Icons.history), text: 'Gift History'),
+            ],
+          ),
+          actions: [
             Container(
+              margin: const EdgeInsets.only(right: 16, top: 8, bottom: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: theme.surface,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: theme.border),
+                color: Colors.amber.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: Row(
+              child: const Row(
                 children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () => setState(() => _isBulkMode = false),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: !_isBulkMode ? theme.primary : Colors.transparent,
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          'Specific User',
-                          style: TextStyle(
-                            color: !_isBulkMode ? Colors.white : theme.textSecondary,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () => setState(() => _isBulkMode = true),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: _isBulkMode ? Colors.amber : Colors.transparent,
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          'All Users',
-                          style: TextStyle(
-                            color: _isBulkMode ? Colors.black : theme.textSecondary,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  Icon(Icons.admin_panel_settings, color: Colors.amber, size: 16),
+                  SizedBox(width: 6),
+                  Text('ADMIN', style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 12)),
                 ],
               ),
-            ),
-            const SizedBox(height: 24),
-
-            if (!_isBulkMode) ...[
-              TextField(
-                controller: _searchController,
-                onChanged: _performSearch,
-                style: TextStyle(color: theme.textPrimary),
-                decoration: InputDecoration(
-                  hintText: 'Search by name, username, email...',
-                  hintStyle: TextStyle(color: theme.textSecondary),
-                  prefixIcon: Icon(Icons.search, color: theme.textSecondary),
-                  filled: true,
-                  fillColor: theme.surface,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: theme.border),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: theme.border),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: theme.primary),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-              Expanded(
-                child: _isSearching
-                    ? _buildSearchResults(theme)
-                    : Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.people_outline, size: 64, color: theme.border),
-                            const SizedBox(height: 16),
-                            Text('Search for a user to begin.', style: TextStyle(color: theme.textSecondary)),
-                          ],
-                        ),
-                      ),
-              ),
-            ] else ...[
-              Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(24),
-                        decoration: BoxDecoration(
-                          color: Colors.amber.withValues(alpha: 0.1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.public, size: 64, color: Colors.amber),
-                      ),
-                      const SizedBox(height: 24),
-                      Text(
-                        'Global Distribution Mode',
-                        style: TextStyle(color: theme.textPrimary, fontSize: 20, fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Gift items to all users simultaneously.\nThis action is permanent and creates global rewards.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: theme.textSecondary, height: 1.5),
-                      ),
-                      const SizedBox(height: 32),
-                      ElevatedButton.icon(
-                        onPressed: () => _openGiftingPanel(null),
-                        icon: const Icon(Icons.card_giftcard, color: Colors.black),
-                        label: const Text('Configure Global Gift', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.amber,
-                          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                          elevation: 0,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+            )
           ],
         ),
+        body: TabBarView(
+          children: [
+            _buildGiftsAndRewardsTab(theme),
+            const GiftHistoryScreen(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGiftsAndRewardsTab(OvulynTheme theme) {
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Gifts & Rewards',
+            style: TextStyle(color: theme.primary, fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 1.2),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Select whether to gift items to a specific user or distribute them globally to all users.',
+            style: TextStyle(color: theme.textSecondary, fontSize: 14, height: 1.4),
+          ),
+          const SizedBox(height: 24),
+          
+          // Mode Toggle
+          Container(
+            decoration: BoxDecoration(
+              color: theme.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: theme.border),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => setState(() => _isBulkMode = false),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: !_isBulkMode ? theme.primary : Colors.transparent,
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'Specific User',
+                        style: TextStyle(
+                          color: !_isBulkMode ? Colors.white : theme.textSecondary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => setState(() => _isBulkMode = true),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: _isBulkMode ? Colors.amber : Colors.transparent,
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'All Users',
+                        style: TextStyle(
+                          color: _isBulkMode ? Colors.black : theme.textSecondary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+
+          if (!_isBulkMode) ...[
+            TextField(
+              controller: _searchController,
+              onChanged: _performSearch,
+              style: TextStyle(color: theme.textPrimary),
+              decoration: InputDecoration(
+                hintText: 'Search by name, username, email...',
+                hintStyle: TextStyle(color: theme.textSecondary),
+                prefixIcon: Icon(Icons.search, color: theme.textSecondary),
+                filled: true,
+                fillColor: theme.surface,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(color: theme.border),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(color: theme.border),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(color: theme.primary),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Expanded(
+              child: _isSearching
+                  ? _buildSearchResults(theme)
+                  : Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.people_outline, size: 64, color: theme.border),
+                          const SizedBox(height: 16),
+                          Text('Search for a user to begin.', style: TextStyle(color: theme.textSecondary)),
+                        ],
+                      ),
+                    ),
+            ),
+          ] else ...[
+            Expanded(
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: Colors.amber.withValues(alpha: 0.1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.public, size: 64, color: Colors.amber),
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      'Global Distribution Mode',
+                      style: TextStyle(color: theme.textPrimary, fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Gift items to all users simultaneously.\nThis action is permanent and creates global rewards.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: theme.textSecondary, height: 1.5),
+                    ),
+                    const SizedBox(height: 32),
+                    ElevatedButton.icon(
+                      onPressed: () => _openGiftingPanel(null),
+                      icon: const Icon(Icons.card_giftcard, color: Colors.black),
+                      label: const Text('Configure Global Gift', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.amber,
+                        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        elevation: 0,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
