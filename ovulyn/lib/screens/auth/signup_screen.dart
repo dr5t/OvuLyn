@@ -17,6 +17,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
+  // Consent trackers
+  bool _agreedToTerms = false;
+  bool _agreedToPrivacy = false;
+  bool _agreedToHealthDisclaimer = false;
+
+  bool get _canSubmit => _agreedToTerms && _agreedToPrivacy && _agreedToHealthDisclaimer && !_isLoading;
+
   Future<void> _signUp() async {
     setState(() {
       _isLoading = true;
@@ -27,6 +34,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
       await SupabaseManager.client.auth.signUp(
         email: _emailController.text.trim(),
         password: _passwordController.text,
+        // In a real app with backend configured, we would send consent payload here:
+        // data: {
+        //   'terms_version': '1.0',
+        //   'privacy_version': '1.0',
+        //   'health_version': '1.0',
+        // }
       );
       
       // On success, go to onboarding flow instead of dashboard immediately
@@ -56,7 +69,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return Scaffold(
       appBar: AppBar(leading: const BackButton()),
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -96,11 +109,53 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ),
               const SizedBox(height: 24),
               
+              // Legally Defensible Consent System
+              Container(
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.3),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: theme.dividerColor),
+                ),
+                child: Column(
+                  children: [
+                    CheckboxListTile(
+                      title: const Text('I have read and agree to the Terms & Conditions', style: TextStyle(fontSize: 12)),
+                      value: _agreedToTerms,
+                      onChanged: (val) => setState(() => _agreedToTerms = val ?? false),
+                      controlAffinity: ListTileControlAffinity.leading,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                      dense: true,
+                    ),
+                    const Divider(height: 1),
+                    CheckboxListTile(
+                      title: const Text('I have read and agree to the Privacy Policy', style: TextStyle(fontSize: 12)),
+                      value: _agreedToPrivacy,
+                      onChanged: (val) => setState(() => _agreedToPrivacy = val ?? false),
+                      controlAffinity: ListTileControlAffinity.leading,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                      dense: true,
+                    ),
+                    const Divider(height: 1),
+                    CheckboxListTile(
+                      title: const Text('I understand OvuLyn is not a substitute for professional medical advice', style: TextStyle(fontSize: 12)),
+                      value: _agreedToHealthDisclaimer,
+                      onChanged: (val) => setState(() => _agreedToHealthDisclaimer = val ?? false),
+                      controlAffinity: ListTileControlAffinity.leading,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                      dense: true,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              
               ElevatedButton(
-                onPressed: _isLoading ? null : _signUp,
+                onPressed: _canSubmit ? _signUp : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: Colors.white,
+                  disabledBackgroundColor: theme.colorScheme.primary.withOpacity(0.3),
+                  disabledForegroundColor: Colors.white.withOpacity(0.5),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
