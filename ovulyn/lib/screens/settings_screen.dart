@@ -7,6 +7,7 @@ import 'widget_preview_screen.dart';
 import 'package:live_activities/live_activities.dart';
 import 'settings/notification_settings_screen.dart';
 import '../core/notification_engine.dart';
+import 'founder/founder_dashboard_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -200,6 +201,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
               // Sign out logic
             },
           ),
+          const SizedBox(height: 32),
+          const Divider(),
+          const SizedBox(height: 16),
+          
+          // Founder Admin Area
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.amber.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
+            ),
+            child: ListTile(
+              leading: const Icon(Icons.admin_panel_settings, color: Colors.amber),
+              title: const Text('Founder Admin Panel', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.amber)),
+              subtitle: const Text('Manage users and distribute gifts.', style: TextStyle(color: Colors.amber, fontSize: 12)),
+              trailing: const Icon(Icons.chevron_right, color: Colors.amber),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const FounderDashboardScreen()),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 40),
         ],
       ),
     );
