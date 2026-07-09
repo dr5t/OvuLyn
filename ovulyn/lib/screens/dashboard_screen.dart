@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'dart:math' as math;
+import 'dart:ui';
 import '../widgets/cycle_planet.dart';
 import 'logging_screen.dart';
 import 'story_viewer_screen.dart';
 import 'ai_camera_analysis_screen.dart';
 import 'ai_voice_logging_screen.dart';
 import 'ai_journal_screen.dart';
-import 'premium/premium_upsell_screen.dart';
 import 'predictions_hub_screen.dart';
 import 'safety_center_screen.dart';
 import 'journey_timeline_screen.dart';
@@ -18,30 +19,31 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
-  final int currentCycleDay = 14;
+class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProviderStateMixin {
+  final int currentCycleDay = 12;
   final int cycleLength = 28;
+  late AnimationController _floatController;
 
   @override
   void initState() {
     super.initState();
-    if (!kIsWeb) _updateNativeWidgets();
+    _floatController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 4),
+    )..repeat(reverse: true);
   }
 
-  Future<void> _updateNativeWidgets() async {
-    try {
-      // HomeWidget calls — only on native
-      final homeWidget = await Future.value(null); // placeholder
-    } catch (e) {
-      debugPrint('HomeWidget: $e');
-    }
+  @override
+  void dispose() {
+    _floatController.dispose();
+    super.dispose();
   }
 
   String get _greeting {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Good Morning';
-    if (hour < 17) return 'Good Afternoon';
-    return 'Good Evening';
+    if (hour < 12) return 'Good morning';
+    if (hour < 17) return 'Good afternoon';
+    return 'Good evening';
   }
 
   String get _phaseName {
@@ -51,90 +53,118 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return 'Luteal';
   }
 
-  Color get _phaseAccent {
-    if (currentCycleDay <= 5) return const Color(0xFF673AB7);
-    if (currentCycleDay <= 13) return const Color(0xFF8B5CF6);
-    if (currentCycleDay <= 16) return const Color(0xFFF59E0B);
-    return const Color(0xFFEC4899);
-  }
+  Color get _primaryAccent => const Color(0xFF7C3AED);
+  Color get _secondaryAccent => const Color(0xFFEC4899);
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isWide = screenWidth > 600;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF0F0F1A) : const Color(0xFFF8F7FC),
-      body: CustomScrollView(
-        slivers: [
-          // Collapsing App Bar with gradient
-          SliverAppBar(
-            expandedHeight: 120,
-            floating: false,
-            pinned: true,
-            backgroundColor: isDark ? const Color(0xFF0F0F1A) : const Color(0xFFF8F7FC),
-            elevation: 0,
-            flexibleSpace: FlexibleSpaceBar(
-              background: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: isDark
-                        ? [const Color(0xFF1A1030), const Color(0xFF0F0F1A)]
-                        : [_phaseAccent.withOpacity(0.08), const Color(0xFFF8F7FC)],
-                  ),
+      backgroundColor: isDark ? const Color(0xFF0D0B14) : const Color(0xFFFEF7FF),
+      body: Stack(
+        children: [
+          // ── Background Glow Orbs ──
+          Positioned(
+            top: -80,
+            right: -60,
+            child: Container(
+              width: 240,
+              height: 240,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    _primaryAccent.withOpacity(isDark ? 0.12 : 0.08),
+                    Colors.transparent,
+                  ],
                 ),
-                child: SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                '$_greeting ✨',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  color: isDark ? Colors.white60 : Colors.grey.shade600,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                'Day $currentCycleDay · $_phaseName Phase',
-                                style: TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark ? Colors.white : const Color(0xFF1A1A2E),
-                                ),
-                              ),
-                            ],
-                          ),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 200,
+            left: -100,
+            child: Container(
+              width: 200,
+              height: 200,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    _secondaryAccent.withOpacity(isDark ? 0.08 : 0.06),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // ── Main Scroll Content ──
+          SafeArea(
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildHeader(isDark),
+                  const SizedBox(height: 24),
+                  _buildAIInsightCard(isDark),
+                  const SizedBox(height: 20),
+                  _buildBentoGrid(isDark),
+                  const SizedBox(height: 20),
+                  _buildMoodCard(isDark),
+                  const SizedBox(height: 24),
+                  _buildSymptomTrendsCard(isDark),
+                  const SizedBox(height: 24),
+                  _buildAIToolsSection(isDark),
+                  const SizedBox(height: 24),
+                  _buildSafetyBanner(isDark),
+                ],
+              ),
+            ),
+          ),
+
+          // ── Floating Action Button ──
+          Positioned(
+            bottom: 16,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: AnimatedBuilder(
+                animation: _floatController,
+                builder: (context, child) {
+                  final offset = math.sin(_floatController.value * math.pi) * 3;
+                  return Transform.translate(
+                    offset: Offset(0, -offset),
+                    child: child,
+                  );
+                },
+                child: GestureDetector(
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoggingScreen())),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: [_primaryAccent, const Color(0xFF630ED4)]),
+                      borderRadius: BorderRadius.circular(999),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _primaryAccent.withOpacity(0.35),
+                          blurRadius: 24,
+                          offset: const Offset(0, 8),
                         ),
-                        Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(
-                              colors: [_phaseAccent, _phaseAccent.withOpacity(0.6)],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: _phaseAccent.withOpacity(0.3),
-                                blurRadius: 12,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: const Icon(Icons.person_rounded, color: Colors.white, size: 22),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.add_rounded, color: Colors.white, size: 22),
+                        const SizedBox(width: 8),
+                        const Text(
+                          "Log Today's Symptoms",
+                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 15),
                         ),
                       ],
                     ),
@@ -143,249 +173,182 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ),
           ),
-
-          // Main Content
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                const SizedBox(height: 8),
-
-                // Stories Row
-                _buildStoriesRow(context, isDark),
-                const SizedBox(height: 28),
-
-                // Cycle Ring
-                Center(
-                  child: CyclePlanet(
-                    radius: isWide ? 140 : 110,
-                    currentDay: currentCycleDay,
-                    cycleLength: cycleLength,
-                  ),
-                ),
-                const SizedBox(height: 28),
-
-                // Stats Row
-                _buildStatsRow(context, isDark),
-                const SizedBox(height: 28),
-
-                // Quick Log Buttons
-                _sectionTitle('Quick Log', isDark),
-                const SizedBox(height: 12),
-                _buildQuickLogRow(context, isDark),
-                const SizedBox(height: 28),
-
-                // AI Tools
-                _sectionTitle('AI Tools', isDark),
-                const SizedBox(height: 12),
-                _buildAIToolsGrid(context, isDark),
-                const SizedBox(height: 28),
-
-                // Insight Card
-                _buildInsightCard(context, isDark),
-                const SizedBox(height: 28),
-
-                // Empty State
-                _buildEmptyState(context, isDark),
-                const SizedBox(height: 28),
-
-                // Safety
-                _buildSafetyBanner(context, isDark),
-                const SizedBox(height: 40),
-              ]),
-            ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _sectionTitle(String title, bool isDark) {
-    return Text(
-      title,
-      style: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.w700,
-        color: isDark ? Colors.white : const Color(0xFF1A1A2E),
-        letterSpacing: -0.3,
-      ),
-    );
-  }
-
-  // ── Stories ──
-  Widget _buildStoriesRow(BuildContext context, bool isDark) {
-    final stories = [
-      ('Nutrition', Icons.restaurant_rounded),
-      ('Yoga', Icons.self_improvement_rounded),
-      ('Science', Icons.biotech_rounded),
-      ('Sleep', Icons.bedtime_rounded),
-    ];
-
-    return SizedBox(
-      height: 84,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: stories.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 16),
-        itemBuilder: (context, i) {
-          final (label, icon) = stories[i];
-          return GestureDetector(
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => StoryViewerScreen(title: label))),
-            child: Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(colors: [_phaseAccent, const Color(0xFFEC4899)]),
-                  ),
-                  child: CircleAvatar(
-                    radius: 26,
-                    backgroundColor: isDark ? const Color(0xFF1A1030) : Colors.white,
-                    child: Icon(icon, color: _phaseAccent, size: 22),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(label, style: TextStyle(fontSize: 11, color: isDark ? Colors.white70 : Colors.grey.shade700)),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  // ── Stats ──
-  Widget _buildStatsRow(BuildContext context, bool isDark) {
+  // ═══════════════════════════════════════════
+  //  HEADER
+  // ═══════════════════════════════════════════
+  Widget _buildHeader(bool isDark) {
     return Row(
       children: [
-        _statChip('Fertility', '85%', Icons.favorite_rounded, const Color(0xFFEC4899), isDark),
-        const SizedBox(width: 10),
-        _statChip('Phase', _phaseName, Icons.water_drop_rounded, _phaseAccent, isDark),
-        const SizedBox(width: 10),
-        _statChip('Period in', '${cycleLength - currentCycleDay}d', Icons.calendar_today_rounded, const Color(0xFF6366F1), isDark),
-      ],
-    );
-  }
-
-  Widget _statChip(String label, String value, IconData icon, Color color, bool isDark) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-        decoration: BoxDecoration(
-          color: isDark ? Colors.white.withOpacity(0.06) : Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color.withOpacity(isDark ? 0.15 : 0.12)),
-          boxShadow: isDark
-              ? []
-              : [BoxShadow(color: color.withOpacity(0.06), blurRadius: 12, offset: const Offset(0, 4))],
-        ),
-        child: Column(
-          children: [
-            Icon(icon, color: color, size: 20),
-            const SizedBox(height: 6),
-            Text(value, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: isDark ? Colors.white : const Color(0xFF1A1A2E))),
-            const SizedBox(height: 2),
-            Text(label, style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : Colors.grey.shade500)),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // ── Quick Log ──
-  Widget _buildQuickLogRow(BuildContext context, bool isDark) {
-    final actions = [
-      ('Period', Icons.water_drop_rounded, const Color(0xFFEF4444), () {}),
-      ('Symptoms', Icons.sick_rounded, const Color(0xFFF59E0B), () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoggingScreen()))),
-      ('Intimacy', Icons.favorite_rounded, const Color(0xFFEC4899), () {}),
-      ('Meds', Icons.medication_rounded, const Color(0xFF6366F1), () {}),
-    ];
-
-    return Row(
-      children: actions.map((a) {
-        final (label, icon, color, onTap) = a;
-        return Expanded(
-          child: GestureDetector(
-            onTap: onTap,
-            child: Column(
-              children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: color.withOpacity(isDark ? 0.15 : 0.1),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Icon(icon, color: color, size: 24),
-                ),
-                const SizedBox(height: 6),
-                Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: isDark ? Colors.white70 : Colors.grey.shade700)),
-              ],
-            ),
-          ),
-        );
-      }).toList(),
-    );
-  }
-
-  // ── AI Tools Grid ──
-  Widget _buildAIToolsGrid(BuildContext context, bool isDark) {
-    return Column(
-      children: [
-        Row(
-          children: [
-            _aiToolCard(context, 'Voice Log', 'Speak symptoms', Icons.mic_rounded, const Color(0xFFF97316), isDark,
-                () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AIVoiceLoggingScreen()))),
-            const SizedBox(width: 12),
-            _aiToolCard(context, 'Skin Scan', 'Hormonal analysis', Icons.camera_alt_rounded, const Color(0xFF3B82F6), isDark,
-                () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AICameraAnalysisScreen()))),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            _aiToolCard(context, 'Journal', 'Write & reflect', Icons.menu_book_rounded, const Color(0xFF10B981), isDark,
-                () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AIJournalScreen()))),
-            const SizedBox(width: 12),
-            _aiToolCard(context, 'Predictions', 'Smart forecasts', Icons.auto_awesome_rounded, const Color(0xFF8B5CF6), isDark,
-                () => Navigator.push(context, MaterialPageRoute(builder: (_) => PredictionsHubScreen()))),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _aiToolCard(BuildContext context, String title, String sub, IconData icon, Color color, bool isDark, VoidCallback onTap) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(16),
+        Container(
+          width: 44,
+          height: 44,
           decoration: BoxDecoration(
-            color: isDark ? Colors.white.withOpacity(0.05) : Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: color.withOpacity(isDark ? 0.12 : 0.1)),
-            boxShadow: isDark
-                ? []
-                : [BoxShadow(color: color.withOpacity(0.06), blurRadius: 10, offset: const Offset(0, 3))],
+            shape: BoxShape.circle,
+            border: Border.all(color: _primaryAccent.withOpacity(0.25), width: 2),
+            image: const DecorationImage(
+              image: AssetImage('assets/images/ovulyn.png'),
+              fit: BoxFit.cover,
+            ),
           ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: color.withOpacity(isDark ? 0.2 : 0.1),
-                  borderRadius: BorderRadius.circular(10),
+              Text(
+                '$_greeting, Sarah.',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? Colors.white : const Color(0xFF1D1A24),
+                  letterSpacing: -0.5,
                 ),
-                child: Icon(icon, color: color, size: 20),
               ),
-              const SizedBox(height: 12),
-              Text(title, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: isDark ? Colors.white : const Color(0xFF1A1A2E))),
-              const SizedBox(height: 2),
-              Text(sub, style: TextStyle(fontSize: 11, color: isDark ? Colors.white38 : Colors.grey.shade500)),
+              Text(
+                'Day $currentCycleDay of your cycle',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: isDark ? Colors.white54 : const Color(0xFF4A4455),
+                ),
+              ),
+            ],
+          ),
+        ),
+        _glassIcon(Icons.notifications_none_rounded, isDark),
+      ],
+    );
+  }
+
+  Widget _glassIcon(IconData icon, bool isDark) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(999),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+        child: Container(
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: isDark ? Colors.white.withOpacity(0.06) : Colors.white.withOpacity(0.7),
+            border: Border.all(color: isDark ? Colors.white10 : Colors.white.withOpacity(0.4)),
+          ),
+          child: Icon(icon, color: _primaryAccent, size: 22),
+        ),
+      ),
+    );
+  }
+
+  // ═══════════════════════════════════════════
+  //  AI INSIGHT CARD (Glass)
+  // ═══════════════════════════════════════════
+  Widget _buildAIInsightCard(bool isDark) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: isDark ? Colors.white.withOpacity(0.06) : Colors.white.withOpacity(0.7),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: isDark ? Colors.white10 : Colors.white.withOpacity(0.4)),
+            boxShadow: [
+              BoxShadow(color: _primaryAccent.withOpacity(0.06), blurRadius: 20),
+            ],
+          ),
+          child: Stack(
+            children: [
+              // Decorative glow
+              Positioned(
+                top: -30,
+                right: -30,
+                child: Container(
+                  width: 100,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _primaryAccent.withOpacity(0.08),
+                  ),
+                ),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(colors: [_primaryAccent, const Color(0xFFA855F7)]),
+                          borderRadius: BorderRadius.circular(8),
+                          boxShadow: [BoxShadow(color: _primaryAccent.withOpacity(0.3), blurRadius: 8)],
+                        ),
+                        child: const Icon(Icons.auto_awesome, color: Colors.white, size: 16),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        'AI INSIGHT',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: _primaryAccent,
+                          letterSpacing: 1.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  RichText(
+                    text: TextSpan(
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? Colors.white : const Color(0xFF1D1A24),
+                        height: 1.4,
+                      ),
+                      children: [
+                        const TextSpan(text: "You're on Cycle Day 12. Ovulation may occur within the next "),
+                        TextSpan(
+                          text: '48 hours',
+                          style: TextStyle(color: _primaryAccent, fontWeight: FontWeight.w700),
+                        ),
+                        const TextSpan(text: '.'),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'Based on your sleep and symptom trends, consider increasing hydration today. Your energy levels are peaking.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      height: 1.5,
+                      color: isDark ? Colors.white54 : const Color(0xFF4A4455),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.only(top: 12),
+                    decoration: BoxDecoration(border: Border(top: BorderSide(color: _primaryAccent.withOpacity(0.08)))),
+                    child: Row(
+                      children: [
+                        Icon(Icons.info_outline_rounded, color: _primaryAccent, size: 14),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Prediction confidence: 94%',
+                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: _primaryAccent, letterSpacing: 0.8),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
@@ -393,31 +356,140 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  // ── Insight Card ──
-  Widget _buildInsightCard(BuildContext context, bool isDark) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDark
-              ? [const Color(0xFF1E1B4B), const Color(0xFF312E81)]
-              : [const Color(0xFFEEF2FF), const Color(0xFFF5F3FF)],
+  // ═══════════════════════════════════════════
+  //  BENTO METRICS GRID
+  // ═══════════════════════════════════════════
+  Widget _buildBentoGrid(bool isDark) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            _bentoMetricCard(
+              'CURRENT PHASE', _phaseName, Icons.autorenew_rounded,
+              _secondaryAccent, isDark,
+            ),
+            const SizedBox(width: 12),
+            _bentoMetricCard(
+              'NEXT PERIOD', '${cycleLength - currentCycleDay} Days', Icons.calendar_month_rounded,
+              _primaryAccent, isDark,
+            ),
+          ],
         ),
+        const SizedBox(height: 12),
+        // Daily Tip (full width, gradient)
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(colors: [_primaryAccent, const Color(0xFF630ED4)]),
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [BoxShadow(color: _primaryAccent.withOpacity(0.2), blurRadius: 16, offset: const Offset(0, 6))],
+          ),
+          child: Stack(
+            children: [
+              Positioned(
+                right: -10,
+                top: -10,
+                child: Icon(Icons.lightbulb_outline_rounded, size: 80, color: Colors.white.withOpacity(0.08)),
+              ),
+              Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(Icons.tips_and_updates_rounded, color: Colors.white, size: 22),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'DAILY TIP',
+                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white.withOpacity(0.6), letterSpacing: 1.2),
+                        ),
+                        const SizedBox(height: 3),
+                        const Text(
+                          'Magnesium for energy',
+                          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _bentoMetricCard(String label, String value, IconData icon, Color color, bool isDark) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        constraints: const BoxConstraints(minHeight: 130),
+        decoration: BoxDecoration(
+          color: isDark ? Colors.white.withOpacity(0.05) : Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: isDark ? Colors.white.withOpacity(0.06) : const Color(0xFFCCC3D8).withOpacity(0.15)),
+          boxShadow: isDark ? [] : [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 10, offset: const Offset(0, 4))],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: color.withOpacity(isDark ? 0.2 : 0.1),
+              ),
+              child: Icon(icon, color: color, size: 18),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              label,
+              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: isDark ? Colors.white38 : const Color(0xFF4A4455), letterSpacing: 0.8),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              value,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: color),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ═══════════════════════════════════════════
+  //  MOOD CARD
+  // ═══════════════════════════════════════════
+  Widget _buildMoodCard(bool isDark) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: isDark ? Colors.white.withOpacity(0.05) : Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFF6366F1).withOpacity(isDark ? 0.2 : 0.15)),
+        border: Border.all(color: isDark ? Colors.white.withOpacity(0.06) : const Color(0xFFCCC3D8).withOpacity(0.15)),
       ),
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 48,
+            height: 48,
             decoration: BoxDecoration(
-              color: const Color(0xFF6366F1).withOpacity(isDark ? 0.3 : 0.15),
-              borderRadius: BorderRadius.circular(12),
+              shape: BoxShape.circle,
+              color: isDark ? const Color(0xFF1E1530) : const Color(0xFFF3EBFA),
             ),
-            child: const Icon(Icons.insights_rounded, color: Color(0xFF6366F1), size: 22),
+            child: const Center(child: Text('⚡', style: TextStyle(fontSize: 22))),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -425,24 +497,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'AI Discovery',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
-                    color: const Color(0xFF6366F1),
-                    letterSpacing: 0.5,
-                  ),
+                  "TODAY'S MOOD",
+                  style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: isDark ? Colors.white38 : const Color(0xFF4A4455), letterSpacing: 0.8),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 Text(
-                  'When you sleep less than 6 hours, your cramps are 37% more severe.',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14,
-                    height: 1.4,
-                    color: isDark ? Colors.white : const Color(0xFF1A1A2E),
-                  ),
+                  'Energetic',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF1D1A24)),
                 ),
+              ],
+            ),
+          ),
+          TextButton(
+            onPressed: () {},
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Change', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _primaryAccent)),
+                Icon(Icons.chevron_right_rounded, color: _primaryAccent, size: 16),
               ],
             ),
           ),
@@ -451,59 +523,203 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  // ── Empty State ──
-  Widget _buildEmptyState(BuildContext context, bool isDark) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
-      decoration: BoxDecoration(
-        color: isDark ? Colors.white.withOpacity(0.04) : Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: isDark ? Colors.white10 : Colors.grey.shade200),
-      ),
-      child: Column(
-        children: [
-          Icon(Icons.nights_stay_rounded, size: 40, color: _phaseAccent.withOpacity(0.5)),
-          const SizedBox(height: 14),
-          Text(
-            'Your story begins here 🌙',
-            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: isDark ? Colors.white : const Color(0xFF1A1A2E)),
+  // ═══════════════════════════════════════════
+  //  SYMPTOM TRENDS CHART
+  // ═══════════════════════════════════════════
+  Widget _buildSymptomTrendsCard(bool isDark) {
+    final days = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+    final heights = [0.3, 0.55, 0.4, 0.65, 0.85, 0.45, 0.25];
+    final peakIndex = 4;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: isDark ? Colors.white.withOpacity(0.06) : Colors.white.withOpacity(0.7),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: isDark ? Colors.white10 : Colors.white.withOpacity(0.4)),
           ),
-          const SizedBox(height: 6),
-          Text(
-            'Track your first cycle to unlock insights.',
-            style: TextStyle(fontSize: 13, color: isDark ? Colors.white38 : Colors.grey.shade500),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Symptom Trends',
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF1D1A24)),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: isDark ? _primaryAccent.withOpacity(0.15) : const Color(0xFFEADDFF),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      'Last 7 Days',
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: _primaryAccent),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                height: 120,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: List.generate(7, (i) {
+                    final isPeak = i == peakIndex;
+                    return Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            if (isPeak)
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                margin: const EdgeInsets.only(bottom: 4),
+                                decoration: BoxDecoration(
+                                  color: _primaryAccent,
+                                  borderRadius: BorderRadius.circular(4),
+                                  boxShadow: [BoxShadow(color: _primaryAccent.withOpacity(0.3), blurRadius: 6)],
+                                ),
+                                child: const Text('Peak', style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700)),
+                              ),
+                            Flexible(
+                              child: FractionallySizedBox(
+                                heightFactor: heights[i],
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: isPeak
+                                        ? _primaryAccent.withOpacity(isDark ? 0.4 : 0.3)
+                                        : _primaryAccent.withOpacity(isDark ? 0.15 : 0.1),
+                                    borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: days.map((d) => Expanded(
+                  child: Center(
+                    child: Text(
+                      d,
+                      style: TextStyle(fontSize: 9, fontWeight: FontWeight.w600, color: isDark ? Colors.white30 : const Color(0xFF4A4455), letterSpacing: 0.5),
+                    ),
+                  ),
+                )).toList(),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
-  // ── Safety Banner ──
-  Widget _buildSafetyBanner(BuildContext context, bool isDark) {
+  // ═══════════════════════════════════════════
+  //  AI TOOLS
+  // ═══════════════════════════════════════════
+  Widget _buildAIToolsSection(bool isDark) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'AI Tools',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF1D1A24), letterSpacing: -0.3),
+        ),
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            _aiTool('Voice', Icons.mic_rounded, const Color(0xFFF97316), isDark,
+                () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AIVoiceLoggingScreen()))),
+            const SizedBox(width: 10),
+            _aiTool('Skin Scan', Icons.camera_alt_rounded, const Color(0xFF3B82F6), isDark,
+                () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AICameraAnalysisScreen()))),
+            const SizedBox(width: 10),
+            _aiTool('Journal', Icons.menu_book_rounded, const Color(0xFF10B981), isDark,
+                () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AIJournalScreen()))),
+            const SizedBox(width: 10),
+            _aiTool('Predict', Icons.auto_awesome_rounded, const Color(0xFF8B5CF6), isDark,
+                () => Navigator.push(context, MaterialPageRoute(builder: (_) => PredictionsHubScreen()))),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _aiTool(String label, IconData icon, Color color, bool isDark, VoidCallback onTap) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: Column(
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                color: isDark ? color.withOpacity(0.15) : color.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: color.withOpacity(0.12)),
+              ),
+              child: Icon(icon, color: color, size: 24),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              label,
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? Colors.white60 : const Color(0xFF4A4455)),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ═══════════════════════════════════════════
+  //  SAFETY BANNER
+  // ═══════════════════════════════════════════
+  Widget _buildSafetyBanner(bool isDark) {
     return GestureDetector(
       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SafetyCenterScreen())),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF7F1D1D).withOpacity(0.2) : const Color(0xFFFEF2F2),
+          color: isDark ? const Color(0xFF7F1D1D).withOpacity(0.15) : const Color(0xFFFEF2F2),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFEF4444).withOpacity(isDark ? 0.2 : 0.15)),
+          border: Border.all(color: const Color(0xFFEF4444).withOpacity(0.12)),
         ),
         child: Row(
           children: [
-            Icon(Icons.health_and_safety_rounded, color: const Color(0xFFEF4444), size: 24),
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: const Color(0xFFEF4444).withOpacity(0.1),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(Icons.health_and_safety_rounded, color: Color(0xFFEF4444), size: 18),
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Safety Center', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: isDark ? Colors.white : const Color(0xFF1A1A2E))),
-                  Text('Emergency info & resources', style: TextStyle(fontSize: 11, color: isDark ? Colors.white38 : Colors.grey.shade500)),
+                  Text('Safety Center', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: isDark ? Colors.white : const Color(0xFF1D1A24))),
+                  Text('Emergency info & resources', style: TextStyle(fontSize: 11, color: isDark ? Colors.white38 : const Color(0xFF4A4455))),
                 ],
               ),
             ),
-            Icon(Icons.chevron_right_rounded, size: 20, color: isDark ? Colors.white24 : Colors.grey.shade400),
+            Icon(Icons.chevron_right_rounded, size: 18, color: isDark ? Colors.white24 : const Color(0xFFCCC3D8)),
           ],
         ),
       ),
