@@ -6,7 +6,9 @@ import 'gift_code_generator_screen.dart';
 import 'deployment_rollback_screen.dart';
 import 'ceo_metrics_screen.dart';
 import 'kill_switches_screen.dart';
+import 'approvals_screen.dart';
 import '../../core/role_manager.dart';
+import '../../core/permissions.dart';
 
 class FounderDashboardScreen extends StatefulWidget {
   const FounderDashboardScreen({super.key});
@@ -50,7 +52,7 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
 
   void _openGiftingPanel(Map<String, String>? user) {
     // RBAC Check
-    if (!RoleManager().canManageUsers) {
+    if (!RoleManager().hasPermission(Permissions.grantPremium) && !RoleManager().hasPermission(Permissions.grantBadge)) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Permission Denied: You do not have access to manage user gifts.')),
       );
@@ -79,24 +81,29 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
       tabs.add(const Tab(icon: Icon(Icons.show_chart), text: 'CEO Metrics'));
       tabViews.add(const CeoMetricsScreen());
       
+      tabs.add(const Tab(icon: Icon(Icons.verified_user), text: 'Approvals'));
+      tabViews.add(const ApprovalsScreen());
+
       tabs.add(const Tab(icon: Icon(Icons.warning_amber), text: 'Emergency'));
       tabViews.add(const KillSwitchesScreen());
     }
 
-    if (roleManager.canManageUsers) {
+    if (roleManager.hasPermission(Permissions.searchUsers)) {
       tabs.add(const Tab(icon: Icon(Icons.people), text: 'Users'));
       tabViews.add(_buildGiftsAndRewardsTab(theme));
-      
+    }
+
+    if (roleManager.hasPermission(Permissions.viewAuditLogs)) {
       tabs.add(const Tab(icon: Icon(Icons.history), text: 'Audit Log'));
       tabViews.add(const GiftHistoryScreen());
     }
 
-    if (roleManager.canReleaseThemes || roleManager.canManageFeatureFlags) {
+    if (roleManager.hasPermission(Permissions.manageFeatureFlags) || roleManager.hasPermission(Permissions.releaseThemes)) {
       tabs.add(const Tab(icon: Icon(Icons.qr_code), text: 'Codes / Config'));
       tabViews.add(const GiftCodeGeneratorScreen());
     }
 
-    if (roleManager.canManageDeployments) {
+    if (roleManager.hasPermission(Permissions.deployCode)) {
       tabs.add(const Tab(icon: Icon(Icons.cloud_upload), text: 'Deployments'));
       tabViews.add(const DeploymentRollbackScreen());
     }
