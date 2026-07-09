@@ -11,6 +11,7 @@ class DashboardScreen extends StatelessWidget {
     final theme = Theme.of(context);
     
     return Scaffold(
+      backgroundColor: Colors.transparent, // Let dynamic background show through
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20.0),

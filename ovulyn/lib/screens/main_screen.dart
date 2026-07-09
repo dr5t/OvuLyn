@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'dashboard_screen.dart';
 import 'calendar_screen.dart';
 import 'insights_screen.dart';
+import '../core/models/cycle_phase.dart';
+import '../widgets/dynamic_cycle_background.dart';
 import 'ai_assistant_screen.dart';
 import 'settings_screen.dart';
 
@@ -26,7 +28,13 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screens[_currentIndex],
+      backgroundColor: Colors.transparent, // Let dynamic background show through
+      body: DynamicCycleBackground(
+        // In a real app, this phase would come from a state manager/provider
+        // based on the user's logged cycle data.
+        currentPhase: CyclePhase.follicular, 
+        child: _screens[_currentIndex],
+      ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) {
