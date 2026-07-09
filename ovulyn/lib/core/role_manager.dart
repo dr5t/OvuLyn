@@ -54,4 +54,8 @@ class RoleManager {
   bool get canReleaseThemes {
     return currentUserRole == AdminRole.superAdmin || currentUserRole == AdminRole.productAdmin;
   }
+
+  bool get canManageDeployments {
+    return currentUserRole == AdminRole.superAdmin || currentUserRole == AdminRole.engineeringAdmin;
+  }
 }
