@@ -25,7 +25,7 @@ class NotificationEngine {
     );
 
     await flutterLocalNotificationsPlugin.initialize(
-      initializationSettings: initializationSettings,
+      settings: initializationSettings,
       onDidReceiveNotificationResponse: _onDidReceiveNotificationResponse,
     );
     log('Notification Engine Initialized');
