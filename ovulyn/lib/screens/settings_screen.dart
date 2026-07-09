@@ -6,6 +6,7 @@ import 'couple_mode_dashboard_screen.dart';
 import 'widget_preview_screen.dart';
 import 'package:live_activities/live_activities.dart';
 import 'settings/notification_settings_screen.dart';
+import '../core/notification_engine.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
