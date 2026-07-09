@@ -18,6 +18,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
+  bool _agreedToTerms = false;
+  bool _agreedToPrivacy = false;
+  bool _agreedToHealth = false;
+  bool _agreedToAI = false;
+
+  bool get _allConsentsGiven => _agreedToTerms && _agreedToPrivacy && _agreedToHealth && _agreedToAI;
+
   Future<void> _continueWithEmail() async {
     final email = _emailController.text.trim();
     if (email.isEmpty || !email.contains('@')) {
@@ -156,15 +163,22 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 keyboardType: TextInputType.emailAddress,
               ),
+              const SizedBox(height: 16),
+              _buildConsentCheckbox(theme, 'I agree to the Terms & Conditions', _agreedToTerms, (val) => setState(() => _agreedToTerms = val!)),
+              _buildConsentCheckbox(theme, 'I agree to the Privacy Policy', _agreedToPrivacy, (val) => setState(() => _agreedToPrivacy = val!)),
+              _buildConsentCheckbox(theme, 'I have read the Health Disclaimer', _agreedToHealth, (val) => setState(() => _agreedToHealth = val!)),
+              _buildConsentCheckbox(theme, 'I have read the AI Disclaimer', _agreedToAI, (val) => setState(() => _agreedToAI = val!)),
               const SizedBox(height: 24),
               
               SizedBox(
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: _isLoading ? null : _continueWithEmail,
+                  onPressed: (_isLoading || !_allConsentsGiven) ? null : _continueWithEmail,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: theme.primary,
                     foregroundColor: Colors.white,
+                    disabledBackgroundColor: theme.surface,
+                    disabledForegroundColor: theme.textSecondary.withOpacity(0.5),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
                   child: _isLoading
