@@ -33,4 +33,48 @@ class AIService {
       return "Oops, I encountered an error: $e";
     }
   }
+
+  // --- Voice Logging Parsing ---
+  Future<List<String>> parseVoiceSymptoms(String transcript) async {
+    if (_model == null) {
+      // Mock parsing for demonstration if API key is missing
+      if (transcript.toLowerCase().contains("cramp")) return ["Cramps", "Fatigue"];
+      return ["Bloating"];
+    }
+
+    try {
+      final prompt = 'Extract a comma-separated list of menstrual or mood symptoms from this text: "$transcript". Only return the symptoms, e.g. "Cramps, Headache, Fatigue".';
+      final response = await _model!.generateContent([Content.text(prompt)]);
+      final text = response.text ?? "";
+      return text.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+    } catch (e) {
+      return [];
+    }
+  }
+
+  // --- Symptom Camera (Vision) ---
+  Future<String> analyzeSkinImage(List<int> imageBytes) async {
+    if (_model == null) {
+      // Mock analysis for demonstration
+      await Future.delayed(const Duration(seconds: 2));
+      return "I've analyzed your photo. I detect a slight hormonal breakout along the jawline (Severity: 4/10). I'll log 'Acne' for you today. Remember to stay hydrated!";
+    }
+
+    try {
+      final visionModel = GenerativeModel(
+        model: 'gemini-1.5-pro',
+        apiKey: _apiKey,
+      );
+      final prompt = 'You are a menstrual health AI. Analyze this image of a user\'s skin. Identify if there are signs of acne or hormonal breakouts. Give a short, empathetic 2-sentence summary and a severity score out of 10.';
+      final response = await visionModel.generateContent([
+        Content.multi([
+          TextPart(prompt),
+          DataPart('image/jpeg', imageBytes),
+        ])
+      ]);
+      return response.text ?? "Unable to analyze the image.";
+    } catch (e) {
+      return "Error analyzing image: $e";
+    }
+  }
 }

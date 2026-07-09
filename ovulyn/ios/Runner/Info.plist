@@ -68,5 +68,13 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>OvuLyn requires camera access to analyze skin and acne changes using AI.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>OvuLyn requires photo library access to upload skin photos for AI analysis.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>OvuLyn requires microphone access for Voice Symptom Logging.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>OvuLyn uses Speech Recognition to convert your voice into logged symptoms.</string>
 </dict>
 </plist>

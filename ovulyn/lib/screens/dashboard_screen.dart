@@ -7,6 +7,8 @@ import '../core/models/companion_models.dart';
 import '../widgets/mood_atmosphere.dart';
 import '../core/models/mood_type.dart';
 import 'package:home_widget/home_widget.dart';
+import 'ai_camera_analysis_screen.dart';
+import 'ai_voice_logging_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -130,6 +132,41 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   _buildQuickAction(context, 'Meds', Icons.medication, () {}),
                 ],
               ),
+              const SizedBox(height: 32),
+              
+              // Advanced AI Logging
+              Text('Advanced AI Logging', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildAILoggingCard(
+                      context,
+                      'Voice Log',
+                      'Speak symptoms',
+                      Icons.mic,
+                      Colors.orangeAccent,
+                      () {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const AIVoiceLoggingScreen()));
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: _buildAILoggingCard(
+                      context,
+                      'Skin Camera',
+                      'Track acne changes',
+                      Icons.camera_alt,
+                      Colors.blueAccent,
+                      () {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const AICameraAnalysisScreen()));
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 32),
               
             ],
           ),
@@ -235,6 +272,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(height: 8),
           Text(title, style: const TextStyle(fontSize: 12)),
         ],
+      ),
+    );
+  Widget _buildAILoggingCard(BuildContext context, String title, String subtitle, IconData icon, Color color, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color.withOpacity(0.3)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: color, size: 28),
+            const SizedBox(height: 12),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            Text(subtitle, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+          ],
+        ),
       ),
     );
   }
