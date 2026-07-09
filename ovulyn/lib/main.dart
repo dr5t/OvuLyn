@@ -13,10 +13,13 @@ import 'l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'core/theme_provider.dart';
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   ErrorBoundary.initialize(); // Initialize Global Error Boundary First
   
+  await dotenv.load(fileName: ".env");
   await SupabaseManager.initialize();
   await NotificationEngine().initialize();
   await BackgroundTaskManager.initialize();

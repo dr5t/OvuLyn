@@ -1,24 +1,24 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class SupabaseManager {
-  // TODO: Replace these with your actual Supabase Project URL and Anon Key
-  static const String _supabaseUrl = 'YOUR_SUPABASE_URL_HERE';
-  static const String _supabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY_HERE';
-
   static Future<void> initialize() async {
-    // Only initialize if keys are provided to avoid crashing the UI prototype
-    if (_supabaseUrl != 'YOUR_SUPABASE_URL_HERE') {
+    final supabaseUrl = dotenv.env['SUPABASE_URL'] ?? '';
+    final supabaseAnonKey = dotenv.env['SUPABASE_ANON_KEY'] ?? '';
+
+    if (supabaseUrl.isNotEmpty && supabaseUrl != 'your_supabase_project_url_here') {
       await Supabase.initialize(
-        url: _supabaseUrl,
-        anonKey: _supabaseAnonKey,
+        url: supabaseUrl,
+        anonKey: supabaseAnonKey,
       );
     }
   }
 
   static SupabaseClient get client {
-    if (_supabaseUrl == 'YOUR_SUPABASE_URL_HERE') {
-      throw Exception('Supabase is not configured. Please add your URL and Anon Key in lib/core/supabase_client.dart');
+    try {
+      return Supabase.instance.client;
+    } catch (e) {
+      throw Exception('Supabase is not configured. Please add your URL and Anon Key to the .env file.');
     }
-    return Supabase.instance.client;
   }
 }
