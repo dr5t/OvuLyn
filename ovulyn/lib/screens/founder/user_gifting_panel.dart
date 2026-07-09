@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../theme/ovulyn_theme.dart';
+import '../../core/role_manager.dart';
+import '../../core/permissions.dart';
+import '../../core/approval_service.dart';
 
 class UserGiftingPanel extends StatelessWidget {
   final Map<String, String>? userData;
@@ -7,7 +10,34 @@ class UserGiftingPanel extends StatelessWidget {
   const UserGiftingPanel({super.key, this.userData});
 
   void _handleGiftSelection(BuildContext context, String giftName) {
-    if (userData == null) {
+    final roleManager = RoleManager();
+    final roleName = roleManager.currentUserRole.toString().split('.').last;
+    final isBulkMode = userData == null;
+    final targetUser = isBulkMode ? 'All Users' : userData!['username'];
+
+    // Define sensitive actions that require Two-Person Approval
+    final bool isSensitive = giftName.contains('Lifetime') || isBulkMode || giftName.contains('Legendary');
+
+    if (isSensitive && roleManager.currentUserRole != AdminRole.superAdmin) {
+      // Trigger Two-Person Approval
+      ApprovalService().submitRequest(
+        actionName: 'Grant $giftName',
+        requestedByRole: roleName,
+        target: targetUser!,
+      );
+      
+      Navigator.pop(context); // close bottom sheet
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Action requires Super Admin approval. Request submitted!'),
+          backgroundColor: Colors.amber.shade800,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+
+    if (isBulkMode) {
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
@@ -56,6 +86,7 @@ class UserGiftingPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).extension<OvulynTheme>()!;
     final isBulkMode = userData == null;
+    final roleManager = RoleManager();
 
     return Container(
       height: MediaQuery.of(context).size.height * 0.85,
