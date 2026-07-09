@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import '../widgets/cycle_planet.dart';
 import 'logging_screen.dart';
 import 'story_viewer_screen.dart';
+import '../widgets/virtual_companion.dart';
+import '../core/models/companion_models.dart';
+import '../widgets/mood_atmosphere.dart';
+import '../core/models/mood_type.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -29,9 +33,19 @@ class DashboardScreen extends StatelessWidget {
                       Text('Thursday, Oct 24', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
                     ],
                   ),
-                  const CircleAvatar(
-                    backgroundColor: Color(0xFF7C3AED),
-                    child: Icon(Icons.person, color: Colors.white),
+                  Row(
+                    children: [
+                      const VirtualCompanion(
+                        type: CompanionType.flicker, // Example: energetic firefly
+                        state: CompanionState.happy,
+                        size: 40.0,
+                      ),
+                      const SizedBox(width: 12),
+                      const CircleAvatar(
+                        backgroundColor: Color(0xFF7C3AED),
+                        child: Icon(Icons.person, color: Colors.white),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -68,7 +82,7 @@ class DashboardScreen extends StatelessWidget {
                 children: [
                   _buildStatusCard(context, 'Fertility', '85%', Icons.favorite, theme.colorScheme.primary),
                   _buildStatusCard(context, 'Phase', 'Luteal', Icons.water_drop, theme.colorScheme.secondary),
-                  _buildStatusCard(context, 'Mood', 'Energetic', Icons.mood, theme.colorScheme.tertiary),
+                  _buildAtmosphereCard(context, 'Mood', MoodType.energetic),
                 ],
               ),
               const SizedBox(height: 32),
@@ -142,6 +156,34 @@ class DashboardScreen extends StatelessWidget {
             const SizedBox(height: 8),
             Text(title, style: const TextStyle(fontSize: 12, color: Colors.grey)),
             Text(value, style: const TextStyle(fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAtmosphereCard(BuildContext context, String title, MoodType mood) {
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4.0),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 4)),
+          ],
+        ),
+        child: Column(
+          children: [
+            MoodAtmosphere(
+              mood: mood,
+              width: 32,
+              height: 32,
+            ),
+            const SizedBox(height: 4),
+            Text(title, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+            Text(mood.name, style: const TextStyle(fontWeight: FontWeight.bold)),
           ],
         ),
       ),

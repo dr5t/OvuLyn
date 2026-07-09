@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'pregnancy_dashboard_screen.dart';
+import 'achievements_screen.dart';
+import 'ai_cycle_replay_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -86,6 +88,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // Account Section
           Text('Account', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
           const SizedBox(height: 16),
+          ListTile(
+            leading: const Icon(Icons.auto_awesome, color: Colors.purpleAccent),
+            title: const Text('Preview AI Cycle Replay', style: TextStyle(fontWeight: FontWeight.bold)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AiCycleReplayScreen(month: 'OCTOBER')),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.emoji_events, color: Colors.orange),
+            title: const Text('Achievements & Streaks', style: TextStyle(fontWeight: FontWeight.bold)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AchievementsScreen()),
+              );
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.person),
             title: const Text('Profile Details'),
