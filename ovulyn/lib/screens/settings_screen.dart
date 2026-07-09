@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'pregnancy_dashboard_screen.dart';
 import 'achievements_screen.dart';
 import 'ai_cycle_replay_screen.dart';
+import 'couple_mode_dashboard_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -88,6 +89,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // Account Section
           Text('Account', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
           const SizedBox(height: 16),
+          ListTile(
+            leading: const Icon(Icons.favorite, color: Colors.pinkAccent),
+            title: const Text('Couple Mode (TTC)', style: TextStyle(fontWeight: FontWeight.bold)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const CoupleModeDashboardScreen()),
+              );
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.auto_awesome, color: Colors.purpleAccent),
             title: const Text('Preview AI Cycle Replay', style: TextStyle(fontWeight: FontWeight.bold)),
