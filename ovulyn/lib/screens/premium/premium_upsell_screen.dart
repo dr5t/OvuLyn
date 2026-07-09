@@ -185,7 +185,7 @@ class _PremiumUpsellScreenState extends State<PremiumUpsellScreen> {
                       'Your Personal Reproductive Health Coach',
                       style: TextStyle(
                         fontSize: 14,
-                        color: Colors.white90,
+                        color: Colors.white70,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
