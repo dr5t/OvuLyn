@@ -118,6 +118,7 @@ class ThemeStudioScreen extends StatelessWidget {
                   _buildImageAppIconPreview(context, 'Frost', 'assets/images/winter-frost.png', false),
                   _buildImageAppIconPreview(context, 'Aurora', 'assets/images/midnight-aurora.png', false),
                   _buildImageAppIconPreview(context, 'Rose', 'assets/images/rose-garden.png', false),
+                  _buildImageAppIconPreview(context, 'Sun', 'assets/images/sun.png', false),
                 ],
               ),
             ),
