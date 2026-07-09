@@ -41,6 +41,7 @@ dependencies:
   firebase_messaging: ^16.4.1
   google_generative_ai: ^0.4.7
   home_widget: ^0.9.3
+  live_activities: ^2.4.9
 
 dev_dependencies:
   flutter_test:

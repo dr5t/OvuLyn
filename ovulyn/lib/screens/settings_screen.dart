@@ -4,6 +4,7 @@ import 'achievements_screen.dart';
 import 'ai_cycle_replay_screen.dart';
 import 'couple_mode_dashboard_screen.dart';
 import 'widget_preview_screen.dart';
+import 'package:live_activities/live_activities.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -13,8 +14,25 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  final _liveActivitiesPlugin = LiveActivities();
   bool _isPregnancyModeEnabled = false;
   bool _notificationsEnabled = true;
+
+  Future<void> _startLiveActivity() async {
+    try {
+      await _liveActivitiesPlugin.init(appGroupId: 'group.com.example.ovulyn');
+      await _liveActivitiesPlugin.createActivity(
+        {'eventName': 'Medication Reminder', 'status': 'Take your prenatal vitamins', 'emoji': '💊'},
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Live Activity Started! Check Dynamic Island.')),
+        );
+      }
+    } catch (e) {
+      debugPrint('Error starting live activity: $e');
+    }
+  }
 
   void _togglePregnancyMode(bool value) {
     setState(() {
@@ -110,6 +128,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 context,
                 MaterialPageRoute(builder: (_) => const CoupleModeDashboardScreen()),
               );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.notification_important, color: Colors.orangeAccent),
+            title: const Text('Test Live Activity (Dynamic Island)', style: TextStyle(fontWeight: FontWeight.bold)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              _startLiveActivity();
             },
           ),
           ListTile(

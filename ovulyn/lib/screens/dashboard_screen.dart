@@ -6,9 +6,38 @@ import '../widgets/virtual_companion.dart';
 import '../core/models/companion_models.dart';
 import '../widgets/mood_atmosphere.dart';
 import '../core/models/mood_type.dart';
+import 'package:home_widget/home_widget.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  // Mock cycle data
+  final int currentCycleDay = 14;
+  final int cycleLength = 28;
+
+  @override
+  void initState() {
+    super.initState();
+    _updateNativeWidgets();
+  }
+
+  Future<void> _updateNativeWidgets() async {
+    try {
+      await HomeWidget.saveWidgetData<String>('cycle_day', currentCycleDay.toString());
+      await HomeWidget.saveWidgetData<String>('widget_message', 'Period in ${cycleLength - currentCycleDay} Days');
+      await HomeWidget.updateWidget(
+        androidName: 'OvulynWidgetProvider',
+        iOSName: 'OvulynWidget',
+      );
+    } catch (e) {
+      debugPrint('Error updating home widget: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
