@@ -178,7 +178,7 @@ class PremiumUpsellScreen extends StatelessWidget {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      minimumSize: const Size.infinity,
+                      minimumSize: const Size.fromHeight(56),
                       backgroundColor: theme.colorScheme.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 18),
