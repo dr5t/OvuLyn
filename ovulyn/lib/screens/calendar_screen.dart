@@ -24,13 +24,35 @@ class _CalendarScreenState extends State<CalendarScreen> {
           IconButton(icon: const Icon(Icons.tune), onPressed: () {}),
         ],
       ),
-      body: Column(
+      body: Stack(
         children: [
+          // Subtle parallax background based on focused month
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 1000),
+            curve: Curves.easeOutQuart,
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment(
+                  (_focusedDay.month % 2 == 0) ? 0.8 : -0.8, // Shift left/right on month change
+                  -0.5,
+                ),
+                radius: 1.5,
+                colors: [
+                  theme.colorScheme.primary.withOpacity(0.08),
+                  theme.scaffoldBackgroundColor,
+                ],
+              ),
+            ),
+          ),
+          Column(
+            children: [
           TableCalendar(
             firstDay: DateTime.utc(2020, 10, 16),
             lastDay: DateTime.utc(2030, 3, 14),
             focusedDay: _focusedDay,
             calendarFormat: _calendarFormat,
+            pageAnimationCurve: Curves.easeOutQuart,
+            pageAnimationDuration: const Duration(milliseconds: 500),
             selectedDayPredicate: (day) {
               return isSameDay(_selectedDay, day);
             },
@@ -50,7 +72,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
               }
             },
             onPageChanged: (focusedDay) {
-              _focusedDay = focusedDay;
+              setState(() {
+                _focusedDay = focusedDay;
+              });
             },
             calendarStyle: CalendarStyle(
               todayDecoration: BoxDecoration(
@@ -93,6 +117,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   ),
                 ),
           )
+        ],
+      ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
