@@ -51,7 +51,7 @@ class WelcomeScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const SignUpScreen()),
+                    MaterialPageRoute(builder: (context) => const AgeVerificationScreen()),
                   );
                 },
                 style: ElevatedButton.styleFrom(
