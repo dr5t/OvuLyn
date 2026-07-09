@@ -8,6 +8,8 @@ import 'core/background_task_manager.dart';
 import 'core/ai_service.dart';
 
 import 'core/error_boundary.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'core/theme_provider.dart';
 
@@ -38,6 +40,30 @@ class OvuLynApp extends StatelessWidget {
         return MaterialApp(
           title: 'OvuLyn',
           debugShowCheckedModeBanner: false,
+          
+          // Localization setup
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const [
+            Locale('en', ''), // English
+          ],
+
+          // Accessibility (a11y) Text Scaler Guard
+          // Prevents the UI from breaking if a user has 300% font size set, capping it to a safe 1.5x max.
+          builder: (context, widget) {
+            final mediaQueryData = MediaQuery.of(context);
+            // Cap text scale factor to 1.5 to preserve layout while supporting a11y
+            final constrainedTextScale = mediaQueryData.textScaler.clamp(minScaleFactor: 1.0, maxScaleFactor: 1.5);
+            return MediaQuery(
+              data: mediaQueryData.copyWith(textScaler: constrainedTextScale),
+              child: widget!,
+            );
+          },
+
           theme: AppTheme.getTheme(
             phase: themeProvider.currentPhase, 
             mode: themeProvider.themeMode, 
