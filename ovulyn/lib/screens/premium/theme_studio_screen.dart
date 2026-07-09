@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../core/theme_provider.dart';
 import '../../theme/app_theme.dart';
 import 'theme_preview_screen.dart';
+import 'premium_upsell_screen.dart';
 
 class ThemeStudioScreen extends StatelessWidget {
   const ThemeStudioScreen({super.key});
@@ -15,7 +16,7 @@ class ThemeStudioScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('OvuPro+ Theme Studio', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Appearance', style: TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: Colors.transparent,
       ),
       body: SingleChildScrollView(
@@ -23,29 +24,61 @@ class ThemeStudioScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Standard Adaptive Theme Option
-            _buildAdaptiveOption(context, themeProvider),
-            const SizedBox(height: 32),
+            // Theme Mode
+            Text('Theme Mode', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 16),
+            Container(
+              decoration: BoxDecoration(
+                color: theme.cardColor,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: theme.dividerColor),
+              ),
+              child: Column(
+                children: [
+                  _buildThemeModeRadio(context, 'System', ThemeMode.system, Icons.brightness_auto),
+                  const Divider(height: 1),
+                  _buildThemeModeRadio(context, 'Light', ThemeMode.light, Icons.light_mode),
+                  const Divider(height: 1),
+                  _buildThemeModeRadio(context, 'Dark', ThemeMode.dark, Icons.dark_mode),
+                  const Divider(height: 1),
+                  _buildThemeModeRadio(context, 'Midnight (AMOLED)', ThemeMode.dark, Icons.nightlight_round, isMidnight: true),
+                ],
+              ),
+            ),
+            
+            const SizedBox(height: 48),
             
             // Premium Header
             Row(
               children: [
                 const Icon(Icons.workspace_premium, color: Colors.amber),
                 const SizedBox(width: 8),
-                Text('Premium Collections', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                Text('Premium Theme Studio 🔒', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: Colors.amber.shade700)),
               ],
             ),
+            const SizedBox(height: 8),
+            Text('Exclusive to OvuPro+ members.', style: TextStyle(color: Colors.grey.shade600)),
             const SizedBox(height: 24),
             
+            // Dynamic Premium Themes (Mood, Season, Cycle+)
+            Text('Dynamic Sync', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 16),
+            _buildSyncOption(context, 'Cycle Sync+', 'Advanced phase themes (Gradients & Sparkles)', Icons.all_inclusive, Colors.purple),
+            const SizedBox(height: 12),
+            _buildSyncOption(context, 'Mood Sync', 'Changes based on daily mood logs', Icons.mood, Colors.pink),
+            const SizedBox(height: 12),
+            _buildSyncOption(context, 'Season Sync', 'Changes automatically every season', Icons.cloud, Colors.blue),
+            
+            const SizedBox(height: 32),
+            
             _buildCollectionSection(context, '🌸 Flower Collection', [
-              _ThemeOption('Lavender Dreams', PremiumTheme.lavenderDreams),
               _ThemeOption('Sakura Bloom', PremiumTheme.sakuraBloom),
+              _ThemeOption('Lavender Dreams', PremiumTheme.lavenderDreams),
               _ThemeOption('Rose Garden', PremiumTheme.roseGarden),
               _ThemeOption('Sunflower Glow', PremiumTheme.sunflowerGlow),
-              _ThemeOption('Lotus Serenity', PremiumTheme.lotusSerenity),
             ]),
             
-            _buildCollectionSection(context, '🌦️ Seasons Collection', [
+            _buildCollectionSection(context, '🌦️ Season Collection', [
               _ThemeOption('Spring Blossom', PremiumTheme.springBlossom),
               _ThemeOption('Summer Breeze', PremiumTheme.summerBreeze),
               _ThemeOption('Autumn Leaves', PremiumTheme.autumnLeaves),
@@ -57,62 +90,112 @@ class ThemeStudioScreen extends StatelessWidget {
               _ThemeOption('Cosmic Galaxy', PremiumTheme.cosmicGalaxy),
               _ThemeOption('Sunset Horizon', PremiumTheme.sunsetHorizon),
               _ThemeOption('Ocean Mist', PremiumTheme.oceanMist),
-              _ThemeOption('Midnight Aurora', PremiumTheme.midnightAurora),
             ]),
             
             _buildCollectionSection(context, '🧠 Mood Collection', [
-              _ThemeOption('Calm', PremiumTheme.calm),
               _ThemeOption('Happy', PremiumTheme.happy),
+              _ThemeOption('Calm', PremiumTheme.calm),
               _ThemeOption('Romantic', PremiumTheme.romantic),
               _ThemeOption('Focus', PremiumTheme.focus),
-              _ThemeOption('Relax', PremiumTheme.relax),
             ]),
+            
+            const SizedBox(height: 16),
+            
+            // App Icons Section
+            Text('App Icons', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 100,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  _buildAppIconPreview(context, 'Classic', Colors.indigo, Icons.water_drop, true),
+                  _buildAppIconPreview(context, 'Lavender', Colors.purple.shade200, Icons.spa, false),
+                  _buildAppIconPreview(context, 'Rose', Colors.pink, Icons.local_florist, false),
+                  _buildAppIconPreview(context, 'Gold', Colors.amber, Icons.star, false),
+                ],
+              ),
+            ),
+            
+            const SizedBox(height: 48),
+            
+            // Upgrade CTA
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const PremiumUpsellScreen()));
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.amber.shade700,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                elevation: 4,
+              ),
+              child: const Text('Upgrade to OvuPro+', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            ),
+            
+            const SizedBox(height: 32),
           ],
         ),
       ),
     );
   }
-
-  Widget _buildAdaptiveOption(BuildContext context, ThemeProvider provider) {
+  
+  Widget _buildThemeModeRadio(BuildContext context, String title, ThemeMode mode, IconData icon, {bool isMidnight = false}) {
     final theme = Theme.of(context);
-    final isActive = provider.themeMode == AppThemeMode.adaptive;
+    // Simple mock logic for Theme Mode selection visually
+    final bool isSelected = title == 'System'; // Stubbing to system for now
     
-    return GestureDetector(
+    return ListTile(
+      leading: Icon(icon, color: isSelected ? theme.colorScheme.primary : Colors.grey),
+      title: Text(title, style: TextStyle(fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
+      trailing: isSelected 
+          ? Icon(Icons.check_circle, color: theme.colorScheme.primary) 
+          : const Icon(Icons.circle_outlined, color: Colors.grey),
       onTap: () {
-        provider.setThemeMode(AppThemeMode.adaptive);
+        // Mock state change
       },
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: isActive ? theme.colorScheme.primary.withOpacity(0.1) : theme.cardColor,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: isActive ? theme.colorScheme.primary : theme.dividerColor, width: isActive ? 2 : 1),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: isActive ? theme.colorScheme.primary : Colors.grey.shade200,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.sync, color: isActive ? Colors.white : Colors.grey.shade600),
+    );
+  }
+  
+  Widget _buildSyncOption(BuildContext context, String title, String subtitle, IconData icon, Color color) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.cardColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: theme.dividerColor),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: color.withOpacity(0.1),
+              shape: BoxShape.circle,
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Adaptive Cycle Theme', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                  const SizedBox(height: 4),
-                  Text('Changes automatically based on your cycle phase.', style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
-                ],
-              ),
+            child: Icon(icon, color: color),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                const SizedBox(height: 4),
+                Text(subtitle, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+              ],
             ),
-            if (isActive)
-              Icon(Icons.check_circle, color: theme.colorScheme.primary),
-          ],
-        ),
+          ),
+          Switch(
+            value: false,
+            onChanged: (val) {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const PremiumUpsellScreen()));
+            },
+            activeColor: theme.colorScheme.primary,
+          ),
+        ],
       ),
     );
   }
@@ -129,9 +212,9 @@ class ThemeStudioScreen extends StatelessWidget {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            childAspectRatio: 0.75,
-            crossAxisSpacing: 16,
+            crossAxisCount: 4,
+            childAspectRatio: 0.65,
+            crossAxisSpacing: 12,
             mainAxisSpacing: 16,
           ),
           itemCount: options.length,
@@ -168,8 +251,8 @@ class ThemeStudioScreen extends StatelessWidget {
               child: Column(
                 children: [
                   Container(
-                    width: 64,
-                    height: 64,
+                    width: 56,
+                    height: 56,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: LinearGradient(
@@ -196,7 +279,7 @@ class ThemeStudioScreen extends StatelessWidget {
                     option.name, 
                     style: TextStyle(
                       fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-                      fontSize: 12,
+                      fontSize: 11,
                     ),
                     textAlign: TextAlign.center,
                     maxLines: 2,
@@ -208,6 +291,37 @@ class ThemeStudioScreen extends StatelessWidget {
         ),
         const SizedBox(height: 32),
       ],
+    );
+  }
+  
+  Widget _buildAppIconPreview(BuildContext context, String name, Color color, IconData icon, bool isSelected) {
+    final theme = Theme.of(context);
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(context, MaterialPageRoute(builder: (_) => const PremiumUpsellScreen()));
+      },
+      child: Container(
+        margin: const EdgeInsets.only(right: 16),
+        child: Column(
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(16),
+                border: isSelected ? Border.all(color: theme.colorScheme.primary, width: 3) : null,
+                boxShadow: [
+                  BoxShadow(color: color.withOpacity(0.3), blurRadius: 8, offset: const Offset(0, 4)),
+                ],
+              ),
+              child: Icon(icon, color: Colors.white, size: 32),
+            ),
+            const SizedBox(height: 8),
+            Text(name, style: TextStyle(fontWeight: isSelected ? FontWeight.bold : FontWeight.normal, fontSize: 12)),
+          ],
+        ),
+      ),
     );
   }
 }
