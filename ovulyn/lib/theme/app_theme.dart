@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../core/theme_provider.dart';
 
 class AppTheme {
-  // Color Palette
-  static const Color primary = Color(0xFF7C3AED); // Soft Purple
-  static const Color secondary = Color(0xFFEC4899); // Rose Pink
-  static const Color accent = Color(0xFFA855F7); // Lavender
-  
   static const Color success = Color(0xFF10B981);
   static const Color warning = Color(0xFFF59E0B);
   static const Color danger = Color(0xFFEF4444);
@@ -14,71 +10,70 @@ class AppTheme {
   static const Color backgroundLight = Color(0xFFFAFAFC);
   static const Color backgroundDark = Color(0xFF111827);
 
-  static ThemeData get lightTheme {
+  static Color _getPrimaryColor(CyclePhase phase) {
+    switch (phase) {
+      case CyclePhase.menstrual: return const Color(0xFFE11D48); // Rose/Crimson
+      case CyclePhase.follicular: return const Color(0xFF0D9488); // Teal
+      case CyclePhase.ovulatory: return const Color(0xFFEA580C); // Orange
+      case CyclePhase.luteal: return const Color(0xFF7C3AED); // Purple
+    }
+  }
+
+  static Color _getSecondaryColor(CyclePhase phase) {
+    switch (phase) {
+      case CyclePhase.menstrual: return const Color(0xFFBE123C);
+      case CyclePhase.follicular: return const Color(0xFF0F766E);
+      case CyclePhase.ovulatory: return const Color(0xFFC2410C);
+      case CyclePhase.luteal: return const Color(0xFF6D28D9);
+    }
+  }
+
+  static ThemeData getThemeForPhase(CyclePhase phase, Brightness brightness) {
+    final bool isDark = brightness == Brightness.dark;
+    final primary = _getPrimaryColor(phase);
+    final secondary = _getSecondaryColor(phase);
+    final bg = isDark ? backgroundDark : backgroundLight;
+    final textTheme = isDark ? ThemeData.dark().textTheme : ThemeData.light().textTheme;
+
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.light,
-      colorScheme: const ColorScheme.light(
+      brightness: brightness,
+      colorScheme: ColorScheme(
+        brightness: brightness,
         primary: primary,
+        onPrimary: Colors.white,
         secondary: secondary,
-        tertiary: accent,
-        surface: backgroundLight,
+        onSecondary: Colors.white,
         error: danger,
+        onError: Colors.white,
+        surface: bg,
+        onSurface: isDark ? Colors.white : Colors.black87,
       ),
-      scaffoldBackgroundColor: backgroundLight,
-      textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme),
+      scaffoldBackgroundColor: bg,
+      textTheme: GoogleFonts.interTextTheme(textTheme),
       appBarTheme: AppBarTheme(
-        backgroundColor: backgroundLight,
+        backgroundColor: bg,
         elevation: 0,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.black87),
+        iconTheme: IconThemeData(color: isDark ? Colors.white : Colors.black87),
         titleTextStyle: GoogleFonts.inter(
-          color: Colors.black87,
+          color: isDark ? Colors.white : Colors.black87,
           fontSize: 20,
           fontWeight: FontWeight.w600,
         ),
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: Colors.white,
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
         selectedItemColor: primary,
-        unselectedItemColor: Colors.black38,
+        unselectedItemColor: isDark ? Colors.white38 : Colors.black38,
         showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
       ),
+      cardColor: isDark ? const Color(0xFF1F2937) : Colors.white,
     );
   }
 
-  static ThemeData get darkTheme {
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      colorScheme: const ColorScheme.dark(
-        primary: primary,
-        secondary: secondary,
-        tertiary: accent,
-        surface: backgroundDark,
-        error: danger,
-      ),
-      scaffoldBackgroundColor: backgroundDark,
-      textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
-      appBarTheme: AppBarTheme(
-        backgroundColor: backgroundDark,
-        elevation: 0,
-        centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
-        titleTextStyle: GoogleFonts.inter(
-          color: Colors.white,
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: Color(0xFF1E293B),
-        selectedItemColor: primary,
-        unselectedItemColor: Colors.white38,
-        showUnselectedLabels: true,
-        type: BottomNavigationBarType.fixed,
-      ),
-    );
-  }
+  // Fallbacks for main if context is missing
+  static ThemeData get lightTheme => getThemeForPhase(CyclePhase.follicular, Brightness.light);
+  static ThemeData get darkTheme => getThemeForPhase(CyclePhase.follicular, Brightness.dark);
 }

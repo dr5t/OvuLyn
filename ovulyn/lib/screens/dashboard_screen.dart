@@ -10,6 +10,7 @@ import 'package:home_widget/home_widget.dart';
 import 'ai_camera_analysis_screen.dart';
 import 'ai_voice_logging_screen.dart';
 import 'ai_journal_screen.dart';
+import 'journey_timeline_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -63,6 +64,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       Text('Good Morning, Sarah', style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey)),
                       Text('Thursday, Oct 24', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (_) => const JourneyTimelineScreen()));
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primary.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.auto_awesome, size: 14, color: theme.colorScheme.primary),
+                              const SizedBox(width: 4),
+                              Text("View My Journey", style: TextStyle(color: theme.colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                   Row(

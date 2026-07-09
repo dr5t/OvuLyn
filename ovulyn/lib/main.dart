@@ -6,12 +6,20 @@ import 'core/supabase_client.dart';
 import 'core/notification_service.dart';
 import 'core/ai_service.dart';
 
+import 'package:provider/provider.dart';
+import 'core/theme_provider.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SupabaseManager.initialize();
   await NotificationService().initialize();
   AIService().initialize();
-  runApp(const OvuLynApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => ThemeProvider(),
+      child: const OvuLynApp(),
+    ),
+  );
 }
 
 class OvuLynApp extends StatelessWidget {
@@ -19,13 +27,17 @@ class OvuLynApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'OvuLyn',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
-      home: const SplashScreen(),
+    return Consumer<ThemeProvider>(
+      builder: (context, themeProvider, child) {
+        return MaterialApp(
+          title: 'OvuLyn',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.getThemeForPhase(themeProvider.currentPhase, Brightness.light),
+          darkTheme: AppTheme.getThemeForPhase(themeProvider.currentPhase, Brightness.dark),
+          themeMode: ThemeMode.system,
+          home: const SplashScreen(),
+        );
+      },
     );
   }
 }
