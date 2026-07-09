@@ -89,30 +89,12 @@ class PremiumUpsellScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
                   
-                  _buildFeatureRow(
-                    context, 
-                    Icons.psychology, 
-                    'AI Health Journal', 
-                    'Advanced mood and symptom analysis powered by AI.'
-                  ),
-                  _buildFeatureRow(
-                    context, 
-                    Icons.document_scanner, 
-                    'Symptom Camera', 
-                    'Track skin and physical changes with AI computer vision.'
-                  ),
-                  _buildFeatureRow(
-                    context, 
-                    Icons.auto_awesome, 
-                    'Ovulyn Journey', 
-                    'Beautifully animated timeline of your health milestones.'
-                  ),
-                  _buildFeatureRow(
-                    context, 
-                    Icons.supervisor_account, 
-                    'Partner Mode', 
-                    'Share real-time cycle insights with your partner.'
-                  ),
+                  _buildFeatureRow(context, Icons.health_and_safety, 'OvuAura™', 'Daily wellness score tracking energy, hormonal balance, recovery, and mood.'),
+                  _buildFeatureRow(context, Icons.document_scanner, 'OvuLens™', 'Photo-based tracking. Upload acne and skin photos to track cycle-related changes.'),
+                  _buildFeatureRow(context, Icons.mic, 'OvuVoice™', 'Voice logging. Speak your symptoms and let AI automatically log them for you.'),
+                  _buildFeatureRow(context, Icons.auto_awesome, 'OvuJourney™', 'Beautiful life timeline of your first cycle, pregnancy milestones, and health achievements.'),
+                  _buildFeatureRow(context, Icons.insights, 'OvuInsights™', 'Advanced charts covering hormonal trend maps, mood correlations, and exercise impact.'),
+                  _buildFeatureRow(context, Icons.support_agent, 'OvuCare™', 'Priority support, live chat, and exclusive health resources.'),
                   
                   const SizedBox(height: 32),
                   
