@@ -83,18 +83,26 @@ class PremiumUpsellScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Unlock deep insights and personalized guidance. Basic tracking is always free.',
+                    'Upgrade to OvuPro+',
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    textAlign: TextAlign.left,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Understand your body like never before.',
                     style: TextStyle(fontSize: 16, height: 1.5, color: Colors.grey),
-                    textAlign: TextAlign.center,
+                    textAlign: TextAlign.left,
                   ),
                   const SizedBox(height: 32),
                   
-                  _buildFeatureRow(context, Icons.health_and_safety, 'OvuAura™', 'Daily wellness score tracking energy, hormonal balance, recovery, and mood.'),
-                  _buildFeatureRow(context, Icons.document_scanner, 'OvuLens™', 'Photo-based tracking. Upload acne and skin photos to track cycle-related changes.'),
-                  _buildFeatureRow(context, Icons.mic, 'OvuVoice™', 'Voice logging. Speak your symptoms and let AI automatically log them for you.'),
-                  _buildFeatureRow(context, Icons.auto_awesome, 'OvuJourney™', 'Beautiful life timeline of your first cycle, pregnancy milestones, and health achievements.'),
-                  _buildFeatureRow(context, Icons.insights, 'OvuInsights™', 'Advanced charts covering hormonal trend maps, mood correlations, and exercise impact.'),
-                  _buildFeatureRow(context, Icons.support_agent, 'OvuCare™', 'Priority support, live chat, and exclusive health resources.'),
+                  _buildSimpleFeatureRow('✨', 'AI Cycle Twin™'),
+                  _buildSimpleFeatureRow('✨', 'Unlimited Insights'),
+                  _buildSimpleFeatureRow('✨', 'Premium Fertility Tracking'),
+                  _buildSimpleFeatureRow('✨', 'Doctor Reports'),
+                  _buildSimpleFeatureRow('✨', 'Cycle Replay Stories'),
+                  _buildSimpleFeatureRow('✨', 'Couple Mode+'),
+                  _buildSimpleFeatureRow('✨', 'Pregnancy Suite'),
+                  _buildSimpleFeatureRow('✨', 'Advanced Analytics'),
                   
                   const SizedBox(height: 32),
                   
@@ -127,28 +135,36 @@ class PremiumUpsellScreen extends StatelessWidget {
                   const SizedBox(height: 48),
                   
                   // Pricing Cards
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildPricingCard(
-                          context: context,
-                          title: 'Monthly',
-                          price: '\$7.99',
-                          subtitle: 'per month',
-                          isSelected: false,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: _buildPricingCard(
-                          context: context,
-                          title: 'Annual',
-                          price: '\$59.99',
-                          subtitle: '\$4.99/mo (Save 37%)',
-                          isSelected: true,
-                        ),
-                      ),
-                    ],
+                  _buildPricingCard(
+                    context: context,
+                    title: 'Annual (Best Seller)',
+                    price: '₹1,499',
+                    subtitle: 'per year (Save 37%)',
+                    isSelected: true,
+                  ),
+                  const SizedBox(height: 12),
+                  _buildPricingCard(
+                    context: context,
+                    title: 'Quarterly',
+                    price: '₹499',
+                    subtitle: 'every 3 months',
+                    isSelected: false,
+                  ),
+                  const SizedBox(height: 12),
+                  _buildPricingCard(
+                    context: context,
+                    title: 'Monthly',
+                    price: '₹199',
+                    subtitle: 'per month',
+                    isSelected: false,
+                  ),
+                  const SizedBox(height: 12),
+                  _buildPricingCard(
+                    context: context,
+                    title: 'Lifetime Launch Offer',
+                    price: '₹3,999',
+                    subtitle: 'one-time payment',
+                    isSelected: false,
                   ),
                   
                   const SizedBox(height: 32),
@@ -219,6 +235,25 @@ class PremiumUpsellScreen extends StatelessWidget {
                 color: inPro ? Theme.of(context).colorScheme.primary : Colors.grey.shade300,
                 size: 20,
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSimpleFeatureRow(String emoji, String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(emoji, style: const TextStyle(fontSize: 20)),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              title,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
           ),
         ],
