@@ -1,4 +1,213 @@
-import 'package:flutter/material.dart';
+You can make Ovulyn notifications a major differentiator. Most period apps send boring notifications:
+
+❌ "Your period starts in 3 days."
+
+❌ "Log today's symptoms."
+
+Users ignore them.
+
+Instead, create a Notification Personality System similar to Duolingo, Headspace, Finch, and Discord.
+
+🔔 Ovulyn Notification Center
+
+Users choose notification style in:
+
+Settings
+→ Notifications
+→ Notification Personality
+🌸 Gentle Mode (Default)
+
+Soft and supportive.
+
+Examples:
+
+Your period may arrive in 3 days. Take care of yourself today 🌷
+
+A little hydration can go a long way during this phase 💜
+
+You're entering your fertile window soon 🌸
+
+😂 Funny Mode (Premium)
+
+Playful and relatable.
+
+Examples:
+
+PMS
+
+Warning: Hormones are preparing a surprise attack. Proceed with snacks.
+
+Period Tomorrow
+
+The red queen has sent a calendar invite.
+
+Ovulation
+
+Nature just activated its matchmaking algorithm.
+
+Missed Logging
+
+We noticed you've ghosted your cycle tracker 👀
+
+Water Reminder
+
+Your body requested a refill. We agree.
+
+🌙 Midnight Aurora Mode
+
+Cosmic personality.
+
+Examples:
+
+The moon says you're entering a new phase.
+
+Cosmic energy suggests extra rest today.
+
+Your cycle constellation is shifting.
+
+🌻 Sunflower Mode
+
+Positive energy.
+
+Examples:
+
+Today's a great day to check in with yourself 🌻
+
+Small habits grow into strong roots.
+
+Your body is doing incredible work.
+
+🤖 AI-Powered Smart Notifications (Premium)
+
+Instead of fixed reminders.
+
+AI generates messages based on:
+
+Cycle phase
+Mood
+Symptoms
+Sleep
+Water intake
+User behavior
+
+Example:
+
+You've logged headaches during this phase for the past 4 cycles. Keep hydration in mind today.
+
+This feels intelligent rather than generic.
+
+❤️ Partner Notifications
+
+Partner gets:
+
+Period expected in 2 days. Maybe send some support 💜
+
+Today may be a tougher day emotionally. A check-in could mean a lot.
+
+Button:
+
+❤️ Send Support
+
+🌹 Send Flower
+
+☕ Send Coffee
+
+📚 Stories Notifications
+
+Examples:
+
+New Story: Why energy rises during the follicular phase.
+
+2-minute read: PMS myths explained.
+
+Today's hormone insight is ready.
+
+🎯 Achievement Notifications
+
+Instead of boring streaks:
+
+30 days of consistency. Your future self says thanks.
+
+You've completed 3 cycles of tracking. Trends are becoming more accurate.
+
+🔥 Premium Notification Packs
+Free
+Gentle
+Professional
+OvuPro+
+Funny
+Cosmic
+Sunflower
+Romantic
+Best Friend
+AI Personalized
+Notification Settings
+Notifications
+
+✓ Period Reminders
+
+✓ Ovulation Reminders
+
+✓ Fertility Reminders
+
+✓ Medication Reminders
+
+✓ Hydration Reminders
+
+✓ Symptom Logging
+
+✓ Stories
+
+✓ Partner Updates
+
+------------------
+
+Notification Personality
+
+○ Gentle
+○ Professional
+
+🔒 Funny
+🔒 Cosmic
+🔒 Sunflower
+🔒 Romantic
+🔒 Best Friend
+🔒 AI Personalized
+Technical Implementation (Flutter)
+
+Use:
+
+Firebase Cloud Messaging (FCM)
+flutter_local_notifications
+Workmanager (Android)
+Background Tasks (iOS)
+
+Types:
+
+Local Notifications
+Period reminders
+Water reminders
+Medication reminders
+Push Notifications
+Stories
+Partner actions
+AI insights
+Premium promotions
+One Killer Feature
+Notification Preview Studio
+
+Let users preview notification styles before choosing.
+
+Example:
+
+Funny Mode Preview
+
+⚠️ Your period arrives tomorrow.
+
+We recommend snacks, blankets,
+and avoiding unnecessary arguments.
+
+This makes notifications part of the Ovulyn experience rather than an afterthought, and users are far more likely to keep them enabled.import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'login_screen.dart';
 import '../onboarding/age_selection_screen.dart';
