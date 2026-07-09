@@ -71,34 +71,15 @@ class ThemeStudioScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _buildSyncOption(context, 'Time Sync', 'Changes throughout the day (Morning, Night, Midnight)', Icons.access_time_filled, Colors.indigo),
             
-            const SizedBox(height: 32),
-            
-            _buildCollectionSection(context, '🌸 Flower Collection', [
-              _ThemeOption('Sakura Bloom', PremiumTheme.sakuraBloom),
+            _buildCollectionSection(context, '💎 Premium Themes', [
               _ThemeOption('Lavender Dreams', PremiumTheme.lavenderDreams),
+              _ThemeOption('Sakura Bloom', PremiumTheme.sakuraBloom),
               _ThemeOption('Rose Garden', PremiumTheme.roseGarden),
-              _ThemeOption('Sunflower Glow', PremiumTheme.sunflowerGlow),
-            ]),
-            
-            _buildCollectionSection(context, '🌦️ Season Collection', [
-              _ThemeOption('Spring Blossom', PremiumTheme.springBlossom),
-              _ThemeOption('Summer Breeze', PremiumTheme.summerBreeze),
-              _ThemeOption('Autumn Leaves', PremiumTheme.autumnLeaves),
-              _ThemeOption('Winter Frost', PremiumTheme.winterFrost),
-            ]),
-            
-            _buildCollectionSection(context, '🌈 Gradient Collection', [
-              _ThemeOption('Neon Aurora', PremiumTheme.neonAurora),
               _ThemeOption('Cosmic Galaxy', PremiumTheme.cosmicGalaxy),
-              _ThemeOption('Sunset Horizon', PremiumTheme.sunsetHorizon),
+              _ThemeOption('Winter Frost', PremiumTheme.winterFrost),
+              _ThemeOption('Sunflower Glow', PremiumTheme.sunflowerGlow),
               _ThemeOption('Ocean Mist', PremiumTheme.oceanMist),
-            ]),
-            
-            _buildCollectionSection(context, '🧠 Mood Collection', [
-              _ThemeOption('Happy', PremiumTheme.happy),
-              _ThemeOption('Calm', PremiumTheme.calm),
-              _ThemeOption('Romantic', PremiumTheme.romantic),
-              _ThemeOption('Focus', PremiumTheme.focus),
+              _ThemeOption('Midnight Aurora', PremiumTheme.midnightAurora),
             ]),
             
             const SizedBox(height: 16),
