@@ -4,6 +4,8 @@ import 'user_gifting_panel.dart';
 import 'gift_history_screen.dart';
 import 'gift_code_generator_screen.dart';
 import 'deployment_rollback_screen.dart';
+import 'ceo_metrics_screen.dart';
+import 'kill_switches_screen.dart';
 import '../../core/role_manager.dart';
 
 class FounderDashboardScreen extends StatefulWidget {
