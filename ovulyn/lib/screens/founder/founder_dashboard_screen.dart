@@ -75,6 +75,14 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
     final List<Widget> tabs = [];
     final List<Widget> tabViews = [];
 
+    if (roleManager.currentUserRole == AdminRole.superAdmin) {
+      tabs.add(const Tab(icon: Icon(Icons.show_chart), text: 'CEO Metrics'));
+      tabViews.add(const CeoMetricsScreen());
+      
+      tabs.add(const Tab(icon: Icon(Icons.warning_amber), text: 'Emergency'));
+      tabViews.add(const KillSwitchesScreen());
+    }
+
     if (roleManager.canManageUsers) {
       tabs.add(const Tab(icon: Icon(Icons.people), text: 'Users'));
       tabViews.add(_buildGiftsAndRewardsTab(theme));
