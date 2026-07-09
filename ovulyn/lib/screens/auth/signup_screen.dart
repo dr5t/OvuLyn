@@ -45,7 +45,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       
       // On success, go to onboarding flow instead of dashboard immediately
       if (mounted) {
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const AgeSelectionScreen()));
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const UsernameClaimScreen()));
       }
     } on AuthException catch (error) {
       setState(() {
