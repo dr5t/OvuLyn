@@ -12,19 +12,19 @@ class AppTheme {
 
   static Color _getPrimaryColor(CyclePhase phase) {
     switch (phase) {
-      case CyclePhase.menstrual: return const Color(0xFFE11D48); // Rose/Crimson
-      case CyclePhase.follicular: return const Color(0xFF0D9488); // Teal
-      case CyclePhase.ovulatory: return const Color(0xFFEA580C); // Orange
-      case CyclePhase.luteal: return const Color(0xFF7C3AED); // Purple
+      case CyclePhase.menstrual: return const Color(0xFF673AB7); // Deep Purple
+      case CyclePhase.follicular: return const Color(0xFFF48FB1); // Soft Pink
+      case CyclePhase.ovulatory: return const Color(0xFFFFC107); // Gold
+      case CyclePhase.luteal: return const Color(0xFFFF5722); // Sunset Orange
     }
   }
 
   static Color _getSecondaryColor(CyclePhase phase) {
     switch (phase) {
-      case CyclePhase.menstrual: return const Color(0xFFBE123C);
-      case CyclePhase.follicular: return const Color(0xFF0F766E);
-      case CyclePhase.ovulatory: return const Color(0xFFC2410C);
-      case CyclePhase.luteal: return const Color(0xFF6D28D9);
+      case CyclePhase.menstrual: return const Color(0xFF512DA8); // Darker Purple
+      case CyclePhase.follicular: return const Color(0xFFF06292); // Darker Pink
+      case CyclePhase.ovulatory: return const Color(0xFFFFA000); // Darker Gold
+      case CyclePhase.luteal: return const Color(0xFFE64A19); // Darker Orange
     }
   }
 
