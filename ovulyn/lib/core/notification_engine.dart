@@ -16,7 +16,7 @@ class NotificationEngine {
     // Initialize Timezones for scheduling
     tz.initializeTimeZones();
     try {
-      final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
+      final String currentTimeZone = (await FlutterTimezone.getLocalTimezone()).identifier;
       tz.setLocalLocation(tz.getLocation(currentTimeZone));
     } catch (e) {
       log('Could not get local timezone: $e');
