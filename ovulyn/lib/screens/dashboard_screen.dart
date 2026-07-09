@@ -12,6 +12,7 @@ import 'ai_voice_logging_screen.dart';
 import 'ai_journal_screen.dart';
 import 'journey_timeline_screen.dart';
 import 'premium/premium_upsell_screen.dart';
+import 'predictions_hub_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -103,28 +104,33 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               'Based on your last 11 cycles, sleep pattern, symptoms, and stress levels, your next cycle is likely to start between July 14–16.',
                               style: TextStyle(fontSize: 13, height: 1.4),
                             ),
+                            const SizedBox(height: 16),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(context, MaterialPageRoute(builder: (_) => const JourneyTimelineScreen()));
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [theme.colorScheme.secondary.withOpacity(0.1), theme.colorScheme.primary.withOpacity(0.1)],
+                                  ),
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(color: theme.colorScheme.secondary.withOpacity(0.3)),
+                                ),
+                                child: Row(
+                                  children: [
+                                    const Icon(Icons.auto_awesome, color: Colors.purpleAccent),
+                                    const SizedBox(width: 12),
+                                    const Expanded(
+                                      child: Text('View My Journey', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                    ),
+                                    Icon(Icons.arrow_forward_ios, size: 16, color: theme.colorScheme.secondary),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ],
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (_) => const JourneyTimelineScreen()));
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primary.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.auto_awesome, size: 14, color: theme.colorScheme.primary),
-                              const SizedBox(width: 4),
-                              Text("View My Journey", style: TextStyle(color: theme.colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
-                            ],
-                          ),
                         ),
                       ),
                     ],
@@ -232,16 +238,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ],
               ),
               const SizedBox(height: 16),
-              _buildAILoggingCard(
-                context,
-                'AI Journal',
-                'Write & auto-categorize your thoughts',
-                Icons.menu_book,
-                Colors.green,
-                () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const AIJournalScreen()));
-                },
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildAILoggingCard(
+                      context,
+                      'AI Journal',
+                      'Write & auto-categorize',
+                      Icons.menu_book,
+                      Colors.green,
+                      () {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const AIJournalScreen()));
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: _buildAILoggingCard(
+                      context,
+                      'Predictions Hub',
+                      'Smart symptom forecasts',
+                      Icons.online_prediction,
+                      Colors.purple,
+                      () {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => PredictionsHubScreen()));
+                      },
+                    ),
+                  ),
+                ],
               ),
+              const SizedBox(height: 32),
               const SizedBox(height: 32),
               
             ],
