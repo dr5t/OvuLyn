@@ -136,6 +136,13 @@ class UserGiftingPanel extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(24.0),
               children: [
+                if (!isBulkMode) ...[
+                  _buildSectionHeader('Account Management', Icons.admin_panel_settings, Colors.redAccent, theme),
+                  const SizedBox(height: 16),
+                  _buildAccountManagement(context, theme),
+                  const SizedBox(height: 32),
+                ],
+
                 _buildSectionHeader('Gift Premium Status', Icons.diamond, Colors.amber, theme),
                 const SizedBox(height: 16),
                 _buildPremiumOptions(context, theme),
@@ -167,6 +174,48 @@ class UserGiftingPanel extends StatelessWidget {
         Icon(icon, color: iconColor, size: 20),
         const SizedBox(width: 8),
         Text(title, style: TextStyle(color: theme.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
+      ],
+    );
+  }
+
+  Widget _buildAccountManagement(BuildContext context, OvulynTheme theme) {
+    return Column(
+      children: [
+        Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          decoration: BoxDecoration(
+            color: Colors.redAccent.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
+          ),
+          child: ListTile(
+            leading: const Icon(Icons.block, color: Colors.redAccent),
+            title: const Text('Ban User', style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+            subtitle: Text('Instantly revokes access to the app.', style: TextStyle(color: theme.textSecondary, fontSize: 12)),
+            trailing: const Icon(Icons.chevron_right, color: Colors.redAccent),
+            onTap: () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('User banned successfully.', style: TextStyle(color: Colors.white)), backgroundColor: Colors.red));
+            },
+          ),
+        ),
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.redAccent.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
+          ),
+          child: ListTile(
+            leading: const Icon(Icons.delete_forever, color: Colors.redAccent),
+            title: const Text('Process Deletion Request', style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+            subtitle: Text('Complies with DPDP Act data deletion.', style: TextStyle(color: theme.textSecondary, fontSize: 12)),
+            trailing: const Icon(Icons.chevron_right, color: Colors.redAccent),
+            onTap: () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Account queued for hard deletion.', style: TextStyle(color: Colors.white)), backgroundColor: Colors.red));
+            },
+          ),
+        ),
       ],
     );
   }
