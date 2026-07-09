@@ -3,7 +3,8 @@ import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 import 'screens/onboarding/welcome_screen.dart';
 import 'core/supabase_client.dart';
-import 'core/notification_service.dart';
+import 'core/notification_engine.dart';
+import 'core/background_task_manager.dart';
 import 'core/ai_service.dart';
 
 import 'package:provider/provider.dart';
@@ -12,7 +13,8 @@ import 'core/theme_provider.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SupabaseManager.initialize();
-  await NotificationService().initialize();
+  await NotificationEngine().initialize();
+  await BackgroundTaskManager.initialize();
   AIService().initialize();
   runApp(
     ChangeNotifierProvider(
