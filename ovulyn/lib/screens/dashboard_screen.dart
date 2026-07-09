@@ -9,6 +9,7 @@ import '../core/models/mood_type.dart';
 import 'package:home_widget/home_widget.dart';
 import 'ai_camera_analysis_screen.dart';
 import 'ai_voice_logging_screen.dart';
+import 'ai_journal_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -165,6 +166,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 16),
+              _buildAILoggingCard(
+                context,
+                'AI Journal',
+                'Write & auto-categorize your thoughts',
+                Icons.menu_book,
+                Colors.green,
+                () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const AIJournalScreen()));
+                },
               ),
               const SizedBox(height: 32),
               

@@ -77,4 +77,77 @@ class AIService {
       return "Error analyzing image: $e";
     }
   }
+
+  // --- AI Journal Parsing ---
+  Future<Map<String, dynamic>> parseJournalEntry(String journalText) async {
+    if (_model == null) {
+      // Mock parsing for demonstration if API key is missing
+      await Future.delayed(const Duration(seconds: 1));
+      
+      String mockMood = "Neutral";
+      List<String> mockSymptoms = [];
+      String mockCategory = "Daily Check-in";
+      
+      final text = journalText.toLowerCase();
+      if (text.contains("exhausted") || text.contains("tired")) {
+        mockMood = "Fatigued";
+        mockSymptoms.add("Fatigue");
+        mockCategory = "Low Energy";
+      }
+      if (text.contains("sad") || text.contains("cry")) {
+        mockMood = "Sad";
+        mockCategory = "Emotional";
+      }
+      if (text.contains("cramp") || text.contains("pain")) {
+        mockSymptoms.add("Cramps");
+        mockCategory = "Pain/Discomfort";
+      }
+
+      return {
+        "mood": mockMood,
+        "symptoms": mockSymptoms,
+        "category": mockCategory,
+      };
+    }
+
+    try {
+      final prompt = '''
+Analyze this journal entry: "$journalText".
+Extract the following information and return it in exactly this format with NO markdown or extra text, just 3 lines:
+Mood: [Single word summarizing mood]
+Symptoms: [Comma-separated list of physical/mental symptoms, or "None"]
+Category: [A 2-3 word category like "High Stress", "Physical Pain", "Energetic"]
+''';
+      final response = await _model!.generateContent([Content.text(prompt)]);
+      final text = response.text ?? "";
+      
+      String mood = "Neutral";
+      List<String> symptoms = [];
+      String category = "Daily Check-in";
+      
+      final lines = text.split('\n');
+      for (final line in lines) {
+        if (line.startsWith("Mood:")) mood = line.replaceFirst("Mood:", "").trim();
+        if (line.startsWith("Symptoms:")) {
+          final s = line.replaceFirst("Symptoms:", "").trim();
+          if (s.toLowerCase() != "none") {
+            symptoms = s.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+          }
+        }
+        if (line.startsWith("Category:")) category = line.replaceFirst("Category:", "").trim();
+      }
+      
+      return {
+        "mood": mood,
+        "symptoms": symptoms,
+        "category": category,
+      };
+    } catch (e) {
+      return {
+        "mood": "Unknown",
+        "symptoms": [],
+        "category": "Uncategorized",
+      };
+    }
+  }
 }
