@@ -112,9 +112,9 @@ class ThemeStudioScreen extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 children: [
                   _buildImageAppIconPreview(context, 'Classic', 'assets/images/ovulyn.png', true),
+                  _buildImageAppIconPreview(context, 'Sakura', 'assets/images/blossom-logo.png', false),
                   _buildImageAppIconPreview(context, 'Lavender', 'assets/images/ovulyn-lavender.png', false),
-                  _buildAppIconPreview(context, 'Rose', Colors.pink, Icons.local_florist, false),
-                  _buildAppIconPreview(context, 'Gold', Colors.amber, Icons.star, false),
+                  _buildImageAppIconPreview(context, 'Galaxy', 'assets/images/galaxy.png', false),
                 ],
               ),
             ),
