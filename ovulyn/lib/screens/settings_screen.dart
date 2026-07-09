@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+import 'pregnancy_dashboard_screen.dart';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  bool _isPregnancyModeEnabled = false;
+  bool _notificationsEnabled = true;
+
+  void _togglePregnancyMode(bool value) {
+    setState(() {
+      _isPregnancyModeEnabled = value;
+    });
+
+    if (value) {
+      // In a real app, you'd save this state and update the main navigation
+      // For now, we'll just push the screen to demonstrate
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const PregnancyDashboardScreen()),
+      ).then((_) {
+        // Un-toggle when returning if they didn't permanently save it
+        setState(() {
+          _isPregnancyModeEnabled = false;
+        });
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Settings'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(24.0),
+        children: [
+          // App Modes Section
+          Text('App Modes', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
+          const SizedBox(height: 16),
+          SwitchListTile(
+            title: const Text('Pregnancy Mode', style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: const Text('Track baby size, due date, and pregnancy symptoms.'),
+            secondary: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(color: theme.colorScheme.secondary.withOpacity(0.2), shape: BoxShape.circle),
+              child: Icon(Icons.child_care, color: theme.colorScheme.secondary),
+            ),
+            value: _isPregnancyModeEnabled,
+            activeColor: theme.colorScheme.secondary,
+            onChanged: _togglePregnancyMode,
+          ),
+          
+          const SizedBox(height: 32),
+          const Divider(),
+          const SizedBox(height: 32),
+          
+          // Notifications Section
+          Text('Notifications', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
+          const SizedBox(height: 16),
+          SwitchListTile(
+            title: const Text('Push Notifications', style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: const Text('Ovulation and period reminders.'),
+            secondary: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(color: theme.colorScheme.primary.withOpacity(0.2), shape: BoxShape.circle),
+              child: Icon(Icons.notifications, color: theme.colorScheme.primary),
+            ),
+            value: _notificationsEnabled,
+            activeColor: theme.colorScheme.primary,
+            onChanged: (value) => setState(() => _notificationsEnabled = value),
+          ),
+          
+          const SizedBox(height: 32),
+          const Divider(),
+          const SizedBox(height: 32),
+          
+          // Account Section
+          Text('Account', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
+          const SizedBox(height: 16),
+          ListTile(
+            leading: const Icon(Icons.person),
+            title: const Text('Profile Details'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {},
+          ),
+          ListTile(
+            leading: const Icon(Icons.logout, color: Colors.red),
+            title: const Text('Log Out', style: TextStyle(color: Colors.red)),
+            onTap: () {
+              // Sign out logic
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}

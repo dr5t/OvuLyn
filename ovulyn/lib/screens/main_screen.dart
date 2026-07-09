@@ -3,7 +3,7 @@ import 'dashboard_screen.dart';
 import 'calendar_screen.dart';
 import 'insights_screen.dart';
 import 'ai_assistant_screen.dart';
-import 'profile_screen.dart';
+import 'settings_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -19,8 +19,8 @@ class _MainScreenState extends State<MainScreen> {
     DashboardScreen(),
     CalendarScreen(),
     InsightsScreen(),
-    AiAssistantScreen(),
-    ProfileScreen(),
+    AIAssistantScreen(),
+    SettingsScreen(),
   ];
 
   @override
