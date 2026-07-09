@@ -3,6 +3,7 @@ import '../../theme/ovulyn_theme.dart';
 import 'user_gifting_panel.dart';
 import 'gift_history_screen.dart';
 import 'gift_code_generator_screen.dart';
+import 'deployment_rollback_screen.dart';
 import '../../core/role_manager.dart';
 
 class FounderDashboardScreen extends StatefulWidget {
@@ -83,6 +84,11 @@ class _FounderDashboardScreenState extends State<FounderDashboardScreen> {
     if (roleManager.canReleaseThemes || roleManager.canManageFeatureFlags) {
       tabs.add(const Tab(icon: Icon(Icons.qr_code), text: 'Codes / Config'));
       tabViews.add(const GiftCodeGeneratorScreen());
+    }
+
+    if (roleManager.canManageDeployments) {
+      tabs.add(const Tab(icon: Icon(Icons.cloud_upload), text: 'Deployments'));
+      tabViews.add(const DeploymentRollbackScreen());
     }
 
     if (tabs.isEmpty) {
