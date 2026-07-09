@@ -5,6 +5,7 @@ import 'ai_cycle_replay_screen.dart';
 import 'couple_mode_dashboard_screen.dart';
 import 'widget_preview_screen.dart';
 import 'package:live_activities/live_activities.dart';
+import 'settings/notification_settings_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -88,17 +89,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // Notifications Section
           Text('Notifications', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
           const SizedBox(height: 16),
-          SwitchListTile(
-            title: const Text('Push Notifications', style: TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: const Text('Ovulation and period reminders.'),
-            secondary: Container(
+          ListTile(
+            title: const Text('Notification Center', style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: const Text('Customize your notification personality & types.'),
+            leading: Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(color: theme.colorScheme.primary.withOpacity(0.2), shape: BoxShape.circle),
-              child: Icon(Icons.notifications, color: theme.colorScheme.primary),
+              decoration: BoxDecoration(color: theme.colorScheme.primary.withValues(alpha: 0.2), shape: BoxShape.circle),
+              child: Icon(Icons.notifications_active, color: theme.colorScheme.primary),
             ),
-            value: _notificationsEnabled,
-            activeColor: theme.colorScheme.primary,
-            onChanged: (value) => setState(() => _notificationsEnabled = value),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const NotificationSettingsScreen()),
+              );
+            },
           ),
           
           const SizedBox(height: 32),
