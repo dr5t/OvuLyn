@@ -1,12 +1,15 @@
+import 'permissions.dart';
+
 enum AdminRole {
   superAdmin,
+  developerAdmin,
   productAdmin,
-  engineeringAdmin,
-  medicalAdmin,
-  communityAdmin,
-  supportAdmin,
-  financeAdmin,
+  financeManager,
   securityAdmin,
+  medicalReviewer,
+  accountAssociate,
+  customerSupport,
+  communityModerator,
   user,
 }
 
@@ -16,46 +19,64 @@ class RoleManager {
   RoleManager._internal();
 
   // Mocking the current logged in user's role.
-  // In a real app, this would come from Supabase / Auth token.
-  AdminRole currentUserRole = AdminRole.superAdmin;
+  AdminRole currentUserRole = AdminRole.superAdmin; // Change to test different roles
 
   void setRole(AdminRole role) {
     currentUserRole = role;
   }
 
-  bool get canAccessFounderDashboard {
-    return currentUserRole != AdminRole.user;
-  }
+  // The central permission matrix
+  static final Map<AdminRole, List<String>> _rolePermissions = {
+    AdminRole.superAdmin: [
+      Permissions.accessFounderDashboard,
+      Permissions.viewProfile, Permissions.deleteUser, Permissions.banUser, Permissions.searchUsers,
+      Permissions.grantPremium, Permissions.grantBadge, Permissions.grantAchievement, Permissions.revokeReward,
+      Permissions.viewPayments, Permissions.processRefund, Permissions.viewFinancialReports,
+      Permissions.deployCode, Permissions.manageFeatureFlags, Permissions.releaseThemes, Permissions.releaseStories,
+      Permissions.manageApiConfig, Permissions.emergencyKillSwitches,
+      Permissions.viewPrivateHealthData, Permissions.approveMedicalContent,
+      Permissions.viewAuditLogs, Permissions.viewSecurityLogs, Permissions.manageRoles,
+      Permissions.moderateCommunity, Permissions.handleSupportTickets,
+    ],
+    AdminRole.developerAdmin: [
+      Permissions.accessFounderDashboard,
+      Permissions.deployCode, Permissions.manageFeatureFlags, Permissions.releaseThemes, Permissions.releaseStories,
+      Permissions.manageApiConfig, Permissions.viewAuditLogs, Permissions.searchUsers,
+    ],
+    AdminRole.productAdmin: [
+      Permissions.accessFounderDashboard,
+      Permissions.grantPremium, Permissions.grantBadge, Permissions.grantAchievement,
+      Permissions.releaseThemes, Permissions.releaseStories, Permissions.searchUsers, Permissions.viewProfile,
+    ],
+    AdminRole.financeManager: [
+      Permissions.accessFounderDashboard,
+      Permissions.viewPayments, Permissions.processRefund, Permissions.viewFinancialReports,
+    ],
+    AdminRole.accountAssociate: [
+      Permissions.accessFounderDashboard,
+      Permissions.searchUsers, Permissions.viewProfile, Permissions.handleSupportTickets,
+    ],
+    AdminRole.customerSupport: [
+      Permissions.accessFounderDashboard,
+      Permissions.handleSupportTickets,
+    ],
+    AdminRole.medicalReviewer: [
+      Permissions.accessFounderDashboard,
+      Permissions.approveMedicalContent,
+    ],
+    AdminRole.communityModerator: [
+      Permissions.accessFounderDashboard,
+      Permissions.moderateCommunity,
+    ],
+    AdminRole.securityAdmin: [
+      Permissions.accessFounderDashboard,
+      Permissions.viewSecurityLogs, Permissions.banUser, Permissions.searchUsers,
+    ],
+    AdminRole.user: [],
+  };
 
-  bool get canViewPrivateHealthData {
-    return currentUserRole == AdminRole.superAdmin;
-  }
-
-  bool get canManagePayments {
-    return currentUserRole == AdminRole.superAdmin || currentUserRole == AdminRole.financeAdmin;
-  }
-
-  bool get canManageUsers {
-    return currentUserRole == AdminRole.superAdmin || 
-           currentUserRole == AdminRole.communityAdmin || 
-           currentUserRole == AdminRole.supportAdmin;
-  }
-
-  bool get canApproveMedicalContent {
-    return currentUserRole == AdminRole.superAdmin || currentUserRole == AdminRole.medicalAdmin;
-  }
-
-  bool get canManageFeatureFlags {
-    return currentUserRole == AdminRole.superAdmin || 
-           currentUserRole == AdminRole.productAdmin || 
-           currentUserRole == AdminRole.engineeringAdmin;
-  }
-
-  bool get canReleaseThemes {
-    return currentUserRole == AdminRole.superAdmin || currentUserRole == AdminRole.productAdmin;
-  }
-
-  bool get canManageDeployments {
-    return currentUserRole == AdminRole.superAdmin || currentUserRole == AdminRole.engineeringAdmin;
+  bool hasPermission(String permission) {
+    final permissionsForRole = _rolePermissions[currentUserRole] ?? [];
+    return permissionsForRole.contains(permission);
   }
 }
