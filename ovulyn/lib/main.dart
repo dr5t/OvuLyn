@@ -79,7 +79,7 @@ class OvuLynApp extends StatelessWidget {
             premiumTheme: themeProvider.activePremiumTheme, 
             brightness: Brightness.dark
           ),
-          themeMode: ThemeMode.system,
+          themeMode: themeProvider.brightnessMode,
           home: const SplashScreen(),
         );
       },

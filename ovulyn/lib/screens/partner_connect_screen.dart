@@ -71,7 +71,7 @@ class _PartnerConnectScreenState extends State<PartnerConnectScreen> {
                   ? _generateCode 
                   : null,
                 style: ElevatedButton.styleFrom(
-                  minimumSize: const Size.infinity,
+                  minimumSize: const Size(double.infinity, 50),
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: Colors.white,
                   disabledBackgroundColor: Colors.grey.shade300,

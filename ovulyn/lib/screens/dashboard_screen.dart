@@ -7,6 +7,7 @@ import 'ai_voice_logging_screen.dart';
 import 'ai_journal_screen.dart';
 import 'predictions_hub_screen.dart';
 import 'safety_center_screen.dart';
+import 'profile_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -138,15 +139,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildHeader(bool isDark) {
     return Row(
       children: [
-        Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: _phaseAccent.withOpacity(0.15), width: 1.5),
-            image: const DecorationImage(
-              image: AssetImage('assets/images/ovulyn.png'),
-              fit: BoxFit.cover,
+        GestureDetector(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen())),
+          child: Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: _phaseAccent.withOpacity(0.15), width: 1.5),
+              image: const DecorationImage(
+                image: AssetImage('assets/images/ovulyn.png'),
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ),

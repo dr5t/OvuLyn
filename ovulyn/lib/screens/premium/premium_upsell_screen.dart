@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../core/theme_provider.dart';
 import '../../core/razorpay_service.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'dart:developer';
@@ -61,40 +63,46 @@ class _PremiumUpsellScreenState extends State<PremiumUpsellScreen> {
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) async {
     log('Payment success callback inside UI: ${response.paymentId}');
-    final success = await RazorpayService.upgradeUserToPro();
+    
+    // Instantly grant access locally
+    final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    themeProvider.upgradeToPro();
+
+    // Trigger Supabase update in background (fire-and-forget)
+    RazorpayService.upgradeUserToPro().catchError((e) {
+      log('Background Supabase tier update failed: $e');
+      return false;
+    });
+
     if (mounted) {
-      if (success) {
-        showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => AlertDialog(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            title: const Row(
-              children: [
-                Icon(Icons.stars, color: Colors.amber, size: 28),
-                SizedBox(width: 10),
-                Text('Welcome to OvuPro+!'),
-              ],
-            ),
-            content: const Text(
-              'Your payment was successful and your account has been upgraded to OvuPro+.\n\nEnjoy AI Cycle Twin™, Vision analysis, and more!',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context); // Close dialog
-                  Navigator.pop(context); // Close upsell screen
-                },
-                child: const Text('Let\'s Go!'),
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          title: const Row(
+            children: [
+              Icon(Icons.stars, color: Colors.amber, size: 28),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text('Welcome to OvuPro+!'),
               ),
             ],
           ),
-        );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Payment succeeded, but could not update subscription status. Please contact support.')),
-        );
-      }
+          content: const Text(
+            'Your payment was successful and your account has been upgraded to OvuPro+.\n\nEnjoy AI Cycle Twin™, Vision analysis, and more!',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context); // Close dialog
+                Navigator.pop(context); // Close upsell screen
+              },
+              child: const Text('Let\'s Go!'),
+            ),
+          ],
+        ),
+      );
     }
   }
 

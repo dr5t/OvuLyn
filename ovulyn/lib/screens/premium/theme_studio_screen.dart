@@ -130,8 +130,8 @@ class ThemeStudioScreen extends StatelessWidget {
   
   Widget _buildThemeModeRadio(BuildContext context, String title, ThemeMode mode, IconData icon, {bool isMidnight = false}) {
     final theme = Theme.of(context);
-    // Simple mock logic for Theme Mode selection visually
-    final bool isSelected = title == 'System'; // Stubbing to system for now
+    final themeProvider = Provider.of<ThemeProvider>(context);
+    final bool isSelected = themeProvider.brightnessMode == mode;
     
     return ListTile(
       leading: Icon(icon, color: isSelected ? theme.colorScheme.primary : Colors.grey),
@@ -140,7 +140,7 @@ class ThemeStudioScreen extends StatelessWidget {
           ? Icon(Icons.check_circle, color: theme.colorScheme.primary) 
           : const Icon(Icons.circle_outlined, color: Colors.grey),
       onTap: () {
-        // Mock state change
+        themeProvider.setBrightnessMode(mode);
       },
     );
   }
