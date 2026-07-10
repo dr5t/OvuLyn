@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'dart:developer';
@@ -12,12 +12,18 @@ class RazorpayService {
   Function(PaymentSuccessResponse)? _onSuccess;
   Function(PaymentFailureResponse)? _onFailure;
 
+  bool get _isUnsupportedPlatform =>
+      kIsWeb ||
+      defaultTargetPlatform == TargetPlatform.macOS ||
+      defaultTargetPlatform == TargetPlatform.windows ||
+      defaultTargetPlatform == TargetPlatform.linux;
+
   void initialize({
     required Function(PaymentSuccessResponse) onSuccess,
     required Function(PaymentFailureResponse) onFailure,
   }) {
-    if (kIsWeb) {
-      log('Razorpay is not supported natively on Web.');
+    if (_isUnsupportedPlatform) {
+      log('Razorpay is not supported natively on this platform.');
       _onSuccess = onSuccess;
       _onFailure = onFailure;
       return;
@@ -32,7 +38,7 @@ class RazorpayService {
   }
 
   void dispose() {
-    if (!kIsWeb) {
+    if (!_isUnsupportedPlatform) {
       _razorpay.clear();
     }
   }
@@ -46,9 +52,9 @@ class RazorpayService {
   }) {
     final keyId = dotenv.env['RAZORPAY_KEY'] ?? 'rzp_test_mock_key';
 
-    if (kIsWeb) {
-      // Mock payment success on Web for prototype testing
-      log('Simulating Web checkout...');
+    if (_isUnsupportedPlatform) {
+      // Mock payment success on unsupported platforms for prototype testing
+      log('Simulating payment checkout on unsupported platform...');
       Future.delayed(const Duration(seconds: 2), () {
         _onSuccess?.call(PaymentSuccessResponse(
           'pay_mock_123456',
