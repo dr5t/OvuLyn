@@ -20,23 +20,20 @@ class WelcomeScreen extends StatelessWidget {
               const Spacer(),
               // App Logo
               Center(
-                child: Hero(
-                  tag: 'app_logo',
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: theme.colorScheme.primary.withOpacity(0.2),
-                          blurRadius: 24,
-                          spreadRadius: 4,
-                        )
-                      ]
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(32),
-                      child: Image.asset('assets/images/ovulyn.png', width: 120, height: 120),
-                    ),
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: theme.colorScheme.primary.withOpacity(0.2),
+                        blurRadius: 24,
+                        spreadRadius: 4,
+                      )
+                    ]
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(32),
+                    child: Image.asset('assets/images/ovulyn.png', width: 120, height: 120),
                   ),
                 ),
               ),
