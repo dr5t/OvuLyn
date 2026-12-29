@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="88" viewBox="0 0 1200 88" fill="none" role="img" aria-label="OvuLyn">
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="1200" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090616"/>
+      <stop offset="50%" stop-color="#140B2D"/>
+      <stop offset="100%" stop-color="#0D1128"/>
+    </linearGradient>
+    <linearGradient id="fLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#673AB7"/>
+      <stop offset="33%" stop-color="#8B5CF6"/>
+      <stop offset="66%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <clipPath id="fClip"><rect width="1200" height="88" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#fClip)">
+    <rect width="1200" height="88" fill="url(#fBg)"/>
+    <rect x="0" y="0" width="1200" height="4" fill="url(#fLine)"/>
+    <path d="M0 64C220 34 420 82 640 52C860 22 1040 66 1200 44V88H0Z" fill="#7C5CFF" fill-opacity="0.10"/>
+    <path d="M0 72C260 52 500 88 780 60C960 42 1100 70 1200 58V88H0Z" fill="#EC4899" fill-opacity="0.08"/>
+    <text x="600" y="42" fill="#E9D5FF" font-family="Georgia,'Times New Roman',serif" font-size="18" letter-spacing="7" text-anchor="middle">OVULYN</text>
+    <text x="600" y="64" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif" font-size="12" letter-spacing="1.2" text-anchor="middle">DESIGNED WITH PRECISION FOR REPRODUCTIVE HEALTH  ·  ALL RIGHTS RESERVED</text>
+  </g>
+</svg>

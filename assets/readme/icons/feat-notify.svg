@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" role="img" aria-label="feat-notify">
+  <defs>
+    <linearGradient id="bg_feat_notify" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D1338"/>
+      <stop offset="100%" stop-color="#0E2133"/>
+    </linearGradient>
+    <linearGradient id="st_feat_notify" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B084FF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#36D7FF" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="gb_feat_notify" x1="10" y1="10" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B084FF"/>
+      <stop offset="100%" stop-color="#36D7FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="42.5" height="42.5" rx="12" fill="url(#bg_feat_notify)" stroke="url(#st_feat_notify)" stroke-width="1.2"/>
+  <g transform="translate(10,10)" stroke="url(#gb_feat_notify)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M6.5 10a5.5 5.5 0 0 1 11 0v4.2l1.6 2.3H4.9l1.6-2.3V10Z"/>
+    <path d="M10.2 19a2 2 0 0 0 3.6 0"/>
+    <circle cx="17.5" cy="6.2" r="1.8" fill="#36D7FF" stroke="none"/>
+  </g>
+</svg>

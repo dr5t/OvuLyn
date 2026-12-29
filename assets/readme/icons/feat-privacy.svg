@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" role="img" aria-label="feat-privacy">
+  <defs>
+    <linearGradient id="bg_feat_privacy" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E2623"/>
+      <stop offset="100%" stop-color="#0D2033"/>
+    </linearGradient>
+    <linearGradient id="st_feat_privacy" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#36D7FF" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="gb_feat_privacy" x1="10" y1="10" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#36D7FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="42.5" height="42.5" rx="12" fill="url(#bg_feat_privacy)" stroke="url(#st_feat_privacy)" stroke-width="1.2"/>
+  <g transform="translate(10,10)" stroke="url(#gb_feat_privacy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <rect x="5" y="10.5" width="14" height="10" rx="2.5"/>
+    <path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/>
+    <circle cx="12" cy="15.2" r="1.2" fill="#10B981" stroke="none"/>
+  </g>
+</svg>

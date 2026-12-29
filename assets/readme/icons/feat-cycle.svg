@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" role="img" aria-label="feat-cycle">
+  <defs>
+    <linearGradient id="bg_feat_cycle" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A1B12"/>
+      <stop offset="100%" stop-color="#20123A"/>
+    </linearGradient>
+    <linearGradient id="st_feat_cycle" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#B084FF" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="gb_feat_cycle" x1="10" y1="10" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B084FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="42.5" height="42.5" rx="12" fill="url(#bg_feat_cycle)" stroke="url(#st_feat_cycle)" stroke-width="1.2"/>
+  <g transform="translate(10,10)" stroke="url(#gb_feat_cycle)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="12" cy="12" r="8.2" stroke-opacity="0.35"/>
+    <path d="M12 3.8a8.2 8.2 0 0 1 7.6 5.1"/>
+    <path d="M19.8 14.2A8.2 8.2 0 0 1 12 20.2"/>
+    <circle cx="19.6" cy="8.9" r="1.6" fill="#FFD54A" stroke="none"/>
+    <circle cx="12" cy="12" r="2.8"/>
+  </g>
+</svg>

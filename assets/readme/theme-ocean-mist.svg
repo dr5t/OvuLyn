@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" role="img" aria-label="Ocean Mist theme artwork">
+  <defs>
+    <linearGradient id="ocBg" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#031B22"/>
+      <stop offset="50%" stop-color="#0A5166"/>
+      <stop offset="100%" stop-color="#0D6780"/>
+    </linearGradient>
+    <radialGradient id="ocGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 68) scale(130)">
+      <stop offset="0%" stop-color="#4FDFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#031B22" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ocMoon" x1="65" y1="36" x2="150" y2="155" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4FCFF"/>
+      <stop offset="100%" stop-color="#4FDFFF"/>
+    </linearGradient>
+    <clipPath id="ocClip"><rect x="10" y="10" width="220" height="220" rx="46"/></clipPath>
+  </defs>
+  <rect width="240" height="240" fill="#000000" rx="16"/>
+  <g clip-path="url(#ocClip)">
+    <rect x="10" y="10" width="220" height="220" fill="url(#ocBg)"/>
+    <rect x="10" y="10" width="220" height="220" fill="url(#ocGlow)"/>
+    <path d="M126 42C88 41 55 69 51 107C47 144 74 176 111 178C129 179 147 171 159 158C145 162 128 161 114 153C87 139 77 107 91 81C101 62 119 52 138 49Z" fill="url(#ocMoon)"/>
+    <circle cx="152" cy="64" r="4" fill="#E0F7FF" opacity="0.9"/>
+    <circle cx="168" cy="79" r="5" fill="#B5F5FF" opacity="0.88"/>
+    <circle cx="176" cy="100" r="6" fill="#4FDFFF" opacity="0.92"/>
+    <path d="M148 156C143 142 146 128 156 121C166 128 169 142 164 156Z" fill="#9ED8FF" opacity="0.82"/>
+    <path d="M148 156C136 151 130 142 131 132C141 134 148 142 151 153Z" fill="#D6F1FF" opacity="0.72"/>
+    <path d="M10 176C60 156 110 194 162 174C190 163 212 166 230 174V230H10Z" fill="#031B22" fill-opacity="0.45"/>
+    <path d="M10 190C68 172 124 206 184 184C204 177 218 178 230 183V230H10Z" fill="#4FDFFF" fill-opacity="0.16"/>
+    <text x="120" y="198" fill="#F4FCFF" font-family="Georgia,'Times New Roman',serif" font-size="23" letter-spacing="5" text-anchor="middle">OVULYN</text>
+    <text x="120" y="214" fill="#B5F5FF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif" font-size="7.5" letter-spacing="2" text-anchor="middle">OCEAN MIST</text>
+  </g>
+  <rect x="11" y="11" width="218" height="218" rx="45" stroke="#4FDFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="26" viewBox="0 0 168 26" role="img" aria-label="Stage: Pre-Release">
+  <defs>
+    <linearGradient id="bd_stage_pre-release" x1="0" y1="0" x2="168" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="167" height="25" rx="7" fill="#130E24" stroke="#C084FC" stroke-opacity="0.48" stroke-width="1"/>
+  <path d="M71 0.5h89.5a7 7 0 0 1 7 7v11a7 7 0 0 1-7 7H71V0.5Z" fill="url(#bd_stage_pre-release)"/>
+  <line x1="71" y1="0.5" x2="71" y2="25.5" stroke="#C084FC" stroke-opacity="0.32" stroke-width="1"/>
+  <circle cx="13" cy="13" r="3.2" fill="#F59E0B"/>
+  <text x="40.5" y="16.8" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="0.2">Stage</text>
+  <text x="119.5" y="16.8" fill="#C084FC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.2">Pre-Release</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" role="img" aria-label="feat-admin">
+  <defs>
+    <linearGradient id="bg_feat_admin" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B1236"/>
+      <stop offset="100%" stop-color="#291026"/>
+    </linearGradient>
+    <linearGradient id="st_feat_admin" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C5CFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="gb_feat_admin" x1="10" y1="10" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C5CFF"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="42.5" height="42.5" rx="12" fill="url(#bg_feat_admin)" stroke="url(#st_feat_admin)" stroke-width="1.2"/>
+  <g transform="translate(10,10)" stroke="url(#gb_feat_admin)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M4 7h6M14 7h6M4 12h10M18 12h2M4 17h4M12 17h8"/>
+    <circle cx="12" cy="7" r="2"/>
+    <circle cx="16" cy="12" r="2"/>
+    <circle cx="10" cy="17" r="2"/>
+  </g>
+</svg>

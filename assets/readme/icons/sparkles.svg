@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-label="sparkles">
+  <defs>
+    <linearGradient id="g_sparkles" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#g_sparkles)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l1.75 4.95L18.7 9.7l-4.95 1.75L12 16.4l-1.75-4.95L5.3 9.7l4.95-1.75L12 3Z"/>
+    <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+    <circle cx="5.5" cy="18" r="1.2"/>
+  </g>
+</svg>

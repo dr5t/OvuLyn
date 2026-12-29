@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-label="architecture">
+  <defs>
+    <linearGradient id="g_architecture" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C5CFF"/>
+      <stop offset="100%" stop-color="#36D7FF"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#g_architecture)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/>
+    <path d="M3 12l9 4.5 9-4.5"/>
+    <path d="M3 16.5 12 21l9-4.5"/>
+  </g>
+</svg>

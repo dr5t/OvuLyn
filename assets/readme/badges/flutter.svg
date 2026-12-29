@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="26" viewBox="0 0 176 26" role="img" aria-label="Flutter: Dart 3.11+">
+  <defs>
+    <linearGradient id="bd_flutter_dart_311+" x1="0" y1="0" x2="176" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#36D7FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#36D7FF" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="175" height="25" rx="7" fill="#130E24" stroke="#36D7FF" stroke-opacity="0.48" stroke-width="1"/>
+  <path d="M85 0.5h83.5a7 7 0 0 1 7 7v11a7 7 0 0 1-7 7H85V0.5Z" fill="url(#bd_flutter_dart_311+)"/>
+  <line x1="85" y1="0.5" x2="85" y2="25.5" stroke="#36D7FF" stroke-opacity="0.32" stroke-width="1"/>
+  <circle cx="13" cy="13" r="3.2" fill="#36D7FF"/>
+  <text x="47.5" y="16.8" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="0.2">Flutter</text>
+  <text x="130.5" y="16.8" fill="#36D7FF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.2">Dart 3.11+</text>
+</svg>

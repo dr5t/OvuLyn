@@ -1,95 +1,95 @@
-<h1 align="center">
-  <br>
-  <img src="assets/images/ovulyn.png" alt="OvuLyn Logo" width="200">
-  <br>
-  OvuLyn
-  <br>
-</h1>
+<div align="center">
+  <img src="../assets/readme/hero-banner.svg" alt="OvuLyn — Know your cycle. Embrace your power." width="100%" />
 
-<h4 align="center">The Premium, AI-Powered Cycle & Reproductive Health Companion</h4>
+  <br /><br />
 
-<p align="center">
-  <a href="#about">About</a> •
-  <a href="#features">Features</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#getting-started">Getting Started</a> •
-  <a href="#roadmap">Roadmap</a> •
-  <a href="#license">License</a>
-</p>
+  <p>
+    <a href="#about">About</a> &nbsp;&middot;&nbsp;
+    <a href="#features">Features</a> &nbsp;&middot;&nbsp;
+    <a href="#architecture">Architecture</a> &nbsp;&middot;&nbsp;
+    <a href="#getting-started">Getting Started</a> &nbsp;&middot;&nbsp;
+    <a href="#roadmap">Roadmap</a> &nbsp;&middot;&nbsp;
+    <a href="#license">License</a>
+  </p>
+</div>
+
+> For the full repository overview, Theme Studio gallery, and documentation index, see the [root README](../README.md).
 
 ---
 
-## 🌟 About
+## <img src="../assets/readme/icons/overview.svg" width="20" height="20" align="absmiddle" alt="" />&nbsp; About
 
-**OvuLyn** is not just another calendar-based period tracker. Built for the modern woman, it fuses stunning, dynamic glassmorphic aesthetics with the intelligence of **Google Generative AI (Gemini)**. OvuLyn understands natural language—meaning you can talk or write to the Luna AI companion exactly how you feel, and it structures that data into predictive, medical-grade cycle insights.
+**OvuLyn** is a Flutter-based reproductive health and cycle tracking application powered by **Google Generative AI (Gemini)** and **Supabase**. It translates natural-language voice, journal, and image inputs into structured wellness logs while shifting its interface across each menstrual cycle phase.
 
-## ✨ Features
+---
 
-- **🧠 Luna AI Companion:** Log your daily mood and symptoms via voice or text. Luna parses it automatically.
-- **📸 Vision-Powered Skin Analysis:** Upload a photo of a breakout, and Gemini 1.5 Pro will analyze hormonal skin changes relative to your cycle phase.
-- **🩸 Predictive Cycle Engine:** Learns from historical variance to estimate ovulation, fertile windows, and future periods with high confidence.
-- **🎨 Dynamic UI:** The entire app theme (colors, gradients, meshes) physically shifts depending on your current cycle phase (Follicular, Ovulation, Luteal, Menstrual).
-- **🔒 Privacy First:** Strict Row Level Security (RLS) via Supabase. Explicit AI consent flags. GDPR-compliant automated data purging.
-- **💑 Partner Mode (OvuPro):** Securely share real-time cycle status with a partner.
+## <img src="../assets/readme/icons/sparkles.svg" width="20" height="20" align="absmiddle" alt="" />&nbsp; Features
 
-## 🏗 Architecture
+- <img src="../assets/readme/icons/feat-luna.svg" width="22" height="22" align="absmiddle" alt="" /> **Luna AI Companion:** Conversational cycle support via `gemini-1.5-flash` with built-in mock fallback when no API key is configured.
+- <img src="../assets/readme/icons/feat-voice.svg" width="22" height="22" align="absmiddle" alt="" /> **Voice &amp; Journal Parsing:** Speech-to-text capture and free-form journal analysis into structured moods, symptoms, and categories.
+- <img src="../assets/readme/icons/feat-vision.svg" width="22" height="22" align="absmiddle" alt="" /> **Vision Skin Analysis:** Hormonal breakout assessment powered by `gemini-1.5-pro`.
+- <img src="../assets/readme/icons/feat-cycle.svg" width="22" height="22" align="absmiddle" alt="" /> **Adaptive Cycle UI:** Four-phase color palettes (Menstrual, Follicular, Ovulatory, Luteal) plus eight custom OvuPro+ Theme Studio presets.
+- <img src="../assets/readme/icons/feat-privacy.svg" width="22" height="22" align="absmiddle" alt="" /> **Privacy First:** Supabase PostgreSQL Row Level Security (`auth.uid()`), `flutter_secure_storage`, age verification, and consent history screens.
+- <img src="../assets/readme/icons/feat-partner.svg" width="22" height="22" align="absmiddle" alt="" /> **Partner Mode:** Dedicated invite, partner dashboard, and couple mode screens.
 
-OvuLyn utilizes a modern, serverless stack:
+---
 
-- **Frontend:** Flutter (Dart) targeting iOS, Android, and macOS.
-- **Backend:** Supabase (PostgreSQL, GoTrue Auth, Storage).
-- **AI Brain:** Google Generative AI (`gemini-1.5-flash` & `gemini-1.5-pro`).
-- **Payments:** Razorpay *(Integration in progress)*.
+## <img src="../assets/readme/icons/architecture.svg" width="20" height="20" align="absmiddle" alt="" />&nbsp; Architecture
 
-*(For detailed system sequence diagrams and ER mappings, see the `docs/` folder).*
+<div align="center">
+  <img src="../assets/readme/architecture-diagram.svg" alt="OvuLyn System Architecture" width="100%" />
+</div>
 
-## 🚀 Getting Started
+- **Frontend:** Flutter (Dart `^3.11.1`) targeting iOS, Android, macOS, Web, Windows, and Linux.
+- **Backend:** Supabase (PostgreSQL, GoTrue Auth, RLS policies).
+- **AI Engine:** Google Generative AI (`gemini-1.5-flash` &amp; `gemini-1.5-pro`).
+- **Payments:** Razorpay (`razorpay_flutter` &mdash; native on Android/iOS; simulated mock on Web and desktop).
+
+Detailed architecture, schema, and integration docs live in [`docs/`](docs/).
+
+---
+
+## <img src="../assets/readme/icons/rocket.svg" width="20" height="20" align="absmiddle" alt="" />&nbsp; Getting Started
 
 ### Prerequisites
 
-- [Flutter SDK](https://flutter.dev/docs/get-started/install) (v3.24+)
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) compatible with Dart `^3.11.1`
 - [Supabase Account](https://supabase.com/)
-- [Google Gemini API Key](https://aistudio.google.com/)
+- [Google AI Studio Gemini API Key](https://aistudio.google.com/) *(optional for local UI preview)*
 
-### Installation
+### Setup
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/ovulyn.git
-   cd ovulyn
-   ```
+```bash
+git clone https://github.com/dr5t/OvuLyn.git
+cd OvuLyn/ovulyn
+flutter pub get
+```
 
-2. **Install dependencies**
-   ```bash
-   flutter pub get
-   ```
+Update `.env` (see [`.env.template`](.env.template)):
 
-3. **Configure Environment Variables**
-   Create a `.env` file in the root directory:
-   ```env
-   SUPABASE_URL=your_supabase_project_url_here
-   SUPABASE_ANON_KEY=your_supabase_anon_public_key_here
-   GEMINI_API_KEY=your_gemini_api_key_here
-   RAZORPAY_KEY=your_razorpay_key_here
-   ```
+```env
+SUPABASE_URL=your_supabase_project_url_here
+SUPABASE_ANON_KEY=your_supabase_anon_public_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
+RAZORPAY_KEY=your_razorpay_key_here
+```
 
-4. **Initialize Database**
-   Run the SQL migration script located in `supabase/migrations/20260709_init.sql` inside your Supabase SQL Editor to set up tables and security policies.
+Run [`supabase/migrations/20260709_init.sql`](supabase/migrations/20260709_init.sql) in the Supabase SQL Editor, then launch:
 
-5. **Run the App**
-   ```bash
-   flutter run
-   ```
-
-## 🗺 Roadmap
-
-- **Phase 1:** Core Tracking, Luna AI Logging, Glassmorphic UI *(Completed)*
-- **Phase 2:** Supabase Auth, Live Database Sync, Local Predictive Notifications *(Completed)*
-- **Phase 3:** Razorpay Premium Subscription Gates, Wearable Integrations *(In Progress)*
-
-## 📄 License
-
-This project is proprietary and confidential. Unauthorized copying of this file, via any medium is strictly prohibited. 
+```bash
+flutter run
+```
 
 ---
-<p align="center">Built with 💜 for women's health.</p>
+
+## <img src="../assets/readme/icons/map.svg" width="20" height="20" align="absmiddle" alt="" />&nbsp; Roadmap
+
+- <img src="../assets/readme/icons/check-circle.svg" width="16" height="16" align="absmiddle" alt="" /> **Phase 1:** Core tracking UI, onboarding, Luna AI hooks, adaptive themes *(Completed)*
+- <img src="../assets/readme/icons/check-circle.svg" width="16" height="16" align="absmiddle" alt="" /> **Phase 2:** Supabase schema &amp; RLS, cycle repository, predictive local notifications *(Completed)*
+- <img src="../assets/readme/icons/progress-circle.svg" width="16" height="16" align="absmiddle" alt="" /> **Phase 3:** Razorpay OvuPro+ billing, backend AI proxy, wearable integrations *(In Progress)*
+
+---
+
+## <img src="../assets/readme/icons/scale.svg" width="20" height="20" align="absmiddle" alt="" />&nbsp; License
+
+This project is proprietary and confidential. Unauthorized copying or redistribution, via any medium, is prohibited. All Rights Reserved.
